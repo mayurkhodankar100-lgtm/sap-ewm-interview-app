@@ -16,3 +16,6 @@ Notes:
 - The 41 uploaded cheat-sheet images are included unchanged as source study material.
 - Starter Q&A and quiz prompts are additional practice content, not extracted verbatim from the cheat sheets.
 - Progress/bookmarks are stored locally in the browser on this device; there is no cloud account or cross-device sync.
+
+
+UPDATE: Added a New PDFs tab with three interview cheat sheets: SAP Introduction, Organizational Structures, and Putaway Strategies. Upload the complete updated folder contents to the existing GitHub repository and commit changes. Cloudflare will redeploy to the same Worker URL.
