@@ -4414,5 +4414,1969 @@
         "They are determined using configured action profiles, conditions, schedules and document context."
       ]
     ]
+  },
+  {
+    "topic": "41. Batch Management",
+    "qa": [
+      [
+        "What is batch management in SAP EWM?",
+        "Batch management identifies and manages quantities of a product by batch, allowing traceability based on characteristics such as production date, expiry date, origin or quality status."
+      ],
+      [
+        "Why is batch management important in a warehouse?",
+        "It supports traceability, shelf-life control, regulatory compliance, recall handling and selection of the correct stock for customer or production requirements."
+      ],
+      [
+        "How does EWM use batch information during picking?",
+        "EWM can use batch-relevant product and stock attributes together with warehouse task determination and stock removal rules to select an eligible batch."
+      ],
+      [
+        "What is FEFO?",
+        "First Expired, First Out. Stock with the earliest expiration date is prioritized for removal, subject to the configured stock-removal strategy and requirements."
+      ],
+      [
+        "What is the difference between batch and handling unit?",
+        "A batch identifies a quantity with common characteristics; a handling unit is a physical/logistical packaging unit that can contain products and batches."
+      ],
+      [
+        "How can batch determination be controlled?",
+        "Through batch characteristics, selection criteria, stock-removal strategies, master data and integration settings between ERP and EWM."
+      ],
+      [
+        "What should be checked if the required batch is not proposed?",
+        "Check batch master and classification, stock availability, warehouse/product data, batch status, shelf-life dates, stock-removal rules and integration/replication."
+      ],
+      [
+        "Can one handling unit contain multiple batches?",
+        "Depending on the packaging and warehouse configuration, an HU may contain multiple products or batches; the system records the relevant contents and quantities."
+      ]
+    ],
+    "quiz": [
+      [
+        "What does FEFO prioritize?",
+        [
+          "Earliest expiry date",
+          "Latest receipt date",
+          "Highest quantity",
+          "Newest batch"
+        ],
+        0,
+        "FEFO prioritizes stock with the earliest expiration date."
+      ],
+      [
+        "What does a batch identify?",
+        [
+          "A warehouse door",
+          "A quantity with common characteristics",
+          "A resource",
+          "A warehouse order"
+        ],
+        1,
+        "Batch data supports product traceability and differentiated stock handling."
+      ],
+      [
+        "Which data is useful for batch selection?",
+        [
+          "Batch characteristics",
+          "Printer settings",
+          "User theme",
+          "Queue name only"
+        ],
+        0,
+        "Batch characteristics can be used as selection criteria."
+      ]
+    ]
+  },
+  {
+    "topic": "42. Customer Returns",
+    "qa": [
+      [
+        "What is customer returns processing in SAP EWM?",
+        "It is the warehouse process for receiving goods returned by a customer, identifying the returned product and quantity, inspecting condition and directing stock to an appropriate follow-up disposition."
+      ],
+      [
+        "What is the purpose of a returns order or returns delivery?",
+        "It provides the reference document and expected return information used to receive and process the returned goods in the integrated ERP/EWM process."
+      ],
+      [
+        "What happens after a returned product is received?",
+        "The warehouse confirms receipt, records quantity and condition, performs inspection where required, and moves the stock to the configured destination such as unrestricted, blocked, quality or scrap."
+      ],
+      [
+        "Why is inspection important in customer returns?",
+        "Inspection determines whether the item can be resold, requires repair or rework, must remain blocked, or should be scrapped."
+      ],
+      [
+        "What is the difference between returned stock and unrestricted stock?",
+        "Returned stock is stock received through a returns process and may require inspection or disposition; unrestricted stock is available for normal use or fulfilment."
+      ],
+      [
+        "How can EWM support returns disposition?",
+        "By using follow-up activities, warehouse tasks, stock types, process codes or integration with quality and ERP processes, depending on configuration."
+      ],
+      [
+        "What should be checked when a return is not visible in EWM?",
+        "Check the ERP returns document and delivery, distribution/integration, warehouse assignment, document status, queues and any interface errors."
+      ],
+      [
+        "How are returned items handled when damaged?",
+        "They are identified during inspection and moved or posted to an appropriate blocked, quality, repair or scrap process according to business rules."
+      ]
+    ],
+    "quiz": [
+      [
+        "What is a key step after receiving a customer return?",
+        [
+          "Inspection and disposition",
+          "Create a sales quotation",
+          "Run payroll",
+          "Close warehouse"
+        ],
+        0,
+        "Inspection helps determine the correct follow-up for returned goods."
+      ],
+      [
+        "Which stock may be used when an item is awaiting inspection?",
+        [
+          "Quality or blocked stock",
+          "Always unrestricted",
+          "Transit stock only",
+          "No stock record"
+        ],
+        0,
+        "The configured stock category prevents unapproved use."
+      ],
+      [
+        "What is the main reference for return processing?",
+        [
+          "Returns document/delivery",
+          "Employee roster",
+          "Printer queue",
+          "Wave template"
+        ],
+        0,
+        "The return document provides expected product and quantity information."
+      ]
+    ]
+  },
+  {
+    "topic": "43. Vendor Returns",
+    "qa": [
+      [
+        "What is vendor returns processing in SAP EWM?",
+        "It is the process of preparing and dispatching goods from the warehouse back to a supplier, typically because of damage, quality issues, excess supply or other procurement reasons."
+      ],
+      [
+        "How does vendor return processing generally start?",
+        "It starts from a purchasing or returns-related document in ERP, followed by the relevant outbound delivery or warehouse request being distributed to EWM."
+      ],
+      [
+        "What warehouse activities are involved?",
+        "The warehouse may perform stock identification, picking, packing, staging, loading and goods issue, based on the configured process."
+      ],
+      [
+        "How is stock selected for a vendor return?",
+        "Stock is selected according to the return document, product, quantity, batch/serial requirements, stock type and configured warehouse stock-removal rules."
+      ],
+      [
+        "Why is quality status important for vendor returns?",
+        "It helps ensure that rejected or defective goods are segregated and returned rather than accidentally issued for normal customer orders."
+      ],
+      [
+        "What is the role of EWM in vendor returns?",
+        "EWM executes physical warehouse activities such as picking, packing, staging and goods issue while ERP manages procurement and financial/document follow-up."
+      ],
+      [
+        "What should be checked if vendor-return picking fails?",
+        "Check the outbound document, stock availability and status, warehouse product data, batch/serial constraints, warehouse task determination and queues."
+      ],
+      [
+        "What confirms physical dispatch from the warehouse?",
+        "The configured goods-issue or shipment confirmation process records that the returned goods have left the warehouse."
+      ]
+    ],
+    "quiz": [
+      [
+        "Vendor returns normally move goods:",
+        [
+          "From warehouse to supplier",
+          "From supplier to customer",
+          "Between employees",
+          "Only within one bin"
+        ],
+        0,
+        "Vendor returns send goods back to the supplier."
+      ],
+      [
+        "Which activity is commonly part of vendor returns?",
+        [
+          "Picking and goods issue",
+          "Payroll posting",
+          "Invoice layout design",
+          "User creation"
+        ],
+        0,
+        "EWM executes outbound warehouse activities for the return."
+      ],
+      [
+        "What can prevent return picking?",
+        [
+          "Insufficient eligible stock",
+          "A user wallpaper",
+          "Printer brand",
+          "Calendar theme"
+        ],
+        0,
+        "The requested stock must be available and eligible."
+      ]
+    ]
+  },
+  {
+    "topic": "44. Warehouse Order Creation Rules (WOCR)",
+    "qa": [
+      [
+        "What is a Warehouse Order Creation Rule (WOCR)?",
+        "A WOCR controls how warehouse tasks are grouped into warehouse orders for execution by a resource or warehouse worker."
+      ],
+      [
+        "Why is WOCR used?",
+        "It improves execution efficiency by grouping compatible tasks, reducing travel and balancing workload while respecting operational constraints."
+      ],
+      [
+        "What are common WOCR components?",
+        "Filters, sorting rules, limits and consolidation criteria are common components used to determine which warehouse tasks are grouped."
+      ],
+      [
+        "What is an item filter in WOCR?",
+        "An item filter evaluates warehouse-task attributes and selects tasks that meet configured conditions for inclusion in a warehouse order."
+      ],
+      [
+        "What is the purpose of limits in WOCR?",
+        "Limits restrict the size of a warehouse order, for example by maximum weight, volume, number of tasks or other workload measures."
+      ],
+      [
+        "How do sorting rules help?",
+        "They define the sequence in which tasks are arranged, such as by activity area, aisle, bin sequence, priority or other configured criteria."
+      ],
+      [
+        "What is the difference between a warehouse task and warehouse order?",
+        "A warehouse task represents an individual warehouse movement; a warehouse order groups one or more tasks for execution."
+      ],
+      [
+        "What should be checked if tasks are not grouped as expected?",
+        "Review WOCR determination, filters, sorting, limits, consolidation criteria, activity area, process type and resource-related settings."
+      ]
+    ],
+    "quiz": [
+      [
+        "A WOCR groups:",
+        [
+          "Warehouse tasks into warehouse orders",
+          "Products into batches",
+          "Users into roles",
+          "Bins into storage sections"
+        ],
+        0,
+        "WOCR determines how WTs are grouped into WOs."
+      ],
+      [
+        "Which WOCR component restricts maximum weight?",
+        [
+          "Limit",
+          "Item filter",
+          "Printer profile",
+          "Door"
+        ],
+        0,
+        "Limits can cap weight, volume or task counts."
+      ],
+      [
+        "A warehouse task represents:",
+        [
+          "An individual warehouse movement",
+          "A group of employees",
+          "A purchasing contract",
+          "A delivery route"
+        ],
+        0,
+        "A WT describes a specific warehouse activity."
+      ]
+    ]
+  },
+  {
+    "topic": "45. RF Framework",
+    "qa": [
+      [
+        "What is the RF Framework in SAP EWM?",
+        "The RF Framework enables warehouse workers to execute warehouse activities using mobile devices, handheld scanners or RF terminals with real-time communication to EWM."
+      ],
+      [
+        "Which warehouse processes can use RF?",
+        "Depending on configuration, RF can support goods receipt, putaway, picking, replenishment, internal movements, packing, loading and physical inventory."
+      ],
+      [
+        "What is an RF transaction?",
+        "An RF transaction is a defined warehouse activity or step presented to the user on the RF device, such as confirming a warehouse task or performing a movement."
+      ],
+      [
+        "What is an RF menu?",
+        "An RF menu organizes available RF functions and transactions into a navigation structure for warehouse users."
+      ],
+      [
+        "Why are logical transactions and presentation profiles used?",
+        "They help tailor RF screens and process flows to the warehouse activity, device and user requirements."
+      ],
+      [
+        "What is resource login in RF?",
+        "It associates the RF session with a warehouse resource or user so that work and confirmations can be assigned and tracked."
+      ],
+      [
+        "What should be checked if an RF user cannot access a transaction?",
+        "Check user/resource assignment, RF menu and presentation profile, authorization, queue or process settings, and device/session configuration."
+      ],
+      [
+        "How does RF improve warehouse accuracy?",
+        "It guides workers through system-directed steps and captures confirmations at the point of activity, reducing manual entry and execution errors."
+      ]
+    ],
+    "quiz": [
+      [
+        "RF devices are mainly used for:",
+        [
+          "Real-time warehouse execution",
+          "Financial consolidation",
+          "Payroll processing",
+          "Graphic design"
+        ],
+        0,
+        "RF supports mobile execution of warehouse activities."
+      ],
+      [
+        "What does an RF menu provide?",
+        [
+          "Navigation to available RF functions",
+          "Batch expiry calculation only",
+          "Supplier invoices",
+          "Warehouse layout drawing"
+        ],
+        0,
+        "The menu organizes RF transactions for the worker."
+      ],
+      [
+        "Which activity can be executed using RF?",
+        [
+          "Confirming a warehouse task",
+          "Creating employee salary slips",
+          "Closing a fiscal year",
+          "Designing a product logo"
+        ],
+        0,
+        "Warehouse task confirmation is a common RF activity."
+      ]
+    ]
+  },
+  {
+    "topic": "46. Value-Added Services (VAS)",
+    "qa": [
+      [
+        "What is VAS in SAP EWM?",
+        "Value-Added Services are additional warehouse activities performed on products, such as labeling, packing, assembling, kitting, repacking or attaching promotional materials."
+      ],
+      [
+        "Why is VAS used?",
+        "VAS supports product customization, customer-specific requirements, packaging quality and preparation of goods before shipping or after receiving."
+      ],
+      [
+        "What is a VAS order?",
+        "A VAS order is a warehouse document used to plan and execute required value-added activities for specified products and quantities."
+      ],
+      [
+        "What is a VAS work center?",
+        "It is a designated warehouse location where VAS activities such as labeling, packing, assembling or repacking are performed."
+      ],
+      [
+        "What information can a VAS order contain?",
+        "It can contain the product, quantity, required VAS activities, work center and relevant execution information."
+      ],
+      [
+        "How does EWM integrate VAS with warehouse execution?",
+        "EWM coordinates the required warehouse tasks and work-center activities so products are moved to the VAS area, processed and then moved to the next step."
+      ],
+      [
+        "What should be checked if a VAS order is not created?",
+        "Check the relevant document flow, VAS determination, product and packaging data, process configuration and integration status."
+      ],
+      [
+        "How is VAS completion reflected?",
+        "The configured VAS activity and associated warehouse tasks are confirmed, allowing the product to proceed to packing, staging or the next process."
+      ]
+    ],
+    "quiz": [
+      [
+        "Which is an example of VAS?",
+        [
+          "Product labeling",
+          "Cycle counting only",
+          "Queue monitoring",
+          "Bin creation"
+        ],
+        0,
+        "Labeling is a common value-added service."
+      ],
+      [
+        "A VAS work center is:",
+        [
+          "A location for VAS activities",
+          "A financial company code",
+          "A shipping carrier",
+          "A user role"
+        ],
+        0,
+        "VAS activities are executed at a designated work center."
+      ],
+      [
+        "A VAS order helps plan:",
+        [
+          "Value-added activities and quantities",
+          "Employee leave",
+          "Vendor payment terms",
+          "Printer maintenance"
+        ],
+        0,
+        "It specifies the services and quantities to be processed."
+      ]
+    ]
+  },
+  {
+    "topic": "47. PP–EWM Integration",
+    "qa": [
+      [
+        "What is PP–EWM integration?",
+        "It connects SAP Production Planning with EWM so that warehouse staging, component supply and receipt of produced goods can be coordinated with production orders."
+      ],
+      [
+        "Why is integration required?",
+        "It ensures components are available at production supply areas at the right time and finished or semi-finished goods can be received into warehouse stock."
+      ],
+      [
+        "What is a production supply area (PSA)?",
+        "A PSA is a designated area that provides components to a production line or work center and can be mapped to warehouse execution processes."
+      ],
+      [
+        "What is staging for production?",
+        "Staging is the process of moving required components from warehouse storage to the production supply area based on production demand."
+      ],
+      [
+        "What is the difference between order-related and delivery-based staging?",
+        "They are different integration approaches for triggering and executing component supply; the selected method depends on the configured production and warehouse process."
+      ],
+      [
+        "How are finished goods received from production?",
+        "A goods receipt or production-related warehouse process creates the relevant inbound stock and EWM executes putaway or other configured steps."
+      ],
+      [
+        "What should be checked when components are not staged?",
+        "Check production demand, component availability, PSA mapping, staging method, warehouse request, stock-removal rules and interface status."
+      ],
+      [
+        "What is the role of EWM in production integration?",
+        "EWM manages the physical warehouse movements and staging execution while PP manages production planning and order requirements."
+      ]
+    ],
+    "quiz": [
+      [
+        "A PSA is used to:",
+        [
+          "Supply components to production",
+          "Store customer invoices",
+          "Manage employee shifts only",
+          "Create sales pricing"
+        ],
+        0,
+        "A PSA is the designated production supply location."
+      ],
+      [
+        "Staging moves components:",
+        [
+          "From warehouse to production supply area",
+          "From customer to supplier",
+          "From finance to sales",
+          "Only between company codes"
+        ],
+        0,
+        "Staging supplies production with required components."
+      ],
+      [
+        "Which module plans production orders?",
+        [
+          "SAP PP",
+          "SAP FI",
+          "SAP HCM",
+          "SAP SD only"
+        ],
+        0,
+        "PP manages production planning and orders."
+      ]
+    ]
+  },
+  {
+    "topic": "48. Stock Transport Orders (STO)",
+    "qa": [
+      [
+        "What is an STO in SAP EWM?",
+        "A Stock Transport Order is a purchasing document used to transfer materials between plants or storage locations and can drive delivery-based warehouse execution."
+      ],
+      [
+        "What is the difference between an STO and a stock transfer posting?",
+        "An STO is a purchasing document supporting a planned transfer and delivery process; a stock transfer posting is an inventory movement that may be simpler and may not use an STO delivery flow."
+      ],
+      [
+        "Can an STO be created with or without delivery?",
+        "Yes. The process can be configured for delivery-based or non-delivery-based stock transfers depending on the business scenario."
+      ],
+      [
+        "How does EWM support an STO?",
+        "EWM executes relevant outbound and inbound warehouse activities, such as picking, packing, goods issue, receiving, unloading and putaway."
+      ],
+      [
+        "What is the typical outbound flow for a delivery-based STO?",
+        "Create the STO, create the outbound delivery, distribute it to EWM, pick and pack, stage/load and post goods issue."
+      ],
+      [
+        "What happens at the receiving plant?",
+        "The inbound delivery is processed, goods are received, and the stock is put away according to the receiving warehouse process."
+      ],
+      [
+        "What is stock in transit?",
+        "It is stock that has left the issuing location but has not yet been received at the destination, according to the transfer process."
+      ],
+      [
+        "What should be checked if an STO delivery is not visible in EWM?",
+        "Check delivery creation and distribution, warehouse assignment, document status, integration queues and any application log errors."
+      ]
+    ],
+    "quiz": [
+      [
+        "STO is used to transfer materials between:",
+        [
+          "Plants or storage locations",
+          "Employees",
+          "Printers",
+          "Company email accounts"
+        ],
+        0,
+        "STOs support stock transfers between organizational locations."
+      ],
+      [
+        "Which step normally confirms dispatch in an outbound STO?",
+        [
+          "Post goods issue",
+          "Post goods receipt at source",
+          "Create a PSA",
+          "Run slotting"
+        ],
+        0,
+        "PGI records goods leaving the issuing plant."
+      ],
+      [
+        "Stock in transit means stock:",
+        [
+          "Dispatched but not yet received",
+          "Still in vendor production",
+          "Already scrapped",
+          "Not assigned to a product"
+        ],
+        0,
+        "It is between the issuing and receiving locations."
+      ]
+    ]
+  },
+  {
+    "topic": "49. Kit-to-Stock",
+    "qa": [
+      [
+        "What is Kit-to-Stock in SAP EWM?",
+        "Kit-to-Stock is a process in which components are assembled into a predefined kit in advance and the finished kit is stored as stock for future demand."
+      ],
+      [
+        "What is the main purpose of Kit-to-Stock?",
+        "It prepares kits in advance, improves order fulfilment speed and reduces processing time when customer or internal demand is received."
+      ],
+      [
+        "What is a kit in this process?",
+        "A kit is a predefined collection of two or more components grouped and managed as a finished kit product."
+      ],
+      [
+        "What is the role of a BOM?",
+        "The Bill of Materials defines the components and quantities required to assemble the kit."
+      ],
+      [
+        "How does Kit-to-Stock differ from Kit-to-Order?",
+        "Kit-to-Stock assembles and stores kits in advance; Kit-to-Order assembles components in response to a specific order or requirement."
+      ],
+      [
+        "What happens to components during kit assembly?",
+        "The required component quantities are consumed or assigned according to the configured assembly process and the finished kit is received as stock."
+      ],
+      [
+        "What should be checked if a kit cannot be assembled?",
+        "Check BOM validity, component availability, product master data, warehouse process configuration and any production or VAS integration."
+      ],
+      [
+        "How is a finished kit fulfilled?",
+        "It can be picked and shipped as a single kit product, following the configured outbound process."
+      ]
+    ],
+    "quiz": [
+      [
+        "Kit-to-Stock means kits are assembled:",
+        [
+          "In advance and stored",
+          "Only after each customer order",
+          "At the carrier depot",
+          "During goods issue only"
+        ],
+        0,
+        "The process builds finished kits ahead of demand."
+      ],
+      [
+        "What defines kit components and quantities?",
+        [
+          "Bill of Materials",
+          "Warehouse door",
+          "RF menu",
+          "Queue"
+        ],
+        0,
+        "The BOM specifies the kit structure."
+      ],
+      [
+        "A finished kit is generally managed as:",
+        [
+          "A kit product",
+          "A resource",
+          "A queue",
+          "A work center"
+        ],
+        0,
+        "The assembled kit is handled as a finished product."
+      ]
+    ]
+  },
+  {
+    "topic": "50. Kit-to-Order",
+    "qa": [
+      [
+        "What is Kit-to-Order in SAP EWM?",
+        "Kit-to-Order is a process in which components are picked and assembled into a kit in response to a specific customer order or requirement."
+      ],
+      [
+        "How does Kit-to-Order differ from Kit-to-Stock?",
+        "Kit-to-Order assembles on demand for a specific order; Kit-to-Stock assembles in advance and stores finished kits for future requirements."
+      ],
+      [
+        "What is the role of a BOM in Kit-to-Order?",
+        "The BOM identifies the components and quantities needed to fulfil the kit requirement."
+      ],
+      [
+        "What are typical process steps?",
+        "Receive the order or requirement, determine components, pick components, stage them, assemble the kit if required, pack and prepare it for shipment."
+      ],
+      [
+        "How does EWM contribute?",
+        "EWM manages component picking, warehouse tasks, staging, handling units, packing and physical movement of components and kits."
+      ],
+      [
+        "Why is component availability important?",
+        "The kit can only be assembled when all required components and quantities are available and eligible for the order."
+      ],
+      [
+        "What should be checked when kit components are missing?",
+        "Check BOM explosion or component determination, stock availability, batch/serial constraints, warehouse task creation and integration messages."
+      ],
+      [
+        "Can the assembly location be controlled?",
+        "Yes. The configured work center or staging/assembly area determines where the kit activities are performed."
+      ]
+    ],
+    "quiz": [
+      [
+        "Kit-to-Order assembly is triggered by:",
+        [
+          "A specific order or requirement",
+          "A fixed annual calendar only",
+          "A cycle count",
+          "A queue timeout"
+        ],
+        0,
+        "The kit is assembled to fulfil a specific requirement."
+      ],
+      [
+        "Which master data defines kit structure?",
+        [
+          "BOM",
+          "Storage bin sort sequence",
+          "Resource group",
+          "Door determination"
+        ],
+        0,
+        "The BOM lists required components and quantities."
+      ],
+      [
+        "What must be available before assembly?",
+        [
+          "Required components",
+          "Only an empty bin",
+          "A carrier invoice",
+          "A printer queue"
+        ],
+        0,
+        "The required components must be available for assembly."
+      ]
+    ]
+  },
+  {
+    "topic": "51. Reverse Kitting",
+    "qa": [
+      [
+        "What is Reverse Kitting in SAP EWM?",
+        "Reverse Kitting is the process of dismantling an assembled kit into its individual components so that they can be returned to inventory or used in another process."
+      ],
+      [
+        "Why is Reverse Kitting performed?",
+        "It can recover components when a kit is no longer required as a complete unit, reduce waste and support separate sales or warehouse operations."
+      ],
+      [
+        "What is the difference between kitting and reverse kitting?",
+        "Kitting combines components to create a kit; reverse kitting dismantles an existing kit into its original components."
+      ],
+      [
+        "How does Reverse Kitting differ from Kit-to-Stock?",
+        "Kit-to-Stock assembles and stores kits in advance; Reverse Kitting breaks down an existing kit and makes its components available for separate use."
+      ],
+      [
+        "What is the role of the BOM?",
+        "The BOM identifies the components and quantities associated with the kit and can guide the dismantling and recovery process."
+      ],
+      [
+        "What happens to recovered components?",
+        "They are returned to the appropriate stock according to the configured warehouse and inventory process, including any required inspection or status control."
+      ],
+      [
+        "What should be checked before reverse kitting?",
+        "Check the kit product, BOM validity, kit quantity, component recovery rules, stock status and process configuration."
+      ],
+      [
+        "Can all kits automatically be dismantled?",
+        "No. The ability to dismantle depends on the product setup, BOM, business rules and configured warehouse or production process."
+      ]
+    ],
+    "quiz": [
+      [
+        "Reverse Kitting does what?",
+        [
+          "Breaks a kit into components",
+          "Combines components into a kit",
+          "Creates a warehouse order",
+          "Performs cycle counting"
+        ],
+        0,
+        "Reverse Kitting dismantles an assembled kit."
+      ],
+      [
+        "Which data helps identify kit components?",
+        [
+          "BOM",
+          "Queue priority",
+          "Door calendar",
+          "Resource login"
+        ],
+        0,
+        "The BOM defines the kit structure."
+      ],
+      [
+        "Recovered components are generally:",
+        [
+          "Returned to inventory",
+          "Automatically deleted",
+          "Converted to vendors",
+          "Posted as revenue"
+        ],
+        0,
+        "The process makes usable components available again."
+      ]
+    ]
+  },
+  {
+    "topic": "52. Cross-Docking",
+    "qa": [
+      [
+        "What is Cross-Docking in SAP EWM?",
+        "Cross-Docking is a warehouse process in which incoming goods are moved directly or with minimal storage to an outbound delivery or requirement instead of being put away into regular storage."
+      ],
+      [
+        "What is the main purpose of Cross-Docking?",
+        "It reduces storage time and handling, improves warehouse efficiency and speeds up order fulfilment."
+      ],
+      [
+        "What are common Cross-Docking types?",
+        "Common scenarios include planned cross-docking, opportunistic cross-docking and flow-through processing, depending on system configuration and business process."
+      ],
+      [
+        "What is planned Cross-Docking?",
+        "It coordinates inbound and outbound requirements in advance so incoming goods can be directed to the intended outbound demand."
+      ],
+      [
+        "What is opportunistic Cross-Docking?",
+        "It identifies incoming stock that can fulfil existing outbound requirements instead of placing that stock into regular storage."
+      ],
+      [
+        "What is flow-through processing?",
+        "Goods flow through receiving and dispatch with minimal or no storage, based on the configured process."
+      ],
+      [
+        "What should be checked if cross-docking is not proposed?",
+        "Check inbound and outbound document data, product and quantity matching, availability, determination rules, timing and process configuration."
+      ],
+      [
+        "Does Cross-Docking always mean goods bypass every warehouse activity?",
+        "No. Goods may still require receiving, identification, staging, consolidation or other handling before dispatch."
+      ]
+    ],
+    "quiz": [
+      [
+        "Cross-Docking aims to:",
+        [
+          "Move inbound goods to outbound with minimal storage",
+          "Store all goods long term",
+          "Perform inventory valuation",
+          "Create supplier master data"
+        ],
+        0,
+        "Cross-Docking reduces storage and handling time."
+      ],
+      [
+        "Opportunistic Cross-Docking identifies:",
+        [
+          "Incoming stock that can fulfil outbound demand",
+          "Expired stock only",
+          "Empty handling units",
+          "Unassigned employees"
+        ],
+        0,
+        "It matches incoming stock to existing outbound requirements."
+      ],
+      [
+        "Planned Cross-Docking is coordinated:",
+        [
+          "In advance",
+          "Only after goods issue",
+          "Only during annual count",
+          "Without outbound demand"
+        ],
+        0,
+        "Planned Cross-Docking uses known inbound and outbound requirements."
+      ]
+    ]
+  },
+  {
+    "topic": "53. Labor Management",
+    "qa": [
+      [
+        "What is Labor Management in SAP EWM?",
+        "Labor Management helps monitor, measure and optimize warehouse employees' productivity by tracking the time required to perform warehouse activities."
+      ],
+      [
+        "What is the main purpose of Labor Management?",
+        "It measures employee performance, analyzes workload and helps managers plan labor resources and identify productivity improvements."
+      ],
+      [
+        "What are engineered labor standards (ELS)?",
+        "ELS define expected times for warehouse activities under specified conditions and can be compared with actual execution times."
+      ],
+      [
+        "What is the difference between planned and actual time?",
+        "Planned time is the expected duration based on standards; actual time is the time recorded for the employee's completed activity."
+      ],
+      [
+        "What are common Labor Management capabilities?",
+        "Labor planning, employee performance measurement, engineered labor standards, workload analysis and productivity reporting."
+      ],
+      [
+        "Why are workload standards important?",
+        "They provide a consistent basis for estimating work, comparing performance and identifying bottlenecks or training needs."
+      ],
+      [
+        "What should be checked if labor time is inaccurate?",
+        "Check activity data, standard values, resource and employee assignments, time recording, work measurement conditions and relevant configuration."
+      ],
+      [
+        "How can managers use labor reports?",
+        "They can compare planned and actual performance, identify process constraints, allocate resources and plan continuous improvement."
+      ]
+    ],
+    "quiz": [
+      [
+        "ELS stands for:",
+        [
+          "Engineered Labor Standard",
+          "Enterprise Logistics Stock",
+          "External Loading Schedule",
+          "Employee Leave System"
+        ],
+        0,
+        "ELS defines expected time for warehouse activities."
+      ],
+      [
+        "Actual time is:",
+        [
+          "Time taken to complete the activity",
+          "The planned standard",
+          "The carrier transit time",
+          "The shift duration only"
+        ],
+        0,
+        "Actual time is recorded execution time."
+      ],
+      [
+        "Labor Management supports:",
+        [
+          "Productivity and workload analysis",
+          "Only invoice posting",
+          "Only batch creation",
+          "Only bin naming"
+        ],
+        0,
+        "It helps measure and improve warehouse workforce performance."
+      ]
+    ]
+  },
+  {
+    "topic": "54. Quantity Classification",
+    "qa": [
+      [
+        "What is Quantity Classification in SAP EWM?",
+        "Quantity Classification is used to classify stock quantities according to specific business requirements, helping distinguish quantities for warehouse processes and inventory handling where the configured functionality supports it."
+      ],
+      [
+        "Why is quantity classification important?",
+        "It can improve stock visibility and control by distinguishing quantities with different operational or business treatment."
+      ],
+      [
+        "What is quantity-based stock differentiation?",
+        "It distinguishes quantities of the same product according to configured characteristics or business rules, such as standard, blocked or reserved quantities."
+      ],
+      [
+        "How does quantity classification differ from stock type?",
+        "Stock type identifies the usability or status of stock, while quantity classification differentiates quantities according to the configured business classification."
+      ],
+      [
+        "How can product master data be relevant?",
+        "Product-specific data and warehouse settings may support quantity-related decisions and processing, depending on the implemented functionality."
+      ],
+      [
+        "Can quantity classification change the physical product?",
+        "No. It classifies or differentiates quantities for system handling; it does not change the physical identity of the product."
+      ],
+      [
+        "What should be checked if a quantity classification is missing?",
+        "Check the relevant product and stock data, classification configuration, business process, document flow and integration."
+      ],
+      [
+        "Why should users avoid assuming every classification is a standard stock type?",
+        "Quantity classification and stock type serve different purposes and must be interpreted according to the configured solution."
+      ]
+    ],
+    "quiz": [
+      [
+        "Quantity classification is used to:",
+        [
+          "Differentiate stock quantities for business processes",
+          "Rename warehouse doors",
+          "Assign employees",
+          "Create a delivery route"
+        ],
+        0,
+        "It classifies quantities according to configured requirements."
+      ],
+      [
+        "Stock type generally identifies:",
+        [
+          "Usability or status of stock",
+          "The number of warehouse workers",
+          "The product's sales price",
+          "The RF screen color"
+        ],
+        0,
+        "Stock type indicates whether stock is unrestricted, quality, blocked, etc."
+      ],
+      [
+        "Quantity classification changes:",
+        [
+          "System classification of quantity",
+          "Physical product identity",
+          "Supplier address",
+          "Warehouse number"
+        ],
+        0,
+        "It differentiates quantities in system processing."
+      ]
+    ]
+  },
+  {
+    "topic": "55. Rearrangements",
+    "qa": [
+      [
+        "What are rearrangements in SAP EWM?",
+        "Rearrangements are warehouse movements used to reorganize stock within a warehouse, for example to improve space utilization, consolidate stock or move products to more suitable storage locations."
+      ],
+      [
+        "Why are rearrangements performed?",
+        "They can improve warehouse space utilization, reduce travel, consolidate partial quantities and align stock with storage or operational requirements."
+      ],
+      [
+        "How are rearrangements executed?",
+        "They are generally executed through warehouse tasks or warehouse movements determined by the configured process, source and destination bins, and stock attributes."
+      ],
+      [
+        "What is the difference between rearrangement and replenishment?",
+        "Rearrangement reorganizes existing stock within the warehouse; replenishment moves stock to a picking or other destination to maintain required availability."
+      ],
+      [
+        "What should be considered before rearranging stock?",
+        "Consider bin capacity, storage type and section rules, product storage requirements, stock status, batch/serial constraints and open warehouse tasks."
+      ],
+      [
+        "Can rearrangements be planned or ad hoc?",
+        "Depending on the process, rearrangements may be initiated as planned warehouse optimization activities or as ad hoc movements."
+      ],
+      [
+        "What should be checked if a rearrangement warehouse task cannot be created?",
+        "Check source stock, destination bin capacity and compatibility, warehouse process type, stock-removal and putaway rules, and any blocking status."
+      ],
+      [
+        "How can rearrangements support warehouse efficiency?",
+        "They can reduce unnecessary travel, free high-demand locations and improve the placement and consolidation of inventory."
+      ]
+    ],
+    "quiz": [
+      [
+        "Rearrangement is mainly used to:",
+        [
+          "Reorganize stock within a warehouse",
+          "Create a customer invoice",
+          "Plan employee leave",
+          "Change a vendor bank account"
+        ],
+        0,
+        "It optimizes stock placement and warehouse layout."
+      ],
+      [
+        "Rearrangement differs from replenishment because replenishment:",
+        [
+          "Supplies stock to a destination such as a picking area",
+          "Only changes batch classification",
+          "Always returns goods to vendor",
+          "Does not move stock"
+        ],
+        0,
+        "Replenishment maintains stock availability at a target location."
+      ],
+      [
+        "A destination bin should be checked for:",
+        [
+          "Capacity and storage compatibility",
+          "Employee salary",
+          "Supplier tax code",
+          "Carrier invoice"
+        ],
+        0,
+        "The destination must be suitable for the product and quantity."
+      ]
+    ]
+  },
+  {
+    "topic": "56. SAP TM–EWM Integration",
+    "qa": [
+      [
+        "What is SAP TM–EWM integration?",
+        "It connects transportation planning and execution in SAP TM with warehouse execution in SAP EWM. It aligns freight, deliveries, vehicle arrivals, loading, unloading and goods movements."
+      ],
+      [
+        "What is a Transportation Unit (TU) in SAP EWM?",
+        "A TU represents a vehicle or transportation resource arriving at or departing from the warehouse. It supports check-in, door assignment, loading, unloading and check-out."
+      ],
+      [
+        "How do SAP TM and SAP EWM communicate?",
+        "They communicate through configured integration mechanisms, which can include delivery-based integration and transportation-related documents such as freight units, freight orders and transportation units."
+      ],
+      [
+        "What is the role of an outbound delivery in TM–EWM integration?",
+        "It carries goods-to-ship information such as products, quantities and ship-to details. EWM uses it for warehouse execution while TM uses the transportation demand for planning and execution."
+      ],
+      [
+        "What is the role of an inbound delivery in TM–EWM integration?",
+        "It provides expected goods-receipt information. EWM plans unloading and warehouse activities while TM supports transportation planning and execution of the incoming shipment."
+      ],
+      [
+        "What is the difference between a Freight Unit and a Freight Order?",
+        "A Freight Unit represents transportation demand and can be created from orders or deliveries. A Freight Order represents planned transportation execution and contains carrier, vehicle, stages and delivery assignments."
+      ],
+      [
+        "What is the role of a TU in outbound processing?",
+        "It coordinates vehicle arrival, door assignment, loading and departure, helping align the planned freight movement with actual warehouse loading."
+      ],
+      [
+        "How does TM support loading activities in EWM?",
+        "TM provides freight assignments and schedules. EWM performs staging, loading and goods issue, and status updates are exchanged according to the integration setup."
+      ],
+      [
+        "What is the role of a door in TM–EWM integration?",
+        "A door is a physical loading or unloading location. Door determination and assignment coordinate vehicle positioning with warehouse activities and transportation schedules."
+      ],
+      [
+        "How is goods issue handled in TM–EWM integration?",
+        "EWM executes picking, packing, staging and loading, then posts goods issue at the configured process step. Delivery and status updates are communicated to the integrated system."
+      ],
+      [
+        "How can TM plan transportation for multiple deliveries?",
+        "TM can consolidate compatible transportation requirements into Freight Units and plan them together in a Freight Order, improving vehicle utilization and delivery scheduling."
+      ]
+    ],
+    "quiz": [
+      [
+        "What does a Transportation Unit represent?",
+        [
+          "A warehouse bin",
+          "A vehicle or transportation resource",
+          "A product master",
+          "A freight invoice"
+        ],
+        1,
+        "A TU represents the vehicle/resource visiting or leaving the warehouse."
+      ],
+      [
+        "Which document represents planned transportation execution?",
+        [
+          "Freight Order",
+          "Storage Bin",
+          "Warehouse Task",
+          "Physical Inventory Document"
+        ],
+        0,
+        "A Freight Order represents the planned execution of transportation."
+      ],
+      [
+        "Which system executes picking, packing and staging?",
+        [
+          "SAP TM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "EWM performs warehouse execution activities."
+      ],
+      [
+        "What is a door in warehouse integration?",
+        [
+          "A storage section",
+          "A physical loading/unloading location",
+          "A queue",
+          "A carrier"
+        ],
+        1,
+        "Doors are physical vehicle loading and unloading locations."
+      ],
+      [
+        "What is the main benefit of consolidating deliveries in TM?",
+        [
+          "More manual work",
+          "Lower vehicle utilization",
+          "Optimized transportation and vehicle utilization",
+          "Removal of delivery documents"
+        ],
+        2,
+        "Compatible deliveries can be planned together to improve utilization and costs."
+      ]
+    ]
+  },
+  {
+    "topic": "57. Cartonization Planning",
+    "qa": [
+      [
+        "What is cartonization planning in SAP EWM?",
+        "Cartonization planning determines suitable cartons or packaging options for products and quantities based on dimensions, weight, packaging rules and available materials."
+      ],
+      [
+        "What is the objective of cartonization planning?",
+        "Its objective is to propose suitable packaging that protects products, respects weight and dimension limits, and uses packaging space efficiently."
+      ],
+      [
+        "What master data is important for cartonization planning?",
+        "Relevant data includes product dimensions and weight, packaging material dimensions and maximum weight, packaging specifications, and packing instructions."
+      ],
+      [
+        "What is the role of packaging material?",
+        "Packaging material represents cartons, boxes, pallets or other materials. Its dimensions, weight and HU settings help determine suitability for the products being packed."
+      ],
+      [
+        "How does EWM determine an appropriate carton size?",
+        "Depending on the configured method, EWM evaluates product quantities, dimensions, weights and available packaging options to propose suitable cartons."
+      ],
+      [
+        "What is the difference between cartonization planning and execution?",
+        "Planning determines suitable cartons and packing proposals. Execution carries out the physical packing according to the proposal and warehouse process."
+      ],
+      [
+        "Can multiple products be packed into one carton?",
+        "Yes, when the configured planning method and packaging rules allow it and the combined quantity, dimensions, weight and product compatibility meet requirements."
+      ],
+      [
+        "What happens if no suitable carton is found?",
+        "The system may not generate a proposal or may require an alternative packaging option. Check product dimensions, carton master data, weight limits and packaging rules."
+      ],
+      [
+        "What is the role of Handling Units in cartonization?",
+        "HUs represent physically packed units such as cartons or pallets. Cartonization proposals can support creation of appropriately sized HUs during packing."
+      ],
+      [
+        "How does product weight affect cartonization?",
+        "Product and packaging weight are evaluated against carton weight limits. Incorrect weight data can cause unsuitable proposals or capacity issues."
+      ],
+      [
+        "What is the difference between cartonization planning and packing instructions?",
+        "Cartonization planning selects suitable packaging options; packing instructions or packaging specifications define the rules and steps for packing products into HUs."
+      ]
+    ],
+    "quiz": [
+      [
+        "Which data is evaluated for carton proposals?",
+        [
+          "Product dimensions and weight",
+          "Employee attendance",
+          "Vendor bank details",
+          "Sales office address"
+        ],
+        0,
+        "Dimensions and weight are key cartonization inputs."
+      ],
+      [
+        "What does an HU represent?",
+        [
+          "A physical packed unit",
+          "A purchasing group",
+          "A freight invoice",
+          "A warehouse number"
+        ],
+        0,
+        "Handling Units represent physically packed units such as cartons or pallets."
+      ],
+      [
+        "What should be checked when no carton proposal is found?",
+        [
+          "Only carrier name",
+          "Product dimensions and weight limits",
+          "Employee ID",
+          "Company code currency"
+        ],
+        1,
+        "Product and packaging data and rules determine carton suitability."
+      ],
+      [
+        "What do packing instructions define?",
+        [
+          "Packing rules and steps",
+          "Freight rates",
+          "Storage bin coordinates only",
+          "Financial postings"
+        ],
+        0,
+        "Packing instructions define how products are packed and packaging levels/quantities."
+      ],
+      [
+        "Can multiple products share a carton?",
+        [
+          "Never",
+          "Yes, if rules and capacity allow",
+          "Only if products have no dimensions",
+          "Only during goods issue"
+        ],
+        1,
+        "Combined weight, dimensions and compatibility must satisfy the configured rules."
+      ]
+    ]
+  },
+  {
+    "topic": "58. Storage Type Groups",
+    "qa": [
+      [
+        "What is a storage type group in SAP EWM?",
+        "A storage type group groups storage types for warehouse process determination, particularly to support putaway and stock removal across a logical set of storage areas."
+      ],
+      [
+        "Why are storage type groups used?",
+        "They simplify and standardize warehouse process determination by allowing related storage types to be treated as a group rather than maintaining every process decision separately."
+      ],
+      [
+        "How are storage type groups related to storage type search sequences?",
+        "A search sequence can use storage type groups to identify eligible storage types in a defined order for putaway or stock removal."
+      ],
+      [
+        "Can one storage type group contain multiple storage types?",
+        "Yes. A group can represent multiple storage types that share a business or process purpose, subject to configuration."
+      ],
+      [
+        "What is the benefit of grouping storage types for putaway?",
+        "It helps EWM search across suitable storage areas according to configured priorities, material compatibility, capacity and warehouse process requirements."
+      ],
+      [
+        "How can storage type groups support stock removal?",
+        "They can be used in stock-removal determination to search eligible storage types according to the configured sequence and strategy."
+      ],
+      [
+        "Are storage type groups physical warehouse locations?",
+        "No. They are logical grouping/configuration elements. The actual physical storage areas are storage types, sections and bins."
+      ],
+      [
+        "What should be considered when designing a storage type group?",
+        "Consider warehouse process purpose, storage type characteristics, material compatibility, capacity, putaway/removal strategies and search priorities."
+      ],
+      [
+        "What is the difference between a storage type and a storage type group?",
+        "A storage type is a physical/logical warehouse area with its own controls. A storage type group logically combines storage types for process determination."
+      ],
+      [
+        "What could cause an expected storage type not to be selected?",
+        "Possible causes include missing group assignment, search-sequence configuration, incompatible stock/material, capacity restrictions or warehouse process settings."
+      ]
+    ],
+    "quiz": [
+      [
+        "A storage type group is primarily a:",
+        [
+          "Physical bin",
+          "Logical grouping of storage types",
+          "Handling Unit",
+          "Warehouse order"
+        ],
+        1,
+        "It logically groups storage types for process determination."
+      ],
+      [
+        "Which process may use storage type groups?",
+        [
+          "Putaway and stock removal",
+          "Payroll",
+          "Invoice verification only",
+          "User administration"
+        ],
+        0,
+        "Groups can support storage type search for putaway and removal."
+      ],
+      [
+        "Are storage type groups physical locations?",
+        [
+          "Yes, they are bins",
+          "No, they are logical configuration elements",
+          "Yes, they are doors",
+          "No, they are products"
+        ],
+        1,
+        "Physical areas are represented by storage types and bins."
+      ],
+      [
+        "What determines which storage type is searched first?",
+        [
+          "Configured search sequence",
+          "Employee seniority",
+          "Vendor number",
+          "Billing date"
+        ],
+        0,
+        "Search sequences define the order for eligible storage types."
+      ],
+      [
+        "Which is a reason a storage type may not be selected?",
+        [
+          "Capacity restriction",
+          "Product description language",
+          "User theme",
+          "Printer model"
+        ],
+        0,
+        "Capacity and compatibility can prevent selection."
+      ]
+    ]
+  },
+  {
+    "topic": "62. SAP S/4HANA Organizational Structure",
+    "qa": [
+      [
+        "What is an organizational structure in SAP S/4HANA?",
+        "It represents how a company is organized in SAP through units such as client, company, company code, plant, storage location, purchasing organization and sales organization."
+      ],
+      [
+        "What is a client in SAP S/4HANA?",
+        "A client is the highest organizational level and a self-contained business environment with its own master and application data."
+      ],
+      [
+        "What is a company in SAP S/4HANA?",
+        "A company represents a corporate group and can include multiple company codes. It is commonly used for consolidated financial reporting."
+      ],
+      [
+        "What is a company code?",
+        "A company code is the smallest organizational unit for which a complete set of financial statements can be created. It has its own legal accounting records."
+      ],
+      [
+        "What is a plant?",
+        "A plant is an organizational unit where materials are produced, stored or distributed. It supports procurement, inventory, production and warehouse integration."
+      ],
+      [
+        "What is a storage location?",
+        "A storage location is an organizational unit within a plant used to differentiate and manage material stocks. One plant can have multiple storage locations."
+      ],
+      [
+        "What is a purchasing organization?",
+        "It is responsible for procurement activities such as negotiating purchasing conditions, managing suppliers and purchasing materials or services."
+      ],
+      [
+        "What is a purchasing group?",
+        "A purchasing group represents an individual buyer or group of buyers responsible for specific purchasing activities."
+      ],
+      [
+        "What is a sales organization?",
+        "A sales organization is responsible for selling and distributing products or services and managing sales-related activities and customer relationships."
+      ],
+      [
+        "What are distribution channel and division?",
+        "A distribution channel describes how products or services reach customers, while a division represents a product line or product group."
+      ],
+      [
+        "How are plant and storage location related?",
+        "A storage location belongs to a plant and separates material stocks within that plant. A plant can contain several storage locations."
+      ]
+    ],
+    "quiz": [
+      [
+        "What is the highest organizational level in SAP?",
+        [
+          "Company code",
+          "Client",
+          "Plant",
+          "Storage location"
+        ],
+        1,
+        "Client is the highest organizational level."
+      ],
+      [
+        "Which unit creates a complete set of financial statements?",
+        [
+          "Company code",
+          "Storage location",
+          "Purchasing group",
+          "Division"
+        ],
+        0,
+        "A company code is the smallest unit for complete financial statements."
+      ],
+      [
+        "Where are materials produced, stored or distributed?",
+        [
+          "Plant",
+          "Client",
+          "Purchasing group",
+          "Sales channel"
+        ],
+        0,
+        "Plant supports production, storage and distribution."
+      ],
+      [
+        "Which unit manages procurement negotiations and suppliers?",
+        [
+          "Sales organization",
+          "Purchasing organization",
+          "Storage location",
+          "Division"
+        ],
+        1,
+        "Purchasing organization is responsible for procurement."
+      ],
+      [
+        "A storage location belongs to a:",
+        [
+          "Client",
+          "Plant",
+          "Purchasing group",
+          "Sales organization"
+        ],
+        1,
+        "Storage locations are assigned within a plant."
+      ]
+    ]
+  },
+  {
+    "topic": "63. SAP EWM Organizational Structure",
+    "qa": [
+      [
+        "What is the warehouse number in SAP EWM?",
+        "The warehouse number is the highest-level organizational unit for managing warehouse operations. It represents a warehouse complex and controls activities such as goods receipt, putaway, picking, packing and goods issue."
+      ],
+      [
+        "What is a storage type?",
+        "A storage type is a subdivision of a warehouse used to classify storage areas by physical characteristics or operational purpose, such as high-rack, bulk, picking or goods-receipt areas."
+      ],
+      [
+        "What is a storage section?",
+        "A storage section is a subdivision of a storage type used to group storage bins with similar characteristics and support appropriate storage-area determination."
+      ],
+      [
+        "What is a storage bin?",
+        "A storage bin is the smallest addressable physical storage location in EWM where products are stored. It can have attributes such as capacity, maximum weight and storage restrictions."
+      ],
+      [
+        "What is an activity area?",
+        "An activity area groups storage bins for a specific warehouse activity such as picking, putaway or physical inventory and helps organize warehouse tasks."
+      ],
+      [
+        "What is a work center?",
+        "A work center is a designated area where warehouse activities such as packing, deconsolidation, weighing and quality inspection are performed."
+      ],
+      [
+        "What is a Warehouse Process Type (WPT)?",
+        "A WPT controls how a warehouse task is processed. It determines task-related settings including process category and relevant stock-movement controls."
+      ],
+      [
+        "What is a storage type role?",
+        "A storage type role defines the operational purpose of a storage type, for example goods receipt area, high-rack storage, picking area, work center or cross-docking area."
+      ],
+      [
+        "What is the difference between storage type and storage section?",
+        "A storage type represents a major storage area; a storage section divides it into smaller groups of bins with similar characteristics."
+      ],
+      [
+        "Explain the EWM warehouse structure hierarchy.",
+        "A typical hierarchy is warehouse number, storage type, storage section and storage bin. Activity areas and work centers support warehouse execution activities."
+      ]
+    ],
+    "quiz": [
+      [
+        "What is the highest organizational unit in EWM warehouse structure?",
+        [
+          "Storage bin",
+          "Warehouse number",
+          "Storage section",
+          "Activity area"
+        ],
+        1,
+        "Warehouse number represents the warehouse complex."
+      ],
+      [
+        "What is the smallest addressable storage location?",
+        [
+          "Storage type",
+          "Storage section",
+          "Storage bin",
+          "Warehouse number"
+        ],
+        2,
+        "Products are physically stored in storage bins."
+      ],
+      [
+        "Which element groups bins for picking or putaway?",
+        [
+          "Activity area",
+          "Company code",
+          "Freight order",
+          "Purchasing group"
+        ],
+        0,
+        "Activity areas group bins by warehouse activity."
+      ],
+      [
+        "What controls warehouse task processing settings?",
+        [
+          "Warehouse Process Type",
+          "Storage location",
+          "Company",
+          "Division"
+        ],
+        0,
+        "WPT controls how warehouse tasks are processed."
+      ],
+      [
+        "Which is an example of a work center activity?",
+        [
+          "Packing",
+          "Freight planning",
+          "Financial closing",
+          "Sales pricing"
+        ],
+        0,
+        "Packing and weighing are common work center activities."
+      ]
+    ]
+  },
+  {
+    "topic": "64. Bulk Storage Type",
+    "qa": [
+      [
+        "What is bulk storage in SAP EWM?",
+        "Bulk storage is designed to store large quantities of materials in bulk arrangements, such as floor stacks, rows or blocks, without an individual bin for every pallet."
+      ],
+      [
+        "What is the main purpose of bulk storage?",
+        "It maximizes warehouse space utilization and simplifies storage of large quantities of similar materials while reducing handling activities."
+      ],
+      [
+        "How does bulk storage differ from standard storage?",
+        "Standard storage typically manages individual bins or handling-unit positions. Bulk storage manages larger quantities in rows, stacks or blocks using capacity and access rules."
+      ],
+      [
+        "What is a bulk storage section?",
+        "It is a logical subdivision of a bulk storage type used to organize storage areas based on material characteristics, storage requirements or operational needs."
+      ],
+      [
+        "What is a bulk storage bin?",
+        "It represents a storage location within a bulk storage area and can accommodate multiple handling units or quantities depending on configuration."
+      ],
+      [
+        "What is the difference between bulk storage and pallet storage?",
+        "Bulk storage stores large quantities of similar materials in bulk arrangements. Pallet storage uses individual pallet positions or rack locations, often with separate bin identification."
+      ],
+      [
+        "What is the role of storage type in bulk storage?",
+        "It defines storage behavior and controls putaway, stock removal, capacity checks, addition to stock, mixed storage and other operational settings."
+      ],
+      [
+        "Which putaway strategy is commonly used in bulk storage?",
+        "Bulk storage uses a bulk storage putaway strategy that considers material compatibility, capacity, existing stock arrangement and warehouse process type."
+      ],
+      [
+        "How does EWM determine a bulk storage bin?",
+        "It evaluates the storage type search sequence, WPT, bulk storage strategy, material compatibility and available capacity."
+      ],
+      [
+        "What is a capacity check in bulk storage?",
+        "It verifies whether the selected bulk bin has enough capacity, considering configured limits such as quantity, weight, volume or number of storage units."
+      ],
+      [
+        "Can multiple HUs be stored in one bulk bin?",
+        "Yes, subject to storage behavior and capacity settings. EWM checks whether the bin can accommodate additional HUs."
+      ],
+      [
+        "What is addition to stock in bulk storage?",
+        "It controls whether new stock can be placed into an existing bin containing the same or compatible material, improving space utilization."
+      ],
+      [
+        "What is mixed storage?",
+        "Mixed storage determines whether different materials, batches or stock types may be stored together in one bin, according to configured compatibility and restrictions."
+      ],
+      [
+        "How is stock removal managed in bulk storage?",
+        "EWM selects stock based on configured removal strategies, availability, batch requirements and capacity, then creates warehouse tasks for the required quantity."
+      ]
+    ],
+    "quiz": [
+      [
+        "Bulk storage is most suitable for:",
+        [
+          "Large quantities of similar materials",
+          "One unique item per tiny bin only",
+          "Office supplies only",
+          "Customer master records"
+        ],
+        0,
+        "Bulk storage is designed for large quantities of similar materials."
+      ],
+      [
+        "Which factor is checked during bulk putaway?",
+        [
+          "Material compatibility",
+          "Employee payroll",
+          "Sales commission",
+          "Invoice currency"
+        ],
+        0,
+        "Compatibility and capacity influence bulk storage determination."
+      ],
+      [
+        "What does addition to stock control?",
+        [
+          "Whether stock can be added to an existing bin",
+          "Whether a carrier is selected",
+          "Whether a sales order is billed",
+          "Whether a user can log in"
+        ],
+        0,
+        "It controls adding compatible stock to an existing storage bin."
+      ],
+      [
+        "Bulk bin capacity may be checked by:",
+        [
+          "Quantity, weight or volume",
+          "Employee age",
+          "Sales organization",
+          "Vendor rating"
+        ],
+        0,
+        "Capacity checks use configured physical or quantity limits."
+      ],
+      [
+        "Mixed storage determines whether:",
+        [
+          "Different materials or batches can share a bin",
+          "A warehouse has two clients",
+          "A door can be painted",
+          "A user can create a report"
+        ],
+        0,
+        "Mixed storage governs co-storage based on configuration."
+      ]
+    ]
+  },
+  {
+    "topic": "65. Exception Handling and Exception Codes",
+    "qa": [
+      [
+        "What is exception handling in SAP EWM?",
+        "It manages unexpected situations or deviations during warehouse operations, such as stock shortages, damaged products, incorrect quantities or bin-related problems, without necessarily stopping the entire process."
+      ],
+      [
+        "What are exception codes?",
+        "Exception codes are predefined codes used to identify and record specific deviations during warehouse activities. They help determine how the system handles the exception and whether follow-up actions are triggered."
+      ],
+      [
+        "What is the main purpose of exception codes?",
+        "They help handle operational problems efficiently, maintain inventory accuracy, improve process transparency and reduce manual intervention."
+      ],
+      [
+        "What are common warehouse exception scenarios?",
+        "Examples include short pick, difference quantity, damaged stock, wrong bin, HU exception and resource-related exception."
+      ],
+      [
+        "What is the difference between an exception code and an exception code group?",
+        "An exception code identifies a specific warehouse exception. An exception code group organizes multiple codes for easier assignment and management."
+      ],
+      [
+        "Where are exception codes configured?",
+        "They are configured in SAP EWM Customizing (IMG) under exception-handling configuration, including code groups, codes, process assignment and follow-up actions/control indicators."
+      ],
+      [
+        "What is the difference between physical and logical exceptions?",
+        "A physical exception results from an actual warehouse issue such as damaged or missing stock. A logical exception results from system or process issues such as incorrect determination or missing configuration."
+      ],
+      [
+        "What happens when an operator enters an exception code during picking?",
+        "The operator enters the configured code through RF or warehouse-task processing. Depending on configuration, EWM records the exception, adjusts confirmed quantity or task status, and triggers follow-up processing."
+      ],
+      [
+        "What is a short-pick exception?",
+        "It occurs when the operator cannot pick the full quantity requested in a warehouse task. The difference is processed according to the configured exception settings."
+      ],
+      [
+        "What is the role of exception codes in the RF framework?",
+        "They allow operators to report deviations directly during RF-based picking, putaway and other warehouse activities."
+      ],
+      [
+        "What is the Difference Analyzer?",
+        "It is used to analyze and process stock differences identified during warehouse operations or physical inventory, investigate causes and support required quantity adjustments."
+      ],
+      [
+        "What is the difference between an exception code and a WPT?",
+        "An exception code identifies an unexpected deviation and may trigger follow-up actions. A WPT controls normal warehouse task processing and movement-related parameters."
+      ],
+      [
+        "What are follow-up actions?",
+        "They define what EWM should do after an exception is reported, such as adjusting task quantity, creating a follow-up task, triggering stock adjustments or initiating another warehouse activity."
+      ],
+      [
+        "Can the same exception code be used in different processes?",
+        "Yes, depending on configuration. Its permitted process assignments and follow-up actions must be set appropriately to avoid incorrect processing."
+      ],
+      [
+        "What can happen if an exception code is configured incorrectly?",
+        "It may be unavailable in RF, cause incorrect task quantity confirmation, fail to trigger follow-up actions or leave differences unprocessed."
+      ]
+    ],
+    "quiz": [
+      [
+        "Which exception occurs when the full requested quantity cannot be picked?",
+        [
+          "Short pick",
+          "Goods receipt",
+          "Wave release",
+          "Slotting"
+        ],
+        0,
+        "Short pick records a quantity shortage during picking."
+      ],
+      [
+        "What does an exception code identify?",
+        [
+          "A specific warehouse deviation",
+          "A company code",
+          "A freight carrier",
+          "A storage section"
+        ],
+        0,
+        "Exception codes identify and record warehouse deviations."
+      ],
+      [
+        "Which tool helps analyze warehouse stock differences?",
+        [
+          "Difference Analyzer",
+          "Purchase Requisition",
+          "Sales Pricing",
+          "Output Control"
+        ],
+        0,
+        "Difference Analyzer supports investigation and processing of stock differences."
+      ],
+      [
+        "What do follow-up actions define?",
+        [
+          "What the system does after an exception",
+          "The warehouse address",
+          "The employee shift",
+          "The product sales price"
+        ],
+        0,
+        "Follow-up actions determine the next processing step."
+      ],
+      [
+        "A physical exception may be caused by:",
+        [
+          "Damaged or missing stock",
+          "Incorrect screen color",
+          "A forgotten password only",
+          "A sales organization"
+        ],
+        0,
+        "Physical exceptions arise from actual warehouse conditions."
+      ]
+    ]
+  },
+  {
+    "topic": "66. Pallet Storage Type",
+    "qa": [
+      [
+        "What is pallet storage type in SAP EWM?",
+        "It is a warehouse storage area designed to store materials on pallets, commonly in high-rack warehouses where palletized goods are stored in designated storage bins."
+      ],
+      [
+        "What is the purpose of pallet storage?",
+        "It stores palletized materials systematically, improves space utilization and supports accurate inventory management and warehouse efficiency."
+      ],
+      [
+        "How does pallet storage work in EWM?",
+        "EWM identifies an appropriate storage bin based on putaway strategies, storage type settings, capacity checks and stock compatibility, then creates a warehouse task to move the pallet."
+      ],
+      [
+        "What is the difference between pallet storage and bulk storage?",
+        "Pallet storage typically uses individual pallet positions or rack locations. Bulk storage holds large quantities of similar materials in floor stacks, rows or blocks."
+      ],
+      [
+        "Which putaway strategies are commonly used in pallet storage?",
+        "Examples include empty-bin strategy, addition to existing stock, near fixed picking bin and general storage strategy."
+      ],
+      [
+        "What is an empty-bin strategy?",
+        "It directs incoming pallets into completely empty storage bins, helping maintain organized pallet storage and avoid unnecessary stock mixing."
+      ],
+      [
+        "What is addition to existing stock?",
+        "It allows incoming stock to be placed into a bin that already contains compatible stock, subject to storage type settings and stock compatibility."
+      ],
+      [
+        "What is the role of a storage bin in pallet storage?",
+        "It is the smallest physical storage location. Each pallet can be assigned to a specific bin, enabling accurate stock tracking and retrieval."
+      ],
+      [
+        "How does EWM determine a pallet storage bin?",
+        "It evaluates the storage type search sequence, putaway strategy, storage section, storage bin determination and capacity check."
+      ],
+      [
+        "What is a capacity check in pallet storage?",
+        "It ensures the bin has enough space for the incoming pallet and may consider maximum weight, volume and the number of storage units allowed."
+      ],
+      [
+        "What is the role of HU management in pallet storage?",
+        "HU management tracks palletized stock using unique HU identification numbers and supports monitoring of pallet contents, movements and storage locations."
+      ],
+      [
+        "What is a storage bin type?",
+        "It categorizes bins based on physical dimensions and capacity, helping EWM determine whether a pallet or HU can fit."
+      ],
+      [
+        "What is the difference between fixed-bin and open storage?",
+        "A fixed bin is assigned to a particular product or requirement. Open storage allows placement in any suitable available bin according to putaway strategy."
+      ],
+      [
+        "What is mixed storage in pallet storage?",
+        "It allows different products or batches to share a bin when storage type settings permit it and compatibility/separation rules are satisfied."
+      ],
+      [
+        "What is the role of WPT in pallet storage?",
+        "WPT controls warehouse movement activities such as putaway and picking and determines how warehouse tasks are processed during pallet movements."
+      ]
+    ],
+    "quiz": [
+      [
+        "Pallet storage is commonly used for:",
+        [
+          "Palletized goods in designated bins",
+          "Untracked bulk liquids only",
+          "Customer invoices",
+          "Employee records"
+        ],
+        0,
+        "Pallet storage manages palletized goods in identified storage locations."
+      ],
+      [
+        "What does empty-bin strategy do?",
+        [
+          "Directs pallets to completely empty bins",
+          "Mixes all products in one bin",
+          "Creates freight orders",
+          "Cancels warehouse tasks"
+        ],
+        0,
+        "It selects empty bins for incoming pallets."
+      ],
+      [
+        "What does HU management support?",
+        [
+          "Tracking pallet contents and movements",
+          "Financial consolidation",
+          "Sales pricing",
+          "Vendor evaluation"
+        ],
+        0,
+        "HUs uniquely identify and track packed/palletized stock."
+      ],
+      [
+        "What does a storage bin type define?",
+        [
+          "Bin dimensions and capacity",
+          "Carrier payment terms",
+          "Company code currency",
+          "Picking wave date"
+        ],
+        0,
+        "Bin type helps determine whether an HU/pallet fits."
+      ],
+      [
+        "What is open storage?",
+        [
+          "Any suitable available bin may be used",
+          "Only one dedicated bin is allowed",
+          "No capacity checks apply",
+          "Only bulk stacks are allowed"
+        ],
+        0,
+        "Open storage is flexible and uses suitable bins based on putaway strategy."
+      ]
+    ]
   }
 ]
