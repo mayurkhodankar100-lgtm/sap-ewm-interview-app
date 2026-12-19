@@ -1,9 +1,5 @@
-SAP EWM Interview Prep App
+SAP EWM Interview Prep - updated build
 
-Includes Interview Q&A, Quiz, Scenarios, Configuration, T-Codes, and a separate Cheat Sheets tab with 41 embedded cheat-sheet images.
+This update removes the extra heading and explanatory paragraph inside every tab. The main app title and tab buttons remain unchanged. Existing topic content, categories, quiz, scenarios, configuration, T-Codes, and 41 cheat sheets are preserved.
 
-Interview Q&A topics are grouped under collapsible major categories. Open a major category to see its topics, then open a topic to view its questions and answers.
-
-Cheat sheets are grouped by major categories. Tap a sheet title to open the full-screen image viewer. Pinch with two fingers to zoom and drag to move the image. Press Escape or tap the dark background to close.
-
-Upload all files in this ZIP to the app repository root. If using Cloudflare Workers with Git integration, deploy the updated commit after upload.
+Upload the files in this ZIP to the root of the existing GitHub repository, replacing the matching files. Then allow the Cloudflare Pages/Workers deployment to finish. Refresh the app after deployment; if an old version remains visible, clear the browser site cache or open in a private tab.
