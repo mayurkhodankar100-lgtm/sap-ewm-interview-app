@@ -1,4 +1,3 @@
-/* Interview library update: 10 core + 66 PDF-based questions */
 let topics=[],completed=JSON.parse(localStorage.getItem('ewmDone')||'[]'),saved=JSON.parse(localStorage.getItem('ewmSaved')||'[]'),plan=JSON.parse(localStorage.getItem('ewmPlan')||'[]'),current=null;
 const $=id=>document.getElementById(id);
 const dayTopics=[
@@ -121,7 +120,29 @@ $('bookmark').onclick=()=>{saved=saved.includes(current.file)?saved.filter(x=>x!
 $('search').oninput=renderTopics;
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>showView(b.dataset.view));
 function renderPlan(){$('days').innerHTML=dayTopics.map((d,i)=>`<div class="day"><label><input type="checkbox" data-day="${i}" ${plan.includes(i)?'checked':''}><span><b>Day ${i+1}: ${d[0]}</b><br><small class="muted">${d[1]}</small></span></label></div>`).join('');document.querySelectorAll('[data-day]').forEach(c=>c.onchange=()=>{let n=+c.dataset.day;plan=c.checked?[...new Set([...plan,n])]:plan.filter(x=>x!==n);persist()})}
-function renderQA(){$('qas').innerHTML=questions.map((q,i)=>`<div class="qa"><strong>${i+1}. ${q[0]}</strong>${q[2]?`<small class="muted">Source: ${q[2]}</small>`:''}<button data-qa="${i}">Show answer</button><div class="answer" id="a${i}">${q[1]}</div></div>`).join('');document.querySelectorAll('[data-qa]').forEach(b=>b.onclick=()=>{let a=$('a'+b.dataset.qa);a.classList.toggle('show');b.textContent=a.classList.contains('show')?'Hide answer':'Show answer'})}
+const interviewTopics=[
+['SAP Introduction & Basics',q=>q[2]==='SAP Introduction'||(!q[2]&&[0,7].includes(questions.indexOf(q)))],
+['Organizational Structure',q=>q[2]==='Organizational Structures'],
+['Master Data',q=>q[2]==='Master Data'],
+['Inbound Process',q=>q[2]==='Inbound Process'],
+['Putaway Strategies',q=>q[2]==='Putaway Strategies'],
+['Storage Types, Sections & Bins',q=>q[2]==='Storage Types, Sections & Bins'],
+['Warehouse Tasks (WT)',q=>q[2]==='Warehouse Tasks'],
+['Warehouse Orders & WOCR',q=>q[2]==='Warehouse Orders & WOCR'],
+['Outbound Process',q=>q[2]==='Outbound Process'],
+['Picking Strategies',q=>q[2]==='Picking Strategies'],
+['POSC & LOSC',q=>q[2]==='POSC & LOSC'||(!q[2]&&[2,3].includes(questions.indexOf(q)))],
+['Replenishment',q=>q[2]==='Replenishment'||(!q[2]&&questions.indexOf(q)===4)],
+['Physical Inventory',q=>q[2]==='Physical Inventory'||(!q[2]&&questions.indexOf(q)===6)],
+['RF Framework',q=>q[2]==='RF Framework'],
+['Exception Handling',q=>q[2]==='Exception Handling'||(!q[2]&&questions.indexOf(q)===9)],
+['Kitting & Deconsolidation',q=>q[2]==='Kitting & Deconsolidation'],
+['Cross Docking',q=>q[2]==='Cross Docking'||(!q[2]&&questions.indexOf(q)===8)],
+['Resource Management',q=>q[2]==='Resource Management'],
+['EWM Integration (MM, SD, PP, QM, TM)',q=>q[2]==='EWM Integration'],
+['Real-Time Warehouse Scenarios',q=>q[2]==='Real-Time Warehouse Scenarios'||(!q[2]&&questions.indexOf(q)===7)]
+];
+function renderQA(){let used=new Set(),html='';interviewTopics.forEach(([title,test],ti)=>{let items=questions.map((q,i)=>({q,i})).filter(x=>test(x.q)&&!used.has(x.i));items.forEach(x=>used.add(x.i));html+=`<details class="qa-topic" ${items.length?'':'class="qa-topic empty-topic"'}><summary><b>${title}</b><span class="muted">${items.length} questions</span></summary><div class="topic-questions">${items.map(({q,i})=>`<div class="qa"><strong>${i+1}. ${q[0]}</strong>${q[2]?`<small class="muted">Source: ${q[2]}</small>`:''}<button data-qa="${i}">Show answer</button><div class="answer" id="a${i}">${q[1]}</div></div>`).join('')}${items.length?'':'<p class="muted">Questions for this topic will be added in the next content update.</p>'}</div></details>`});let other=questions.map((q,i)=>({q,i})).filter(x=>!used.has(x.i));if(other.length)html+=`<details class="qa-topic"><summary><b>General & Experience-Based Questions</b><span class="muted">${other.length} questions</span></summary>${other.map(({q,i})=>`<div class="qa"><strong>${i+1}. ${q[0]}</strong><button data-qa="${i}">Show answer</button><div class="answer" id="a${i}">${q[1]}</div></div>`).join('')}</details>`;$('qas').innerHTML=html;document.querySelectorAll('[data-qa]').forEach(b=>b.onclick=()=>{let a=$('a'+b.dataset.qa);a.classList.toggle('show');b.textContent=a.classList.contains('show')?'Hide answer':'Show answer'})}
 function renderQuiz(){$('quiz').innerHTML=quizData.map((q,i)=>`<div class="qa"><strong>${i+1}. ${q[0]}</strong>${q.slice(1,4).map((a,j)=>`<label style="margin:8px 0"><input type="radio" name="q${i}" value="${j}" style="width:auto">${a}</label>`).join('')}<div class="answer" id="result${i}"></div></div>`).join('')+'<button class="primary" id="check">Check score</button>'; $('check').onclick=()=>{let score=0;quizData.forEach((q,i)=>{let v=document.querySelector(`input[name=q${i}]:checked`),r=$('result'+i);r.classList.add('show');if(v&&+v.value===q[4]){score++;r.textContent='Correct';}else r.textContent='Correct answer: '+q[q[4]+1]});$('check').textContent=`Score: ${score}/${quizData.length} · Try again`}}
 fetch('topics.json').then(r=>r.json()).then(data=>{topics=data;renderStats();renderTopics();renderPlan();renderQA();renderQuiz()});
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));
