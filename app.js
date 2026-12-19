@@ -142,7 +142,21 @@ const interviewTopics=[
 ['EWM Integration (MM, SD, PP, QM, TM)',q=>q[2]==='EWM Integration'],
 ['Real-Time Warehouse Scenarios',q=>q[2]==='Real-Time Warehouse Scenarios'||(!q[2]&&questions.indexOf(q)===7)]
 ];
-function renderQA(){let used=new Set(),html='';interviewTopics.forEach(([title,test],ti)=>{let items=questions.map((q,i)=>({q,i})).filter(x=>test(x.q)&&!used.has(x.i));items.forEach(x=>used.add(x.i));html+=`<details class="qa-topic" ${items.length?'':'class="qa-topic empty-topic"'}><summary><b>${title}</b><span class="muted">${items.length} questions</span></summary><div class="topic-questions">${items.map(({q,i})=>`<div class="qa"><strong>${i+1}. ${q[0]}</strong>${q[2]?`<small class="muted">Source: ${q[2]}</small>`:''}<button data-qa="${i}">Show answer</button><div class="answer" id="a${i}">${q[1]}</div></div>`).join('')}${items.length?'':'<p class="muted">Questions for this topic will be added in the next content update.</p>'}</div></details>`});let other=questions.map((q,i)=>({q,i})).filter(x=>!used.has(x.i));if(other.length)html+=`<details class="qa-topic"><summary><b>General & Experience-Based Questions</b><span class="muted">${other.length} questions</span></summary>${other.map(({q,i})=>`<div class="qa"><strong>${i+1}. ${q[0]}</strong><button data-qa="${i}">Show answer</button><div class="answer" id="a${i}">${q[1]}</div></div>`).join('')}</details>`;$('qas').innerHTML=html;document.querySelectorAll('[data-qa]').forEach(b=>b.onclick=()=>{let a=$('a'+b.dataset.qa);a.classList.toggle('show');b.textContent=a.classList.contains('show')?'Hide answer':'Show answer'})}
+function renderQA(){
+  const used=new Set();
+  let html='';
+  interviewTopics.forEach(([title,test])=>{
+    const items=questions.map((q,i)=>({q,i})).filter(x=>test(x.q)&&!used.has(x.i));
+    items.forEach(x=>used.add(x.i));
+    // Hide empty topic headings so the user sees only real question groups.
+    if(!items.length) return;
+    html+=`<details class="qa-topic"><summary><b>${title}</b><span class="muted">${items.length} questions</span></summary><div class="topic-questions">${items.map(({q,i})=>`<div class="qa"><strong>${i+1}. ${q[0]}</strong>${q[2]?`<small class="muted">Source: ${q[2]}</small>`:''}<div class="actions"><button data-qa="${i}">Show answer</button></div><div class="answer" id="a${i}">${q[1]}</div></div>`).join('')}</div></details>`;
+  });
+  const other=questions.map((q,i)=>({q,i})).filter(x=>!used.has(x.i));
+  if(other.length) html+=`<details class="qa-topic"><summary><b>General &amp; Experience-Based Questions</b><span class="muted">${other.length} questions</span></summary><div class="topic-questions">${other.map(({q,i})=>`<div class="qa"><strong>${i+1}. ${q[0]}</strong><div class="actions"><button data-qa="${i}">Show answer</button></div><div class="answer" id="a${i}">${q[1]}</div></div>`).join('')}</div></details>`;
+  $('qas').innerHTML=html || '<p class="muted">No interview questions are available yet.</p>';
+  document.querySelectorAll('[data-qa]').forEach(b=>b.onclick=()=>{const a=$('a'+b.dataset.qa);a.classList.toggle('show');b.textContent=a.classList.contains('show')?'Hide answer':'Show answer'});
+}
 function renderQuiz(){$('quiz').innerHTML=quizData.map((q,i)=>`<div class="qa"><strong>${i+1}. ${q[0]}</strong>${q.slice(1,4).map((a,j)=>`<label style="margin:8px 0"><input type="radio" name="q${i}" value="${j}" style="width:auto">${a}</label>`).join('')}<div class="answer" id="result${i}"></div></div>`).join('')+'<button class="primary" id="check">Check score</button>'; $('check').onclick=()=>{let score=0;quizData.forEach((q,i)=>{let v=document.querySelector(`input[name=q${i}]:checked`),r=$('result'+i);r.classList.add('show');if(v&&+v.value===q[4]){score++;r.textContent='Correct';}else r.textContent='Correct answer: '+q[q[4]+1]});$('check').textContent=`Score: ${score}/${quizData.length} · Try again`}}
 fetch('topics.json').then(r=>r.json()).then(data=>{topics=data;renderStats();renderTopics();renderPlan();renderQA();renderQuiz()});
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));
