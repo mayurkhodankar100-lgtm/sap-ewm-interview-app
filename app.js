@@ -1,21 +1,4 @@
-let topics=[],completed=JSON.parse(localStorage.getItem('ewmDone')||'[]'),saved=JSON.parse(localStorage.getItem('ewmSaved')||'[]'),plan=JSON.parse(localStorage.getItem('ewmPlan')||'[]'),current=null;
 const $=id=>document.getElementById(id);
-const dayTopics=[
-["EWM foundations","S/4 org structure; Deployment options; Internal process of EWM"],
-["Warehouse organisation","S4 org structure; Availability group and stock type; Storage type control parameters"],
-["Inbound overview","Simple Inbound process; Vendor master; POSC inbound process"],
-["Inbound execution","Different RF scenarios inbound; QRFC Connections; Queue management"],
-["Outbound overview","Simple outbound process; Picking and packing scenarios"],
-["Outbound process control","POSC OBD; LOSC OBD; WOCR"],
-["Warehouse tasks","WOCR; Resource management; Exception Codes"],
-["Replenishment","Replenishment; Planned replenishment; Direct replenishment"],
-["Advanced replenishment","Order based replenishment; Crate parts replenishment"],
-["Cross-docking","Cross docking; 1 PL to 5 PL"],
-["Inventory","Physical Inventory process; Physical Inventory process - 2"],
-["Value-added processes","Kitting & kit to stock; Kit to order; Reverse kitting"],
-["Integration","QM EWM integration; QM EWM integration process flow; TM EWM integration; PP EWM integration process flow"],
-["Storage & RF","Pallet storage type; Bulk storage type; RF Framework; PED, Custodian & Owner"],
-["Revision & mock interview","Review all marked topics; explain one inbound and one outbound scenario; practise exception handling"]];
 const questions=[
 ["What is SAP EWM?","SAP Extended Warehouse Management supports detailed warehouse execution, including inbound, putaway, internal movements, picking, packing, staging and inventory. Explain how these activities connect in an end-to-end warehouse flow."],
 ["What is the difference between a warehouse task and a warehouse order?","A warehouse task represents a movement or execution activity. A warehouse order groups warehouse tasks for execution by a resource or worker."],
@@ -109,17 +92,8 @@ const quizData=[
 ["Which process checks stock quantity against recorded inventory?","Wave release","Physical inventory","Cross-docking",1],
 ["WOCR is used to determine what?","Warehouse order creation/grouping","Vendor payment terms","Material valuation",0]
 ];
-function persist(){localStorage.setItem('ewmDone',JSON.stringify(completed));localStorage.setItem('ewmSaved',JSON.stringify(saved));localStorage.setItem('ewmPlan',JSON.stringify(plan));renderStats()}
-function renderStats(){$('done').textContent=completed.length;$('total').textContent=topics.length;$('percent').textContent=Math.round(completed.length/Math.max(1,topics.length)*100)+'%'}
-function showView(v){['topics','plan','interview','quiz','pdfs'].forEach(x=>{const el=$(x+'View');if(el)el.hidden=x!==v});$('detailView').hidden=true;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.view===v))}
-function renderTopics(){let q=$('search').value.toLowerCase();$('topicGrid').innerHTML=topics.filter(t=>t.title.toLowerCase().includes(q)).map(t=>`<article class="topic" data-file="${encodeURIComponent(t.file)}"><h3>${t.title}</h3><small>${completed.includes(t.file)?'✓ Completed':'Open cheat sheet'} ${saved.includes(t.file)?' · ★ Bookmarked':''}</small><div class="bar"><i style="width:${completed.includes(t.file)?'100':'0'}%"></i></div></article>`).join('');document.querySelectorAll('.topic').forEach(el=>el.onclick=()=>openTopic(decodeURIComponent(el.dataset.file)))}
-function openTopic(file){current=topics.find(t=>t.file===file);$('topicsView').hidden=true;$('detailView').hidden=false;$('detailTitle').textContent=current.title;$('detailImage').src='assets/'+encodeURIComponent(file);$('markDone').textContent=completed.includes(file)?'✓ Completed (tap to undo)':'Mark as completed';$('bookmark').textContent=saved.includes(file)?'★ Bookmarked':'☆ Bookmark'}
-$('back').onclick=()=>{ $('detailView').hidden=true;$('topicsView').hidden=false;renderTopics() };
-$('markDone').onclick=()=>{completed=completed.includes(current.file)?completed.filter(x=>x!==current.file):[...completed,current.file];persist();openTopic(current.file)};
-$('bookmark').onclick=()=>{saved=saved.includes(current.file)?saved.filter(x=>x!==current.file):[...saved,current.file];persist();openTopic(current.file)};
-$('search').oninput=renderTopics;
+function showView(v){['interview','quiz'].forEach(x=>{const el=$(x+'View');if(el)el.hidden=x!==v});document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.view===v))}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>showView(b.dataset.view));
-function renderPlan(){$('days').innerHTML=dayTopics.map((d,i)=>`<div class="day"><label><input type="checkbox" data-day="${i}" ${plan.includes(i)?'checked':''}><span><b>Day ${i+1}: ${d[0]}</b><br><small class="muted">${d[1]}</small></span></label></div>`).join('');document.querySelectorAll('[data-day]').forEach(c=>c.onchange=()=>{let n=+c.dataset.day;plan=c.checked?[...new Set([...plan,n])]:plan.filter(x=>x!==n);persist()})}
 const interviewTopics=[
 ['SAP Introduction & Basics',q=>q[2]==='SAP Introduction'||(!q[2]&&[0,7].includes(questions.indexOf(q)))],
 ['Organizational Structure',q=>q[2]==='Organizational Structures'],
@@ -158,8 +132,5 @@ function renderQA(){
   document.querySelectorAll('[data-qa]').forEach(b=>b.onclick=()=>{const a=$('a'+b.dataset.qa);a.classList.toggle('show');b.textContent=a.classList.contains('show')?'Hide answer':'Show answer'});
 }
 function renderQuiz(){$('quiz').innerHTML=quizData.map((q,i)=>`<div class="qa"><strong>${i+1}. ${q[0]}</strong>${q.slice(1,4).map((a,j)=>`<label style="margin:8px 0"><input type="radio" name="q${i}" value="${j}" style="width:auto">${a}</label>`).join('')}<div class="answer" id="result${i}"></div></div>`).join('')+'<button class="primary" id="check">Check score</button>'; $('check').onclick=()=>{let score=0;quizData.forEach((q,i)=>{let v=document.querySelector(`input[name=q${i}]:checked`),r=$('result'+i);r.classList.add('show');if(v&&+v.value===q[4]){score++;r.textContent='Correct';}else r.textContent='Correct answer: '+q[q[4]+1]});$('check').textContent=`Score: ${score}/${quizData.length} · Try again`}}
-fetch('topics.json').then(r=>r.json()).then(data=>{topics=data;renderStats();renderTopics();renderPlan();renderQA();renderQuiz();showView('interview')});
+renderQA();renderQuiz();showView('interview');
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));
-
-const newPdfs=[['SAP Introduction – Interview Q&A','SAP_Introduction_QA.pdf','Overview of SAP, ERP, major modules, S/4HANA, HANA, GUI, Fiori, SAP landscape and core modules.'],['SAP Organizational Structures – Interview Q&A','Organizational_Structures_QA.pdf','Client, company, company code, plant, storage location, purchasing and sales organization hierarchy.'],['EWM Putaway Strategies – Interview Q&A','Putaway_Strategies_QA.pdf','Fixed-bin, bulk and pallet putaway, capacity checks, storage type search sequence and troubleshooting.']];
-$('pdfList').innerHTML=newPdfs.map(p=>`<article class="topic"><h3>${p[0]}</h3><small>${p[2]}</small><div class="actions"><a href="pdfs/${p[1]}" target="_blank" rel="noopener"><button class="primary">Open PDF</button></a><a href="pdfs/${p[1]}" download><button>Download</button></a></div></article>`).join('');
