@@ -1,0 +1,166 @@
+[
+  {
+    "title": "1 pl to 5 pl",
+    "file": "1 pl to 5 pl.png"
+  },
+  {
+    "title": "Availability group and stock type",
+    "file": "Availability group and stock type.png"
+  },
+  {
+    "title": "BULK STORAGE TYPE",
+    "file": "BULK STORAGE TYPE.png"
+  },
+  {
+    "title": "Cancel picking scenarios",
+    "file": "Cancel picking scenarios.png"
+  },
+  {
+    "title": "crate parts replenishment",
+    "file": "crate parts replenishment.png"
+  },
+  {
+    "title": "Cross docking",
+    "file": "Cross docking.png"
+  },
+  {
+    "title": "Deployment options",
+    "file": "Deployment options.png"
+  },
+  {
+    "title": "different RF scenarios inbound",
+    "file": "different RF scenarios inbound.png"
+  },
+  {
+    "title": "direct replenishment",
+    "file": "direct replenishment.png"
+  },
+  {
+    "title": "Exception Codes",
+    "file": "Exception Codes.png"
+  },
+  {
+    "title": "Internal process of EWM",
+    "file": "Internal process of EWM.png"
+  },
+  {
+    "title": "Kit to order",
+    "file": "Kit to order.png"
+  },
+  {
+    "title": "Kitting & kit to stock",
+    "file": "Kitting & kit to stock.png"
+  },
+  {
+    "title": "LOSC OBD",
+    "file": "LOSC OBD.png"
+  },
+  {
+    "title": "order based replenishment",
+    "file": "order based replenishment.png"
+  },
+  {
+    "title": "pallet storage type",
+    "file": "pallet storage type.png"
+  },
+  {
+    "title": "PED, CUSTODIAN & OWNER",
+    "file": "PED, CUSTODIAN & OWNER.png"
+  },
+  {
+    "title": "Physical Inventory process",
+    "file": "Physical Inventory process.png"
+  },
+  {
+    "title": "Physical Inventory process 2",
+    "file": "Physical Inventory process - 2.png"
+  },
+  {
+    "title": "Picking and packing scenarios",
+    "file": "Picking and packing scenarios.png"
+  },
+  {
+    "title": "planned replenishment",
+    "file": "planned replenishment.png"
+  },
+  {
+    "title": "POSC INBOUND PROCESS",
+    "file": "POSC INBOUND PROCESS.png"
+  },
+  {
+    "title": "POSC OBD",
+    "file": "POSC OBD.png"
+  },
+  {
+    "title": "PP EWM INTEGRATION PROCESS FLOW",
+    "file": "PP EWM INTEGRATION PROCESS FLOW.png"
+  },
+  {
+    "title": "QM EWM INTEGRATION",
+    "file": "QM EWM INTEGRATION.png"
+  },
+  {
+    "title": "QM EWM INTEGRATION PROCESS FLOW",
+    "file": "QM EWM INTEGRATION PROCESS FLOW.png"
+  },
+  {
+    "title": "QRFC Connections",
+    "file": "QRFC Connections.png"
+  },
+  {
+    "title": "Queue management",
+    "file": "Queue management.png"
+  },
+  {
+    "title": "replenishment",
+    "file": "replenishment.png"
+  },
+  {
+    "title": "Resource management",
+    "file": "Resource management.png"
+  },
+  {
+    "title": "Reverse kitting",
+    "file": "Reverse kitting.png"
+  },
+  {
+    "title": "RF Framework",
+    "file": "RF Framework.png"
+  },
+  {
+    "title": "S4 EWM ORG STRUCURE",
+    "file": "S4 EWM ORG STRUCURE.png"
+  },
+  {
+    "title": "S4 org structure",
+    "file": "S4 org structure.png"
+  },
+  {
+    "title": "Simple Inbound process",
+    "file": "Simple Inbound process.png"
+  },
+  {
+    "title": "Simple outbound process",
+    "file": "Simple outbound process.png"
+  },
+  {
+    "title": "storage type control parameters",
+    "file": "storage type control parameters.png"
+  },
+  {
+    "title": "TM EWM INTEGRATION",
+    "file": "TM EWM INTEGRATION.png"
+  },
+  {
+    "title": "VENDOR MASTER",
+    "file": "VENDOR MASTER.png"
+  },
+  {
+    "title": "WAVE MANAGEMENT",
+    "file": "WAVE MANAGEMENT.png"
+  },
+  {
+    "title": "WOCR",
+    "file": "WOCR.png"
+  }
+]

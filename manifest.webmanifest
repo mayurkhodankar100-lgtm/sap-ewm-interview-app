@@ -1,0 +1,9 @@
+{
+  "name": "SAP EWM Interview Studio",
+  "short_name": "EWM Studio",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f6fa",
+  "theme_color": "#10243a",
+  "icons": []
+}
