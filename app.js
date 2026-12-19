@@ -18,16 +18,17 @@ function renderQA(term=''){
  topicCategories.forEach(cat=>{
   const matches=cat.ids.map(i=>({t:topics[i],i})).filter(o=>o.t).map(o=>({...o,qa:(Array.isArray(o.t.qa)?o.t.qa:[]).filter(x=>!q||(o.t.topic+' '+x[0]+' '+x[1]).toLowerCase().includes(q))})).filter(o=>o.qa.length);
   if(!matches.length)return;shown++;
-  const section=document.createElement('section');section.className='category-section';
-  const heading=document.createElement('h3');heading.className='category-heading';heading.textContent=cat.name;section.appendChild(heading);
+  const section=document.createElement('details');section.className='major-category';section.open=!!q;
+  const heading=document.createElement('summary');heading.textContent=cat.name+' · '+matches.length+' topics';section.appendChild(heading);
+  const content=document.createElement('div');content.className='major-category-content';
   matches.forEach(({t,i,qa})=>{
    const d=document.createElement('details');d.className='topic';d.open=!!q;
    d.addEventListener('toggle',()=>{if(!d.open){d.querySelectorAll('.answer').forEach(a=>a.classList.remove('show'));d.querySelectorAll('.qa button').forEach(b=>b.textContent='Show answer')}});
    const summary=document.createElement('summary');summary.innerHTML=`<span>${i+1}. ${esc(t.topic)}</span><small>${qa.length} questions</small>`;d.appendChild(summary);
-   qa.forEach((x,j)=>{const box=document.createElement('div');box.className='qa';const strong=document.createElement('strong');strong.textContent=`Q${j+1}. ${x[0]}`;const ans=document.createElement('div');ans.className='answer';ans.textContent=x[1];const btn=document.createElement('button');btn.type='button';btn.textContent='Show answer';btn.onclick=()=>{ans.classList.toggle('show');btn.textContent=ans.classList.contains('show')?'Hide answer':'Show answer'};box.append(strong,ans,btn);d.appendChild(box)});
-   section.appendChild(d);
+   qa.forEach((x,j)=>{const box=document.createElement('div');box.className='qa';const strong=document.createElement('strong');strong.textContent=`Q${j+1}. ${x[0]}`;const ans=document.createElement('div');ans.className='answer';ans.textContent=x[1];const btn=document.createElement('button');btn.type='button';btn.textContent='Show answer';btn.onclick=()=>{const on=ans.classList.toggle('show');btn.textContent=on?'Hide answer':'Show answer'};box.append(strong,ans,btn);d.appendChild(box)});
+   content.appendChild(d);
   });
-  qaList.appendChild(section);
+  section.appendChild(content);qaList.appendChild(section);
  });
  if(!shown)qaList.innerHTML='<div class="empty">No matching topic or question found.</div>';
 }
@@ -79,8 +80,7 @@ function renderScenarios(term=''){
  matches.forEach((s,i)=>{const d=document.createElement('details');d.className='scenario-card';const summary=document.createElement('summary');summary.textContent=(i+1)+'. '+s.title;const body=document.createElement('div');body.className='scenario-body';const tag=document.createElement('span');tag.className='scenario-tag';tag.textContent=s.category;const p1=document.createElement('p');p1.textContent=s.problem;const h1=document.createElement('h4');h1.textContent='Suggested SAP EWM approach';const p2=document.createElement('p');p2.textContent=s.approach;const h2=document.createElement('h4');h2.textContent='Interviewer follow-up';const p3=document.createElement('p');p3.textContent=s.followup;const h3=document.createElement('h4');h3.textContent='Suggested answer';const p4=document.createElement('p');p4.textContent=s.followupAnswer;body.append(tag,p1,h1,p2,h2,p3,h3,p4);d.append(summary,body);d.addEventListener('toggle',()=>{if(!d.open)return;document.querySelectorAll('.scenario-card').forEach(other=>{if(other!==d)other.open=false;});});list.appendChild(d);});
 }
 function closeAllCheatSheets(){document.querySelectorAll('.cheat-card').forEach(card=>{card.classList.remove('open');const btn=card.querySelector('.cheat-toggle');if(btn)btn.setAttribute('aria-expanded','false');});}
-document.querySelectorAll('.subtab').forEach(b=>b.onclick=()=>{if(b.dataset.view!=='cheatView')closeAllCheatSheets();document.querySelectorAll('.subtab').forEach(x=>x.classList.toggle('active',x===b));document.getElementById('qaView').hidden=b.dataset.view!=='qaView';document.getElementById('cheatView').hidden=b.dataset.view!=='cheatView'});
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{if(b.dataset.tab!=='interview')closeAllCheatSheets();document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));['interview','quiz','scenarios','configuration','tcodes'].forEach(id=>document.getElementById(id).hidden=b.dataset.tab!==id);if(b.dataset.tab!=='scenarios')document.querySelectorAll('.scenario-card').forEach(d=>d.open=false);});
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{if(b.dataset.tab!=='cheats')closeAllCheatSheets();document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));['interview','cheats','quiz','scenarios','configuration','tcodes'].forEach(id=>document.getElementById(id).hidden=b.dataset.tab!==id);if(b.dataset.tab!=='scenarios')document.querySelectorAll('.scenario-card').forEach(d=>d.open=false);});
 document.getElementById('scenarioSearch').addEventListener('input',e=>renderScenarios(e.target.value));renderScenarios();document.getElementById('configSearch').addEventListener('input',e=>renderConfiguration(e.target.value));renderConfiguration();document.getElementById('tcodeSearch').addEventListener('input',e=>renderTCodes(e.target.value));renderTCodes();
 search.addEventListener('input',e=>renderQA(e.target.value));quizTopic.addEventListener('change',renderQuiz);
 document.getElementById('submitQuiz').onclick=()=>{let total=0,score=0;document.querySelectorAll('.quiz-card').forEach(card=>{total++;const selected=card.querySelector('input:checked');const correct=Number(card.dataset.answer);const fb=card.querySelector('.feedback');fb.className='feedback show '+(selected&&Number(selected.value)===correct?'correct':'wrong');if(selected&&Number(selected.value)===correct)score++});document.getElementById('scoreText').textContent=`Your score: ${score} / ${total} (${total?Math.round(score/total*100):0}%)`};
