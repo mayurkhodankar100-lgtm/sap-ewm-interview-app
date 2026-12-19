@@ -1,7 +1,5 @@
-SAP EWM Interview Preparation App - Fresh 5 Topic Upload
+SAP EWM Interview Prep - Combined 10 Topics
 
-This package contains only the five newly uploaded PDF topics: SAP Introduction, SAP EWM Terminology, Deployment Options for EWM in SAP S/4HANA, SAP Organizational Structures, and SAP EWM Warehouse Structures. Earlier topics are excluded.
+Includes topics 1-10: SAP Introduction, EWM Terminology, Deployment Options, Organizational Structures, Warehouse Structures, Master Data, RFC Connections, Distribution Model, EWM Specific Settings, and S/4HANA & EWM Integration Settings.
 
-Upload the files in this folder to the ROOT of the existing GitHub repository, replacing files with the same names. The app reads all questions from topics.json.
-
-Files: index.html, app.js, sw.js, manifest.webmanifest, topics.json.
+Upload/replace the app files in the existing repository and deploy using your current hosting workflow.

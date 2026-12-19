@@ -644,5 +644,715 @@
         "A Warehouse Order groups one or more Warehouse Tasks for execution."
       ]
     ]
+  },
+  {
+    "topic": "6. SAP EWM Master Data",
+    "qa": [
+      [
+        "What is master data in SAP EWM?",
+        "Master data is relatively stable information required to execute warehouse processes, such as product, business partner, packaging material, owner, custodian, PED and supply chain unit."
+      ],
+      [
+        "What is a Supply Chain Unit (SCU)?",
+        "An SCU represents an organizational or geographical location in the supply chain, such as a warehouse, plant or transportation zone."
+      ],
+      [
+        "What is the purpose of an SCU?",
+        "It helps EWM identify and connect locations involved in logistics processes, including warehouse management, transportation and supply chain planning."
+      ],
+      [
+        "What is PED in SAP EWM?",
+        "PED (Party Entitled to Dispose) identifies the party that has the right to dispose of or manage stock in the warehouse."
+      ],
+      [
+        "What is an Owner in SAP EWM?",
+        "The Owner is the business entity that legally owns the stock stored in the warehouse."
+      ],
+      [
+        "What is a Custodian in SAP EWM?",
+        "The Custodian is responsible for physically holding or managing stock in the warehouse, and may differ from the legal Owner."
+      ],
+      [
+        "What is the difference between Owner and Custodian?",
+        "Owner represents legal stock ownership; Custodian represents the party physically holding or managing the stock."
+      ],
+      [
+        "What is a Business Partner in SAP EWM?",
+        "A Business Partner represents an organization or person involved in business transactions, such as a customer, supplier, carrier or owner."
+      ],
+      [
+        "Why is Business Partner master data important in EWM?",
+        "It provides the business identification needed for warehouse and logistics transactions, including inbound, outbound, transportation and stock ownership processes."
+      ],
+      [
+        "What is a Material Master?",
+        "Material Master contains information about a material used across SAP business processes, including basic and logistics-related data."
+      ],
+      [
+        "What is a Product Master in EWM?",
+        "Product Master contains product-specific warehouse information used for storage, handling, putaway, picking and warehouse execution."
+      ],
+      [
+        "What is the difference between Material Master and Product Master?",
+        "Material Master is the general ERP material record; the EWM Product Master contains warehouse-relevant attributes needed for warehouse execution."
+      ],
+      [
+        "What is a Packaging Material?",
+        "Packaging Material defines material used to pack, contain or transport products, such as boxes, pallets, cartons, containers and crates."
+      ],
+      [
+        "What is a Handling Unit (HU)?",
+        "An HU is a physical package consisting of products and packaging material. For example, several items packed on one pallet can be represented as one HU."
+      ],
+      [
+        "What is the relationship between Packaging Material and HU?",
+        "Packaging Material defines the packaging type; the HU represents the actual physical packed unit created using that packaging material."
+      ],
+      [
+        "What master data is required for warehouse execution?",
+        "Typical data includes Product Master, Packaging Material, Business Partner, Owner, Custodian, PED and Supply Chain Unit."
+      ],
+      [
+        "How are Owner, Custodian and PED related?",
+        "Owner identifies who owns stock, Custodian identifies who physically holds or manages it, and PED identifies who is entitled to dispose of it."
+      ],
+      [
+        "Why is Product Master important for putaway and picking?",
+        "Warehouse-relevant product attributes influence storage, handling, putaway strategy, stock removal and other warehouse processes."
+      ],
+      [
+        "Can Owner and Custodian be different in SAP EWM?",
+        "Yes. A customer may own inventory while a third-party logistics provider physically stores and manages it as Custodian."
+      ],
+      [
+        "Explain a typical SAP EWM master-data structure.",
+        "A typical relationship connects Supply Chain Unit and Warehouse to Product or Packaging Material and Stock, with Owner, Custodian, PED and Business Partner information."
+      ]
+    ],
+    "quiz": [
+      [
+        "Which party legally owns stock?",
+        [
+          "Owner",
+          "Custodian",
+          "PED",
+          "Carrier"
+        ],
+        0,
+        "Owner represents legal ownership of the stock."
+      ],
+      [
+        "What does PED mean?",
+        [
+          "Product Execution Data",
+          "Party Entitled to Dispose",
+          "Physical EWM Document",
+          "Partner Enterprise Definition"
+        ],
+        1,
+        "PED identifies the party entitled to dispose of or manage stock."
+      ],
+      [
+        "What does an HU represent?",
+        [
+          "A warehouse number",
+          "A physical packed unit",
+          "A storage type",
+          "A queue"
+        ],
+        1,
+        "An HU represents products packed with packaging material."
+      ],
+      [
+        "Which master record contains warehouse-relevant product attributes?",
+        [
+          "Product Master",
+          "Vendor invoice",
+          "Sales order",
+          "Transport request"
+        ],
+        0,
+        "The EWM Product Master supports warehouse execution."
+      ],
+      [
+        "Can the Owner and Custodian be different?",
+        [
+          "No, never",
+          "Yes",
+          "Only in embedded EWM",
+          "Only for empty HUs"
+        ],
+        1,
+        "A 3PL may hold stock owned by a customer."
+      ]
+    ]
+  },
+  {
+    "topic": "7. SAP EWM RFC Connections",
+    "qa": [
+      [
+        "What is RFC in SAP EWM?",
+        "RFC (Remote Function Call) enables communication between SAP EWM and other SAP systems so function modules and business data can be exchanged."
+      ],
+      [
+        "Why is RFC used in SAP EWM?",
+        "RFC exchanges master and transactional data between EWM and ERP/S/4HANA and supports integrated processes such as deliveries, goods movements and synchronization."
+      ],
+      [
+        "What is an RFC Destination?",
+        "An RFC Destination defines the connection details required to communicate with another SAP system, including target system, client, user and connection type."
+      ],
+      [
+        "Which transaction is used to create an RFC connection?",
+        "SM59 is used to create, maintain and test RFC destinations in SAP."
+      ],
+      [
+        "What RFC connection type is commonly used between SAP ABAP systems?",
+        "Type 3 (ABAP Connection) is commonly used for communication between SAP ABAP systems such as ERP and EWM."
+      ],
+      [
+        "How do you test an RFC connection?",
+        "In SM59, select the RFC destination and execute Connection Test. The system checks whether the target system can be reached."
+      ],
+      [
+        "What is a trusted RFC connection?",
+        "A trusted RFC allows a SAP system to call another trusted system without repeatedly providing a password, subject to the configured trust and authorizations."
+      ],
+      [
+        "What is the difference between RFC and HTTP/HTTPS?",
+        "RFC is primarily used for SAP-to-SAP remote function calls; HTTP/HTTPS is commonly used for web services, APIs and browser-based communication."
+      ],
+      [
+        "What information is required to configure an RFC destination?",
+        "Typical details include target host, system number, client, logon credentials or SNC settings, connection type and description."
+      ],
+      [
+        "What is SM59 used for in EWM?",
+        "SM59 is used to configure and monitor RFC destinations required for EWM integration and to troubleshoot connectivity issues."
+      ],
+      [
+        "What happens if an RFC connection fails?",
+        "Data exchange may fail or remain unprocessed. Check the destination, network connectivity, user authorization and availability of the target system."
+      ],
+      [
+        "How does RFC support ERP–EWM integration?",
+        "RFC provides a technical communication channel between ERP/S/4HANA and EWM for transferring relevant master and transactional information."
+      ],
+      [
+        "What is an RFC user?",
+        "An RFC user is a technical or dialog user used to authenticate RFC communication and must have the required authorizations."
+      ],
+      [
+        "What is RFC authorization?",
+        "RFC authorization controls which remote functions a user or system can execute. Missing authorization can cause calls to fail even when connectivity is available."
+      ],
+      [
+        "What is an RFC destination used for in decentralized EWM?",
+        "It connects the separate EWM system with the ERP/S/4HANA system to enable integrated warehouse processes and data exchange."
+      ],
+      [
+        "How do you troubleshoot an RFC connection error?",
+        "Run Connection Test and Authorization Test in SM59, then check the RFC user, destination parameters, network, gateway and application logs."
+      ],
+      [
+        "What is the purpose of Authorization Test in SM59?",
+        "It checks whether the RFC user has the required permissions in the target system; a successful connection test alone does not prove authorization."
+      ],
+      [
+        "What is qRFC?",
+        "qRFC (Queued RFC) processes RFC calls in a controlled sequence using queues to preserve processing order."
+      ],
+      [
+        "Why is qRFC important in EWM?",
+        "It helps maintain message sequence and data consistency between EWM and connected SAP systems."
+      ],
+      [
+        "Which transactions help monitor RFC-related issues?",
+        "SM59 manages and tests destinations; SM58 monitors failed or scheduled tRFCs; SMQ1 and SMQ2 monitor outbound and inbound qRFC queues; SLG1 displays application logs."
+      ]
+    ],
+    "quiz": [
+      [
+        "Which transaction maintains RFC destinations?",
+        [
+          "SMQ1",
+          "SM59",
+          "SLG1",
+          "BD64"
+        ],
+        1,
+        "SM59 is used to create, maintain and test RFC destinations."
+      ],
+      [
+        "Which RFC type is commonly used between ABAP systems?",
+        [
+          "Type 3",
+          "Type G",
+          "Type H",
+          "Type T"
+        ],
+        0,
+        "Type 3 is an ABAP connection."
+      ],
+      [
+        "Which transaction monitors outbound qRFC queues?",
+        [
+          "SMQ2",
+          "SMQ1",
+          "SM58",
+          "SU01"
+        ],
+        1,
+        "SMQ1 displays outbound qRFC queues."
+      ],
+      [
+        "What does qRFC help preserve?",
+        [
+          "Screen layout",
+          "Message processing sequence",
+          "Printer settings",
+          "User passwords"
+        ],
+        1,
+        "Queued RFC processes messages in the required order."
+      ],
+      [
+        "What does a successful connection test in SM59 confirm?",
+        [
+          "All authorizations are correct",
+          "Target reachability",
+          "All queues are empty",
+          "All IDocs are posted"
+        ],
+        1,
+        "Connection Test checks connectivity; authorization is tested separately."
+      ]
+    ]
+  },
+  {
+    "topic": "8. SAP EWM Distribution Model",
+    "qa": [
+      [
+        "What is the Distribution Model in SAP EWM?",
+        "It defines how master and transactional data are distributed between ERP/S/4HANA and EWM and controls which data is sent to the connected system."
+      ],
+      [
+        "Why is the Distribution Model used in SAP EWM?",
+        "It determines which business objects and data are transferred between integrated SAP systems and supports consistent master-data and transaction processing."
+      ],
+      [
+        "Which transaction is commonly used to maintain the Distribution Model?",
+        "BD64 is used to create and maintain the ALE Distribution Model, including model views, logical systems, message types and distribution relationships."
+      ],
+      [
+        "What is ALE in SAP EWM integration?",
+        "ALE (Application Link Enabling) enables distributed SAP systems to exchange business data, commonly using IDocs and logical systems."
+      ],
+      [
+        "What is a Logical System?",
+        "A Logical System uniquely identifies an SAP system or client participating in distributed communication."
+      ],
+      [
+        "What is an IDoc?",
+        "An Intermediate Document is a standard SAP data container used to exchange business information between SAP systems."
+      ],
+      [
+        "How does the Distribution Model work with IDocs?",
+        "The model determines which message types are distributed between logical systems; corresponding IDocs are generated and transferred to the receiving system."
+      ],
+      [
+        "What is a Sender System in the Distribution Model?",
+        "The Sender System is the logical system that provides or sends data to another SAP system."
+      ],
+      [
+        "What is a Receiver System in the Distribution Model?",
+        "The Receiver System is the logical system that receives distributed data from the sender."
+      ],
+      [
+        "What is a Message Type?",
+        "A Message Type identifies the category of business data to be exchanged, such as material, customer, vendor or delivery information."
+      ],
+      [
+        "What is the difference between Distribution Model and RFC?",
+        "The Distribution Model defines what data is distributed and between which systems; RFC provides the technical communication mechanism."
+      ],
+      [
+        "How is the Distribution Model related to master data?",
+        "It controls distribution of relevant master data from the source system to the target system so EWM receives consistent information for warehouse processing."
+      ],
+      [
+        "What happens if the Distribution Model is incorrectly configured?",
+        "Required data may not transfer or may be sent to the wrong system, causing missing master data, failed IDocs and integration errors."
+      ],
+      [
+        "How do you check the Distribution Model?",
+        "Use BD64 to display model views, sender and receiver systems, message types and distribution relationships."
+      ],
+      [
+        "What is a Model View in BD64?",
+        "A Model View is a collection of distribution relationships defined for a particular integration scenario."
+      ],
+      [
+        "What is the role of Partner Profiles in ALE?",
+        "Partner Profiles define how IDocs are processed and exchanged with a partner system, including message types, ports and inbound/outbound processing."
+      ],
+      [
+        "How do you monitor IDocs related to EWM integration?",
+        "Use WE02 or WE05 to display IDoc lists, statuses and processing details; investigate errors and reprocess where appropriate."
+      ],
+      [
+        "What is the role of WE20?",
+        "WE20 is used to maintain partner profiles for IDoc communication, including message types, ports and inbound/outbound parameters."
+      ],
+      [
+        "How do you troubleshoot missing data in SAP EWM?",
+        "Check BD64, partner profiles in WE20, IDoc status in WE02/WE05, logical systems, RFC connectivity, message types and application logs."
+      ],
+      [
+        "Explain the overall flow of the Distribution Model.",
+        "Source system → Distribution Model → Message Type → IDoc → RFC/port → target EWM system. Configuration determines what data is transferred and where."
+      ]
+    ],
+    "quiz": [
+      [
+        "Which transaction maintains the ALE Distribution Model?",
+        [
+          "BD64",
+          "SM59",
+          "WE20",
+          "SLG1"
+        ],
+        0,
+        "BD64 is used to maintain model views and distribution relationships."
+      ],
+      [
+        "What uniquely identifies an SAP system/client in distributed communication?",
+        [
+          "Message type",
+          "Logical System",
+          "Handling Unit",
+          "Queue"
+        ],
+        1,
+        "A Logical System uniquely identifies the system/client."
+      ],
+      [
+        "Which transaction maintains IDoc partner profiles?",
+        [
+          "WE02",
+          "WE05",
+          "WE20",
+          "SMQ1"
+        ],
+        2,
+        "WE20 maintains partner profiles."
+      ],
+      [
+        "Which transactions display IDoc status and details?",
+        [
+          "WE02/WE05",
+          "SM59/SM58",
+          "BD64/SMQ1",
+          "MM03/ME23N"
+        ],
+        0,
+        "WE02 and WE05 are used to monitor IDocs."
+      ],
+      [
+        "What does RFC provide in the distribution flow?",
+        [
+          "Business data selection rules",
+          "Technical communication",
+          "Partner profile configuration",
+          "Material valuation"
+        ],
+        1,
+        "RFC provides the technical communication mechanism."
+      ]
+    ]
+  },
+  {
+    "topic": "9. SAP EWM Specific Settings",
+    "qa": [
+      [
+        "What are Specific Settings in SAP EWM?",
+        "Specific Settings are warehouse-specific configurations controlling how individual EWM processes behave, including execution, monitoring, resources and labor."
+      ],
+      [
+        "What is Warehouse Number-Specific Configuration?",
+        "It defines settings for a particular warehouse number and controls warehouse tasks, warehouse orders, queues and resource management."
+      ],
+      [
+        "What is a Warehouse Process Type (WPT)?",
+        "WPT determines how a warehouse task is processed and controls activities such as putaway, picking, internal movement and stock removal."
+      ],
+      [
+        "What is a Warehouse Order Creation Rule (WOCR)?",
+        "WOCR determines how warehouse tasks are grouped into warehouse orders using criteria such as activity area, queue, resource and task grouping rules."
+      ],
+      [
+        "What is an Activity Area?",
+        "An Activity Area groups storage bins for specific warehouse activities, such as picking or putaway, and helps determine where tasks should be executed."
+      ],
+      [
+        "What is a Queue in SAP EWM?",
+        "A queue organizes warehouse tasks and assigns them to suitable resources based on warehouse number, activity, resource group and other criteria."
+      ],
+      [
+        "What is Resource Management in EWM?",
+        "Resource Management controls warehouse resources such as forklifts, RF users and warehouse workers and helps assign tasks to available resources."
+      ],
+      [
+        "What is a Resource Group?",
+        "A Resource Group contains resources that can perform similar warehouse activities and supports resource assignment and workload distribution."
+      ],
+      [
+        "What is a Storage Process?",
+        "A Storage Process defines the sequence of warehouse activities stock follows during movement, such as unloading, deconsolidation, inspection and putaway."
+      ],
+      [
+        "What is Process-Oriented Storage Control (POSC)?",
+        "POSC controls the sequence of warehouse processes based on required business steps, for example goods receipt, unloading, deconsolidation, quality inspection and putaway."
+      ],
+      [
+        "What is Layout-Oriented Storage Control (LOSC)?",
+        "LOSC controls stock movement according to the physical warehouse layout and can route stock through intermediate storage types or work centers."
+      ],
+      [
+        "What is a Warehouse Work Center?",
+        "A Work Center is a physical or logical location where warehouse activities are performed, such as packing, deconsolidation, quality inspection or weighing."
+      ],
+      [
+        "What is Pick Point Determination?",
+        "Pick Point Determination identifies the appropriate picking location or area for outbound processing so picking is directed to the correct warehouse area."
+      ],
+      [
+        "What is Storage Type Search?",
+        "Storage Type Search determines the storage type from which stock should be picked or where it should be put away, using a configured search sequence."
+      ],
+      [
+        "What is Storage Bin Determination?",
+        "Storage Bin Determination identifies the specific destination or source bin for a warehouse task, working with storage type search and putaway or stock-removal strategies."
+      ],
+      [
+        "What is an Availability Group in EWM?",
+        "Availability Group controls how stock availability is categorized and made available for warehouse processing, mapping ERP/S/4HANA stock types to EWM availability."
+      ],
+      [
+        "What is a Stock Removal Strategy?",
+        "It determines which available stock is selected during picking, using rules such as FIFO, LIFO, shelf-life-based, partial quantity or nearest picking bin."
+      ],
+      [
+        "What is a Putaway Strategy?",
+        "A Putaway Strategy determines the appropriate destination storage bin for received stock, using options such as fixed bin, addition to existing stock, empty bin or near-picking-bin."
+      ],
+      [
+        "What is Labor Management in SAP EWM?",
+        "Labor Management measures and manages warehouse work activities and can support performance measurement, labor standards and workload analysis."
+      ],
+      [
+        "What is Warehouse Monitoring Configuration?",
+        "It defines warehouse data and processes that can be monitored. The Warehouse Monitor provides visibility into deliveries, tasks, orders, resources, stock, queues and exceptions."
+      ]
+    ],
+    "quiz": [
+      [
+        "Which configuration controls how a warehouse task is processed?",
+        [
+          "WOCR",
+          "WPT",
+          "Queue",
+          "Activity Area"
+        ],
+        1,
+        "WPT controls processing of warehouse tasks."
+      ],
+      [
+        "Which control follows the physical warehouse layout?",
+        [
+          "POSC",
+          "LOSC",
+          "qRFC",
+          "ALE"
+        ],
+        1,
+        "LOSC routes stock according to the physical layout."
+      ],
+      [
+        "What groups storage bins for activities such as picking?",
+        [
+          "Activity Area",
+          "Logical System",
+          "Partner Profile",
+          "Availability Group"
+        ],
+        0,
+        "Activity Areas group bins for warehouse activities."
+      ],
+      [
+        "Which strategy selects stock for picking using FIFO or LIFO?",
+        [
+          "Putaway Strategy",
+          "Stock Removal Strategy",
+          "Storage Type Search",
+          "WOCR"
+        ],
+        1,
+        "Stock removal strategy determines which stock is selected."
+      ],
+      [
+        "What is the purpose of WOCR?",
+        [
+          "Create IDocs",
+          "Group warehouse tasks into warehouse orders",
+          "Maintain RFC destinations",
+          "Define product master"
+        ],
+        1,
+        "WOCR groups tasks into warehouse orders."
+      ]
+    ]
+  },
+  {
+    "topic": "10. SAP S/4HANA and EWM Integration Settings",
+    "qa": [
+      [
+        "What is S/4HANA and EWM integration?",
+        "It enables S/4HANA and EWM to exchange documents, master data and warehouse information, supporting inbound, outbound, stock transfer and warehouse execution."
+      ],
+      [
+        "What are the main integration methods between S/4HANA and EWM?",
+        "The method depends on deployment: embedded EWM is in the same S/4HANA system; decentralized EWM is separate and commonly uses RFC and IDoc/qRFC integration."
+      ],
+      [
+        "What is Embedded EWM?",
+        "Embedded EWM is installed within the same S/4HANA system, reducing system-to-system integration complexity because ERP and EWM run in one system."
+      ],
+      [
+        "What is Decentralized EWM?",
+        "Decentralized EWM runs as a separate SAP system from S/4HANA and requires integration to exchange master data and logistics documents."
+      ],
+      [
+        "What is a Logical System in S/4HANA–EWM integration?",
+        "A Logical System uniquely identifies an SAP system/client and is important for establishing integration relationships in decentralized EWM."
+      ],
+      [
+        "What is RFC used for in S/4HANA–EWM integration?",
+        "RFC provides technical communication between separate SAP systems and supports data exchange and remote function calls."
+      ],
+      [
+        "What is qRFC in EWM integration?",
+        "qRFC transfers data using queues to maintain controlled processing and preserve message or transaction order."
+      ],
+      [
+        "What is an Integration Model?",
+        "An Integration Model defines which master data or business objects are relevant for transfer between systems, based on the deployment model and integration technology."
+      ],
+      [
+        "Which master data is commonly integrated with EWM?",
+        "Common data includes material/product, business partner, batches and organizational information such as plant and storage location."
+      ],
+      [
+        "How is the Warehouse Number integrated with S/4HANA?",
+        "The warehouse number is assigned to the relevant organizational structure and warehouse-related settings to establish which warehouse processes EWM manages."
+      ],
+      [
+        "How are Plants and Storage Locations integrated with EWM?",
+        "The relevant plant and storage location are assigned to the EWM warehouse through integration settings, determining which inventory locations are managed by warehouse processes."
+      ],
+      [
+        "What is the role of Distribution Model in integration?",
+        "In applicable decentralized scenarios, it determines which data is exchanged between systems and controls the logical distribution of business data."
+      ],
+      [
+        "How is Material/Product Master integrated with EWM?",
+        "Relevant product information is transferred or made available to EWM, which uses it for putaway, picking, storage and stock management."
+      ],
+      [
+        "How is Business Partner integration handled?",
+        "Customer and supplier information required by EWM is integrated as Business Partner master data to support inbound and outbound processes."
+      ],
+      [
+        "How is Inbound Delivery integrated with EWM?",
+        "S/4HANA creates or sends inbound delivery information to EWM; EWM creates warehouse documents and performs warehouse execution."
+      ],
+      [
+        "How is Outbound Delivery integrated with EWM?",
+        "S/4HANA sends outbound delivery information to EWM, where picking, packing, staging and goods-issue-related activities are performed."
+      ],
+      [
+        "What is the role of IDoc in S/4HANA–EWM integration?",
+        "IDocs can support asynchronous exchange of structured business data between SAP systems in applicable integration scenarios."
+      ],
+      [
+        "What is CIF in SAP EWM integration?",
+        "CIF (Core Interface) was traditionally used in ERP–SCM/EWM-related landscapes; applicable integration technology in modern S/4HANA EWM depends on deployment and release."
+      ],
+      [
+        "How do you troubleshoot S/4HANA–EWM integration errors?",
+        "Check document status, queues, RFC communication, integration logs and application logs in both systems; verify organizational assignments, master data and integration configuration."
+      ],
+      [
+        "What key settings should be checked before testing S/4HANA–EWM integration?",
+        "Verify logical systems, RFC/communication setup, organizational assignments, master data and document integration settings, then test inbound, outbound, stock transfer and inventory end-to-end."
+      ]
+    ],
+    "quiz": [
+      [
+        "Where is Embedded EWM installed?",
+        [
+          "Separate server only",
+          "Within the same S/4HANA system",
+          "Only in a 3PL system",
+          "In SAP GUI"
+        ],
+        1,
+        "Embedded EWM runs in the same S/4HANA system."
+      ],
+      [
+        "Which technology helps preserve message sequence?",
+        [
+          "qRFC",
+          "HTTP only",
+          "Batch input",
+          "Spool"
+        ],
+        0,
+        "qRFC uses queues to control processing order."
+      ],
+      [
+        "Which data is commonly integrated with EWM?",
+        [
+          "Material/Product and Business Partner",
+          "Only printer data",
+          "Only user passwords",
+          "Only output devices"
+        ],
+        0,
+        "Product, Business Partner, batch and organizational data are common integration objects."
+      ],
+      [
+        "What does S/4HANA send to EWM for outbound processing?",
+        [
+          "Outbound delivery information",
+          "Only employee records",
+          "Only storage bin labels",
+          "Only transport logs"
+        ],
+        0,
+        "Outbound delivery data triggers warehouse execution in EWM."
+      ],
+      [
+        "What should be checked when integration fails?",
+        [
+          "Document status, queues and RFC",
+          "Only screen brightness",
+          "Only printer toner",
+          "Only user favorites"
+        ],
+        0,
+        "Integration troubleshooting includes documents, queues, RFC, logs and configuration."
+      ]
+    ]
   }
 ]
