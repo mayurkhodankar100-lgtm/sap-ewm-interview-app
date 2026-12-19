@@ -90,8 +90,23 @@ document.querySelectorAll('#cheats .cheat-category').forEach(section=>{
   section.replaceWith(accordion);
 });
 
-function closeAllCheatSheets(){document.querySelectorAll('.cheat-card').forEach(card=>{card.classList.remove('open');const btn=card.querySelector('.cheat-toggle');if(btn)btn.setAttribute('aria-expanded','false');});}
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{if(b.dataset.tab!=='cheats')closeAllCheatSheets();document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));['interview','cheats','quiz','scenarios','configuration','tcodes'].forEach(id=>document.getElementById(id).hidden=b.dataset.tab!==id);if(b.dataset.tab!=='scenarios')document.querySelectorAll('.scenario-card').forEach(d=>d.open=false);});
+function collapseAllExpandableContent(){
+  // Reset every accordion on every tab, including nested topics, scenarios,
+  // configuration/T-code entries, quiz topics and cheat-sheet categories.
+  document.querySelectorAll('details[open]').forEach(d=>{d.open=false;});
+  document.querySelectorAll('.answer.show').forEach(a=>a.classList.remove('show'));
+  document.querySelectorAll('.cheat-card').forEach(card=>{
+    card.classList.remove('open');
+    const btn=card.querySelector('.cheat-toggle');
+    if(btn)btn.setAttribute('aria-expanded','false');
+  });
+}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+  // Switching to ANY tab collapses expanded content across the entire app.
+  collapseAllExpandableContent();
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));
+  ['interview','cheats','quiz','scenarios','configuration','tcodes'].forEach(id=>document.getElementById(id).hidden=b.dataset.tab!==id);
+});
 document.getElementById('scenarioSearch').addEventListener('input',e=>renderScenarios(e.target.value));renderScenarios();document.getElementById('configSearch').addEventListener('input',e=>renderConfiguration(e.target.value));renderConfiguration();document.getElementById('tcodeSearch').addEventListener('input',e=>renderTCodes(e.target.value));renderTCodes();
 search.addEventListener('input',e=>renderQA(e.target.value));quizTopic.addEventListener('change',renderQuiz);
 document.getElementById('submitQuiz').onclick=()=>{let total=0,score=0;document.querySelectorAll('.quiz-card').forEach(card=>{total++;const selected=card.querySelector('input:checked');const correct=Number(card.dataset.answer);const fb=card.querySelector('.feedback');fb.className='feedback show '+(selected&&Number(selected.value)===correct?'correct':'wrong');if(selected&&Number(selected.value)===correct)score++});document.getElementById('scoreText').textContent=`Your score: ${score} / ${total} (${total?Math.round(score/total*100):0}%)`};
