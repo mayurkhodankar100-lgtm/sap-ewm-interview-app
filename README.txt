@@ -1,6 +1,18 @@
-SAP EWM Interview Studio update
+SAP EWM Interview Prep - Fresh Upload
 
-Files: index.html, app.js, study-data.json, sw.js, manifest.webmanifest.
-The app contains 63 distinct numbered topic documents from the 66 uploaded PDFs; 3 PDFs were duplicate uploads. Topics 59-61 were not present in the uploaded filenames. Q&A and quiz items are concise study prompts created from the topic scope, not verbatim transcriptions of the scanned PDFs.
+Files in this folder:
+- index.html: app layout and styles
+- app.js: topic-wise interview Q&A and quiz logic/content
+- manifest.webmanifest: installable app metadata
+- sw.js: offline cache and update handling
 
-To update the existing GitHub repository, upload/replace these five root files, commit changes, then refresh the Cloudflare Worker URL.
+GitHub upload:
+1. Extract this ZIP.
+2. Open your existing repository's main/root folder.
+3. Upload these four files directly into the root (not the containing folder).
+4. Commit changes to the main branch.
+5. In Cloudflare, deploy the same Worker with the repository/project's existing static-assets configuration if your workflow requires a manual deploy.
+
+This is a fresh standalone app. It does not require an assets folder or external libraries.
+
+Content note: the uploaded PDFs are mostly scanned/image-based and their complete text was not reliably extractable. This starter app contains general SAP EWM study explanations organised around the supplied topic headings; it is not a verbatim transcription of every PDF.
