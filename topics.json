@@ -1354,5 +1354,1025 @@
         "Integration troubleshooting includes documents, queues, RFC, logs and configuration."
       ]
     ]
+  },
+  {
+    "topic": "11. Storage Type Control Parameters",
+    "qa": [
+      [
+        "What is a storage type in EWM?",
+        "A storage type is a logical or physical area within a warehouse, such as high rack, bulk, or picking storage."
+      ],
+      [
+        "What is putaway control?",
+        "Putaway control governs how EWM searches for and selects destination storage types and bins."
+      ],
+      [
+        "What is stock removal control?",
+        "It determines how EWM searches for stock and selects source bins during picking or stock removal."
+      ],
+      [
+        "What is addition to stock?",
+        "It controls whether existing stock can be mixed with incoming stock in the same bin, subject to product and stock attributes."
+      ],
+      [
+        "What is mixed storage?",
+        "Mixed storage controls whether different products or batches may be stored together in one bin."
+      ],
+      [
+        "What is capacity check?",
+        "Capacity check validates whether a bin has sufficient capacity for the quantity or handling unit being put away."
+      ],
+      [
+        "What is an empty-bin check?",
+        "It controls whether only completely empty bins or also partially occupied bins are considered."
+      ],
+      [
+        "What is a storage section?",
+        "A storage section subdivides a storage type into areas with common putaway characteristics."
+      ],
+      [
+        "How are storage type search sequences used?",
+        "They define the order in which EWM searches storage types for a suitable destination or source."
+      ],
+      [
+        "What happens if no suitable bin is found?",
+        "The system may search alternative storage types or raise an exception, depending on configured search and exception settings."
+      ]
+    ],
+    "quiz": [
+      [
+        "Which control determines how EWM selects destination bins?",
+        [
+          "Stock removal control",
+          "Putaway control",
+          "Queue priority",
+          "WOCR"
+        ],
+        1,
+        "Putaway control governs destination storage type and bin selection."
+      ],
+      [
+        "What does capacity check validate?",
+        [
+          "User authorization",
+          "Bin capacity for stock/HU",
+          "Delivery address",
+          "Queue assignment"
+        ],
+        1,
+        "Capacity checks ensure the bin can accommodate the proposed stock or HU."
+      ],
+      [
+        "What does mixed storage control?",
+        [
+          "Mixing warehouse orders",
+          "Storing different products together in a bin",
+          "RF login",
+          "Packing material"
+        ],
+        1,
+        "Mixed storage settings govern whether different products or stock may share a bin."
+      ],
+      [
+        "What does stock removal control determine?",
+        [
+          "Source stock/bin selection",
+          "Destination door",
+          "Resource password",
+          "Supplier"
+        ],
+        0,
+        "Stock removal control determines source selection during picking or removal."
+      ],
+      [
+        "What does an empty-bin check evaluate?",
+        [
+          "Only empty bins or partially filled bins",
+          "Only product weight",
+          "Only queue size",
+          "Only delivery date"
+        ],
+        0,
+        "It controls whether EWM considers completely empty bins or partially occupied bins."
+      ]
+    ]
+  },
+  {
+    "topic": "12. Warehouse Process Type (WPT)",
+    "qa": [
+      [
+        "What is a Warehouse Process Type?",
+        "A WPT is a configuration object that controls how a warehouse task is created and processed for an activity."
+      ],
+      [
+        "What does a WPT control?",
+        "It can control movement type, stock type, confirmation, HU requirements, printing and other execution parameters."
+      ],
+      [
+        "How is a WPT determined?",
+        "EWM uses configured determination rules and relevant document, item, warehouse and process attributes."
+      ],
+      [
+        "What is the difference between WPT and WT?",
+        "WPT is the configuration that defines processing; WT is the execution document/instruction created for moving or processing stock."
+      ],
+      [
+        "Can one WPT be used for multiple processes?",
+        "Yes, where the same processing controls are appropriate and determination rules support reuse."
+      ],
+      [
+        "What is a movement type in a WPT?",
+        "It classifies the warehouse movement and helps control the stock movement and follow-on processing."
+      ],
+      [
+        "How does WPT support putaway?",
+        "It applies putaway-specific controls and helps determine how the destination storage type and bin are selected."
+      ],
+      [
+        "What is WPT determination relevant to?",
+        "It is relevant to activities such as goods receipt, putaway, picking, internal movement and replenishment."
+      ],
+      [
+        "What is the role of WPT in POSC?",
+        "A WPT can be assigned to process steps so each step in a process-oriented storage control sequence is executed correctly."
+      ],
+      [
+        "What should be checked if the wrong WPT is determined?",
+        "Check determination condition records/rules, warehouse and document attributes, process settings and the assigned process."
+      ]
+    ],
+    "quiz": [
+      [
+        "What does WPT control?",
+        [
+          "How a WT is created and processed",
+          "How a vendor is paid",
+          "How users log in",
+          "How a client is created"
+        ],
+        0,
+        "WPT is the configuration object controlling warehouse task processing."
+      ],
+      [
+        "Which is an execution document?",
+        [
+          "WPT",
+          "Warehouse Task",
+          "Storage type",
+          "Activity area"
+        ],
+        1,
+        "A WT is the instruction to perform a warehouse activity."
+      ],
+      [
+        "Which settings can be controlled by WPT?",
+        [
+          "Movement and confirmation behavior",
+          "Only vendor address",
+          "Only user password",
+          "Only company code"
+        ],
+        0,
+        "WPT can control movement type, stock type, confirmation and other execution parameters."
+      ],
+      [
+        "WPT determination is based on:",
+        [
+          "Configured criteria and process attributes",
+          "Random selection",
+          "Only resource name",
+          "Only printer"
+        ],
+        0,
+        "EWM uses configured determination rules and document/warehouse attributes."
+      ],
+      [
+        "WPT can be used with which storage control?",
+        [
+          "POSC",
+          "Payroll",
+          "FI closing",
+          "CRM campaign"
+        ],
+        0,
+        "WPT can support process steps in Process-Oriented Storage Control."
+      ]
+    ]
+  },
+  {
+    "topic": "13. Resource Management",
+    "qa": [
+      [
+        "What is a resource in SAP EWM?",
+        "A resource is a person or equipment, such as a forklift or RF user, that executes warehouse tasks."
+      ],
+      [
+        "What is resource management?",
+        "It manages resource login, assignment, workload and execution of warehouse tasks."
+      ],
+      [
+        "What is a resource group?",
+        "A resource group groups similar resources for administration and operational assignment."
+      ],
+      [
+        "What is a resource type?",
+        "It classifies resources by capabilities or equipment category and supports suitable task assignment."
+      ],
+      [
+        "How are resources assigned work?",
+        "Resources receive warehouse orders/tasks based on queues, activity areas, qualifications and configured rules."
+      ],
+      [
+        "What is workload management?",
+        "It helps monitor and balance the amount of work assigned to resources."
+      ],
+      [
+        "Can a resource work with multiple queues?",
+        "Yes. A resource can be assigned to multiple queues when its work profile and configuration allow it."
+      ],
+      [
+        "Why might a resource not receive a warehouse task?",
+        "Possible causes include inactive resource, missing queue assignment, unsuitable queue, task already assigned, or determination issues."
+      ],
+      [
+        "What is resource login used for?",
+        "It identifies the resource in the warehouse system so eligible tasks can be assigned and executed."
+      ],
+      [
+        "How does resource management improve productivity?",
+        "It supports controlled task distribution, workload visibility and efficient use of people and equipment."
+      ]
+    ],
+    "quiz": [
+      [
+        "A resource in EWM can be:",
+        [
+          "Worker or equipment",
+          "Only a supplier",
+          "Only a material",
+          "Only a storage bin"
+        ],
+        0,
+        "Resources represent people or equipment executing warehouse work."
+      ],
+      [
+        "What is a resource group?",
+        [
+          "Grouping of similar resources",
+          "Grouping of suppliers",
+          "A storage section",
+          "A delivery type"
+        ],
+        0,
+        "Resource groups organize similar resources for management."
+      ],
+      [
+        "What supports task distribution to resources?",
+        [
+          "Queues and resource assignment",
+          "Customer invoices",
+          "Material valuation",
+          "Sales pricing"
+        ],
+        0,
+        "Queues and resource assignment route tasks to eligible resources."
+      ],
+      [
+        "What does workload management monitor?",
+        [
+          "Work assigned to resources",
+          "Supplier credit",
+          "Product cost",
+          "Customer returns only"
+        ],
+        0,
+        "It provides visibility into resource workload."
+      ],
+      [
+        "Why might a resource not receive tasks?",
+        [
+          "Inactive resource or missing queue assignment",
+          "Wrong customer tax code",
+          "Missing sales price",
+          "Closed accounting period"
+        ],
+        0,
+        "Resource status and queue assignment are common checks."
+      ]
+    ]
+  },
+  {
+    "topic": "14. Queue Management",
+    "qa": [
+      [
+        "What is queue management in SAP EWM?",
+        "Queue management controls the assignment of warehouse tasks to queues so work can be routed to suitable resources."
+      ],
+      [
+        "What is a queue?",
+        "A queue is a logical grouping of warehouse tasks for a specific warehouse activity or resource group."
+      ],
+      [
+        "What is queue determination?",
+        "It determines which queue should receive a warehouse task using settings such as warehouse, activity, storage type and resource criteria."
+      ],
+      [
+        "What is a resource in relation to a queue?",
+        "A resource is a worker or equipment that executes tasks from queues assigned to it."
+      ],
+      [
+        "How is a queue assigned to a resource?",
+        "Through resource management and queue assignment configuration."
+      ],
+      [
+        "Can one resource be assigned to multiple queues?",
+        "Yes, if the resource is expected to perform different warehouse activities."
+      ],
+      [
+        "Can one queue be assigned to multiple resources?",
+        "Yes. Multiple resources can process work from the same queue, supporting parallel execution."
+      ],
+      [
+        "What is queue priority?",
+        "Queue priority influences the order in which queues are considered for task assignment."
+      ],
+      [
+        "What if a queue is not determined?",
+        "The warehouse task may remain unassigned or unavailable to the expected resource; review queue determination settings."
+      ],
+      [
+        "Why might a resource not receive a task?",
+        "Check queue determination, resource status, queue assignment and whether the task is already assigned."
+      ]
+    ],
+    "quiz": [
+      [
+        "A queue is best described as:",
+        [
+          "Logical grouping of warehouse tasks",
+          "Physical storage bin",
+          "Delivery document",
+          "Material master"
+        ],
+        0,
+        "Queues group tasks for warehouse activities or resources."
+      ],
+      [
+        "Queue determination selects:",
+        [
+          "The queue for a warehouse task",
+          "The supplier",
+          "The company code",
+          "The product description"
+        ],
+        0,
+        "Queue determination routes WTs to an appropriate queue."
+      ],
+      [
+        "Can multiple resources process one queue?",
+        [
+          "Yes",
+          "No",
+          "Only in ERP",
+          "Only during inventory"
+        ],
+        0,
+        "Multiple resources can work on the same queue for parallel processing."
+      ],
+      [
+        "What does queue priority influence?",
+        [
+          "Order queues are considered",
+          "Product dimensions",
+          "HU label format",
+          "Vendor selection"
+        ],
+        0,
+        "Priority influences the order in which queues are processed or considered."
+      ],
+      [
+        "If no queue is determined, a WT may:",
+        [
+          "Remain unassigned",
+          "Automatically become an invoice",
+          "Delete the product",
+          "Change the warehouse"
+        ],
+        0,
+        "Without a suitable queue the task may remain unassigned or unavailable to a resource."
+      ]
+    ]
+  },
+  {
+    "topic": "15. Putaway Strategies",
+    "qa": [
+      [
+        "What is a putaway strategy?",
+        "A putaway strategy determines how EWM selects a suitable destination storage type and bin for incoming stock."
+      ],
+      [
+        "What is fixed-bin putaway?",
+        "A product is assigned a predefined storage bin, which EWM proposes during putaway."
+      ],
+      [
+        "What are prerequisites for fixed-bin putaway?",
+        "Maintain the product-to-fixed-bin assignment and configure the storage type and putaway controls accordingly."
+      ],
+      [
+        "How does fixed-bin determination work?",
+        "During warehouse task creation, EWM checks the fixed-bin assignment and proposes the bin if it is valid and available."
+      ],
+      [
+        "What happens when a fixed bin is full?",
+        "Depending on configuration, EWM may search an alternative bin or raise an exception."
+      ],
+      [
+        "What is bulk storage putaway?",
+        "It stores large quantities of the same or similar products in bulk locations."
+      ],
+      [
+        "When is bulk storage used?",
+        "It is suitable for high-volume products where individual bins for every unit are unnecessary."
+      ],
+      [
+        "How does EWM determine a bulk bin?",
+        "It evaluates storage type, storage section, bin capacity and configured putaway settings."
+      ],
+      [
+        "What is pallet storage putaway?",
+        "It stores handling units or pallets in pallet-specific storage locations, considering HU and bin capacity."
+      ],
+      [
+        "What is the difference between fixed-bin and pallet storage?",
+        "Fixed-bin putaway proposes a product-assigned bin; pallet storage selects suitable pallet locations based on handling-unit and capacity criteria."
+      ]
+    ],
+    "quiz": [
+      [
+        "Fixed-bin putaway uses:",
+        [
+          "Preassigned product bin",
+          "Random customer bin",
+          "Only staging door",
+          "Only work center"
+        ],
+        0,
+        "A fixed bin is assigned to a product or product group."
+      ],
+      [
+        "Bulk storage is suitable for:",
+        [
+          "Large quantities of similar products",
+          "Single documents",
+          "User accounts",
+          "Small parcel labels only"
+        ],
+        0,
+        "Bulk storage is designed for high-volume stock."
+      ],
+      [
+        "What is considered in pallet putaway?",
+        [
+          "HU/pallet characteristics and bin capacity",
+          "Supplier payment terms",
+          "Customer email",
+          "Queue password"
+        ],
+        0,
+        "Pallet storage considers handling units and available storage-bin capacity."
+      ],
+      [
+        "If a fixed bin is full, EWM may:",
+        [
+          "Search alternative bin or raise exception",
+          "Delete stock",
+          "Cancel warehouse",
+          "Create vendor"
+        ],
+        0,
+        "Behavior depends on configured capacity and search settings."
+      ],
+      [
+        "Putaway strategy determines:",
+        [
+          "Destination storage type and bin",
+          "Invoice posting period",
+          "Resource password",
+          "Sales organization"
+        ],
+        0,
+        "Putaway strategy selects an appropriate destination for incoming stock."
+      ]
+    ]
+  },
+  {
+    "topic": "16. Cross-Process Settings, Warehouse Request, WT and WO",
+    "qa": [
+      [
+        "What are cross-process settings in EWM?",
+        "They are configurations used across multiple warehouse processes, including WT, WOCR, queues, WPT, activity areas and resource management."
+      ],
+      [
+        "What is a Warehouse Request?",
+        "A Warehouse Request represents the overall requirement for warehouse execution, such as inbound, outbound, internal movement or replenishment."
+      ],
+      [
+        "What is a Warehouse Task?",
+        "A WT is an instruction to perform a specific warehouse movement or activity, such as picking or putaway."
+      ],
+      [
+        "What is a Warehouse Order?",
+        "A WO is a group of warehouse tasks assigned for execution, typically by a resource."
+      ],
+      [
+        "What is the relationship between WR and WT?",
+        "The Warehouse Request represents the overall requirement; EWM creates warehouse tasks as the individual execution steps."
+      ],
+      [
+        "How are WTs grouped into a WO?",
+        "Warehouse Order Creation Rules (WOCR) determine how tasks are grouped into warehouse orders."
+      ],
+      [
+        "What is a WPT used for?",
+        "It controls how a warehouse task is created and processed, including movement and confirmation behavior."
+      ],
+      [
+        "What is a WOCR?",
+        "A Warehouse Order Creation Rule defines criteria for grouping warehouse tasks into warehouse orders."
+      ],
+      [
+        "How is a WT determined from a WR?",
+        "EWM applies WPT, storage type search, stock removal and bin determination settings to create the appropriate WT."
+      ],
+      [
+        "What is the difference between WT and WO?",
+        "A WT is an individual instruction; a WO is a collection of WTs grouped for execution."
+      ]
+    ],
+    "quiz": [
+      [
+        "A Warehouse Request represents:",
+        [
+          "Overall warehouse execution requirement",
+          "Individual worker",
+          "Storage bin",
+          "Queue priority"
+        ],
+        0,
+        "A WR represents the overall requirement that triggers warehouse execution."
+      ],
+      [
+        "A Warehouse Task is:",
+        [
+          "Individual warehouse execution instruction",
+          "Group of workers",
+          "Storage type",
+          "Supplier master"
+        ],
+        0,
+        "A WT is an instruction for a specific warehouse movement or activity."
+      ],
+      [
+        "What groups WTs into WOs?",
+        [
+          "WOCR",
+          "RFC destination",
+          "Material group",
+          "Business partner"
+        ],
+        0,
+        "Warehouse Order Creation Rules group warehouse tasks into warehouse orders."
+      ],
+      [
+        "A Warehouse Order is:",
+        [
+          "A group of warehouse tasks",
+          "A material document only",
+          "A storage section",
+          "A queue determination rule"
+        ],
+        0,
+        "A WO groups tasks for execution, often by a resource."
+      ],
+      [
+        "Which is a cross-process setting?",
+        [
+          "Queue management",
+          "Payroll tax",
+          "Customer pricing",
+          "Vendor bank details"
+        ],
+        0,
+        "Queue management is one of the settings used across warehouse processes."
+      ]
+    ]
+  },
+  {
+    "topic": "17. Inbound Processing – Simple Inbound",
+    "qa": [
+      [
+        "What is the SAP EWM inbound process?",
+        "It manages receipt of goods from a supplier or another source into the warehouse, including arrival, unloading, goods receipt and putaway."
+      ],
+      [
+        "What are the main inbound process steps?",
+        "Typical steps are inbound delivery, arrival/unloading, goods receipt, warehouse task creation, putaway and warehouse confirmation."
+      ],
+      [
+        "What is an inbound delivery?",
+        "It represents expected goods receipt and contains product, quantity, supplier, plant and delivery information."
+      ],
+      [
+        "How is an inbound delivery created in EWM?",
+        "In an integrated landscape it is transferred from SAP S/4HANA or ERP; it can then be processed in EWM."
+      ],
+      [
+        "What configuration supports inbound processing?",
+        "Relevant settings include warehouse structure, WPT determination, storage type search, activity areas and, where required, POSC."
+      ],
+      [
+        "What is the role of WPT in inbound processing?",
+        "WPT controls how inbound warehouse tasks such as putaway and internal movement are processed."
+      ],
+      [
+        "How is WPT determined for an inbound delivery?",
+        "Determination uses configured criteria such as warehouse, document/item information and process-related settings."
+      ],
+      [
+        "What is the difference between inbound delivery and Warehouse Request?",
+        "Inbound delivery contains expected receipt details; the Warehouse Request is the EWM execution requirement used to trigger warehouse activities."
+      ],
+      [
+        "What happens when a truck arrives?",
+        "The shipment is checked, unloading is performed, goods receipt is posted and stock proceeds through putaway."
+      ],
+      [
+        "What is unloading?",
+        "Unloading is the physical removal of goods from the vehicle and may be represented by warehouse tasks and related confirmations."
+      ]
+    ],
+    "quiz": [
+      [
+        "What is the first key document for expected inbound goods?",
+        [
+          "Inbound delivery",
+          "Outbound invoice",
+          "Warehouse order",
+          "Physical inventory count"
+        ],
+        0,
+        "The inbound delivery represents expected goods receipt."
+      ],
+      [
+        "Which is a typical inbound step?",
+        [
+          "Goods receipt",
+          "Customer billing",
+          "Picking for dispatch",
+          "Post goods issue"
+        ],
+        0,
+        "Goods receipt is a key inbound processing step."
+      ],
+      [
+        "What usually follows goods receipt for putaway stock?",
+        [
+          "Putaway WT creation and confirmation",
+          "Customer invoice",
+          "Vendor payment",
+          "Sales order creation"
+        ],
+        0,
+        "EWM creates warehouse tasks to move received stock to storage."
+      ],
+      [
+        "What does an inbound delivery contain?",
+        [
+          "Product, quantity, supplier and delivery details",
+          "Only resource password",
+          "Only bin capacity",
+          "Only queue priority"
+        ],
+        0,
+        "Inbound delivery contains expected receipt and item information."
+      ],
+      [
+        "What does unloading mean?",
+        [
+          "Removing goods from vehicle",
+          "Separating products in HU",
+          "Packing outbound orders",
+          "Counting stock"
+        ],
+        0,
+        "Unloading is the physical removal of goods from the vehicle."
+      ]
+    ]
+  },
+  {
+    "topic": "18. RF Inbound Processing",
+    "qa": [
+      [
+        "What is RF inbound processing?",
+        "It enables warehouse operators to execute inbound activities using RF devices such as handheld scanners."
+      ],
+      [
+        "What is a typical RF inbound flow?",
+        "A typical flow is inbound delivery, goods receipt, unloading, HU/deconsolidation, putaway warehouse task and RF confirmation."
+      ],
+      [
+        "How does an RF user receive an inbound WT?",
+        "The user logs in as a resource; EWM makes eligible tasks available based on queue, resource, activity and process settings."
+      ],
+      [
+        "What is RF resource management?",
+        "It controls resource login, assignment, queues and execution of warehouse activities using RF devices."
+      ],
+      [
+        "How is a queue determined for an inbound WT?",
+        "Queue determination uses settings such as warehouse number, activity, WPT and other relevant criteria."
+      ],
+      [
+        "What happens when an RF operator scans an HU?",
+        "EWM identifies the HU and its contents, validates the scanned data and proceeds with the configured next activity."
+      ],
+      [
+        "How is goods receipt performed through RF?",
+        "The operator opens the inbound RF function, scans the delivery or HU, confirms quantities and completes the configured GR step."
+      ],
+      [
+        "What is RF unloading?",
+        "It is the RF confirmation that inbound stock has been physically unloaded from the vehicle."
+      ],
+      [
+        "What is deconsolidation in RF inbound?",
+        "It is the RF-supported separation of products or HUs from a consolidated handling unit."
+      ],
+      [
+        "How does RF support putaway?",
+        "The operator scans source HU/bin and destination bin, moves stock and confirms the warehouse task."
+      ]
+    ],
+    "quiz": [
+      [
+        "RF inbound processing uses:",
+        [
+          "Handheld RF devices/scanners",
+          "Only desktop email",
+          "Only accounting reports",
+          "Only printed invoices"
+        ],
+        0,
+        "RF devices support warehouse operator execution and scanning."
+      ],
+      [
+        "What does scanning an HU allow EWM to do?",
+        [
+          "Identify HU and validate contents",
+          "Change supplier bank",
+          "Create sales price",
+          "Close financial year"
+        ],
+        0,
+        "EWM identifies the HU and validates scanned information."
+      ],
+      [
+        "RF resource login identifies:",
+        [
+          "The operator/resource",
+          "The supplier",
+          "The customer",
+          "The product category"
+        ],
+        0,
+        "Resource login identifies the user executing warehouse tasks."
+      ],
+      [
+        "RF unloading confirms:",
+        [
+          "Goods physically unloaded",
+          "Invoice paid",
+          "Stock scrapped",
+          "Customer order shipped"
+        ],
+        0,
+        "RF unloading records the physical unloading activity."
+      ],
+      [
+        "Deconsolidation separates:",
+        [
+          "Products/HUs from a consolidated HU",
+          "Queues from resources",
+          "Bins from storage types",
+          "Suppliers from vendors"
+        ],
+        0,
+        "Deconsolidation separates mixed or consolidated handling units."
+      ]
+    ]
+  },
+  {
+    "topic": "19. Storage Control – POSC, Deconsolidation and VAS",
+    "qa": [
+      [
+        "What is storage control in SAP EWM?",
+        "Storage control manages the sequence of warehouse activities that stock must follow during inbound or outbound processing."
+      ],
+      [
+        "What is POSC?",
+        "Process-Oriented Storage Control defines the sequence of physical warehouse process steps for a process."
+      ],
+      [
+        "What is the purpose of POSC?",
+        "It ensures warehouse tasks are executed in the required sequence when goods need multiple activities before reaching their final destination."
+      ],
+      [
+        "What is a process step in POSC?",
+        "It is an individual warehouse activity in the sequence, such as unload, deconsolidate, quality inspection, VAS, pick, pack or putaway."
+      ],
+      [
+        "How is POSC determined for an inbound delivery?",
+        "It is normally determined through the WPT and its associated process-oriented storage control settings."
+      ],
+      [
+        "What is deconsolidation?",
+        "It separates mixed or consolidated HUs into individual HUs or stock according to destination or processing requirements."
+      ],
+      [
+        "Why is deconsolidation used?",
+        "It separates products, deliveries or destination stocks arriving in one consolidated HU so each can follow its required process."
+      ],
+      [
+        "What is a deconsolidation work center?",
+        "It is a warehouse work center where consolidated HUs are opened, checked and separated."
+      ],
+      [
+        "What is the difference between unloading and deconsolidation?",
+        "Unloading removes goods/HUs from the vehicle; deconsolidation separates the contents of a consolidated HU."
+      ],
+      [
+        "What is VAS in SAP EWM?",
+        "Value-Added Services are additional activities such as labeling, kitting, repacking, assembling or applying promotional materials."
+      ]
+    ],
+    "quiz": [
+      [
+        "POSC defines:",
+        [
+          "Sequence of warehouse process steps",
+          "Only storage bin size",
+          "Only resource password",
+          "Only supplier master"
+        ],
+        0,
+        "POSC controls the sequence of physical warehouse activities."
+      ],
+      [
+        "Which is an example of a POSC step?",
+        [
+          "Deconsolidation",
+          "Payroll",
+          "Customer billing",
+          "Vendor payment"
+        ],
+        0,
+        "Deconsolidation can be one of the configured process steps."
+      ],
+      [
+        "Deconsolidation is performed to:",
+        [
+          "Separate mixed/consolidated HU contents",
+          "Unload a vehicle only",
+          "Create a queue",
+          "Assign a resource"
+        ],
+        0,
+        "It separates products or HUs by destination or processing requirements."
+      ],
+      [
+        "VAS stands for:",
+        [
+          "Value-Added Services",
+          "Vendor Allocation System",
+          "Virtual Access Server",
+          "Warehouse Stock"
+        ],
+        0,
+        "VAS includes additional activities such as labeling, kitting and repacking."
+      ],
+      [
+        "POSC is normally determined through:",
+        [
+          "WPT and associated POSC settings",
+          "Supplier bank details",
+          "Customer pricing",
+          "RF password"
+        ],
+        0,
+        "WPT and process-oriented storage control settings determine the process sequence."
+      ]
+    ]
+  },
+  {
+    "topic": "20. Outbound Processing",
+    "qa": [
+      [
+        "What is the outbound process in SAP EWM?",
+        "It manages warehouse execution for goods leaving the warehouse, including outbound delivery processing, picking, packing, staging and loading."
+      ],
+      [
+        "What triggers outbound processing?",
+        "An outbound delivery or related warehouse request provides the requirement to prepare goods for dispatch."
+      ],
+      [
+        "What is an outbound delivery order?",
+        "It is the EWM document used to manage outbound delivery execution and warehouse activities."
+      ],
+      [
+        "What is picking?",
+        "Picking is the removal of required products from storage bins to fulfill an outbound requirement."
+      ],
+      [
+        "How are picking warehouse tasks created?",
+        "EWM determines source stock and bins using stock removal strategies and creates WTs for the required quantities."
+      ],
+      [
+        "What is staging?",
+        "Staging moves picked goods to a designated area or door for loading and dispatch."
+      ],
+      [
+        "What is packing in outbound processing?",
+        "Packing places products into handling units and records packaging information before dispatch."
+      ],
+      [
+        "What is loading?",
+        "Loading is the physical placement of staged goods onto the transportation vehicle and its confirmation in the process."
+      ],
+      [
+        "What is the role of a warehouse order in picking?",
+        "A WO groups picking WTs for efficient execution by a resource."
+      ],
+      [
+        "What happens after picking confirmation?",
+        "Stock and document statuses update, and the process continues with packing, staging, loading and goods issue as configured."
+      ]
+    ],
+    "quiz": [
+      [
+        "Outbound processing prepares goods for:",
+        [
+          "Dispatch from warehouse",
+          "Supplier receipt",
+          "Initial master data",
+          "Warehouse construction"
+        ],
+        0,
+        "Outbound processing handles goods leaving the warehouse."
+      ],
+      [
+        "Picking means:",
+        [
+          "Removing required stock from storage bins",
+          "Unloading inbound vehicle",
+          "Creating material master",
+          "Counting resources"
+        ],
+        0,
+        "Picking collects required products to fulfill an outbound requirement."
+      ],
+      [
+        "A warehouse order in picking:",
+        [
+          "Groups warehouse tasks for execution",
+          "Replaces the outbound delivery",
+          "Creates supplier invoice",
+          "Defines storage type"
+        ],
+        0,
+        "A WO groups WTs for efficient execution."
+      ],
+      [
+        "Staging moves picked goods to:",
+        [
+          "Designated area or door for loading",
+          "Supplier warehouse",
+          "Quality lab only",
+          "Master data screen"
+        ],
+        0,
+        "Staging positions picked goods for dispatch."
+      ],
+      [
+        "Which activity generally follows staging?",
+        [
+          "Loading",
+          "Inbound goods receipt",
+          "Deconsolidation only",
+          "Slotting"
+        ],
+        0,
+        "Staged goods are loaded onto the transportation vehicle."
+      ]
+    ]
   }
 ]
