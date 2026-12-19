@@ -2374,5 +2374,2045 @@
         "Staged goods are loaded onto the transportation vehicle."
       ]
     ]
+  },
+  {
+    "topic": "21. Goods Reversal",
+    "qa": [
+      [
+        "What is goods reversal in EWM?",
+        "It reverses a previously posted goods movement when the original receipt or issue must be cancelled or corrected."
+      ],
+      [
+        "When might an inbound goods receipt be reversed?",
+        "When goods were posted against the wrong delivery, quantity, product or stock and the posting must be corrected."
+      ],
+      [
+        "What should be checked before reversing GR?",
+        "Check delivery and document status, follow-on warehouse tasks, stock availability and whether downstream documents have been created."
+      ],
+      [
+        "What is the difference between reversing GR and cancelling an inbound delivery?",
+        "GR reversal undoes the goods receipt posting; delivery cancellation changes or cancels the delivery document according to its status."
+      ],
+      [
+        "Can GR be reversed after putaway?",
+        "Usually follow-on tasks and stock placement must first be addressed; reverse or cancel dependent steps in the correct sequence."
+      ],
+      [
+        "Why can a reversal fail?",
+        "Because follow-on documents, confirmed warehouse tasks, stock changes or integration status prevent reversal."
+      ],
+      [
+        "What is the role of ERP integration in reversal?",
+        "The reversal must be communicated consistently so EWM and S/4HANA or ERP inventory and delivery documents remain aligned."
+      ],
+      [
+        "How do you investigate a failed reversal?",
+        "Review document flow, delivery status, warehouse tasks, stock, application log and queues; resolve the blocking follow-on process."
+      ],
+      [
+        "What is a practical outbound reversal example?",
+        "If PGI was posted incorrectly, check whether the goods issue can be reversed and ensure delivery and warehouse stock are reconciled."
+      ],
+      [
+        "What is the key control in goods reversal?",
+        "Reverse in a controlled sequence, preserve audit trail and verify stock and document statuses in both connected systems."
+      ]
+    ],
+    "quiz": [
+      [
+        "What is goods reversal in EWM?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "It reverses a previously posted goods movement when the original receipt or issue must be cancelled or corrected."
+      ],
+      [
+        "When might an inbound goods receipt be reversed?",
+        [
+          "A manually executed physical count",
+          "A configured warehouse process or control",
+          "A financial posting only",
+          "A customer master record"
+        ],
+        1,
+        "When goods were posted against the wrong delivery, quantity, product or stock and the posting must be corrected."
+      ],
+      [
+        "What should be checked before reversing GR?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "Check delivery and document status, follow-on warehouse tasks, stock availability and whether downstream documents have been created."
+      ],
+      [
+        "What is the difference between reversing GR and cancelling an inbound delivery?",
+        [
+          "A manually executed physical count",
+          "A configured warehouse process or control",
+          "A financial posting only",
+          "A customer master record"
+        ],
+        1,
+        "GR reversal undoes the goods receipt posting; delivery cancellation changes or cancels the delivery document according to its status."
+      ],
+      [
+        "Can GR be reversed after putaway?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "Usually follow-on tasks and stock placement must first be addressed; reverse or cancel dependent steps in the correct sequence."
+      ]
+    ]
+  },
+  {
+    "topic": "22. Picking Scenarios",
+    "qa": [
+      [
+        "What is picking in EWM?",
+        "Picking is the warehouse activity of removing required products from storage bins to fulfil an outbound demand."
+      ],
+      [
+        "What is a warehouse task in picking?",
+        "A WT instructs the movement of a product quantity from a source bin to a destination such as a staging or work centre bin."
+      ],
+      [
+        "What is a picking strategy?",
+        "A rule used to determine the source stock or bin for picking, based on criteria such as FIFO, FEFO or stock removal settings."
+      ],
+      [
+        "What is single-order picking?",
+        "The picker completes one outbound order or delivery at a time."
+      ],
+      [
+        "What is batch or cluster picking?",
+        "Multiple orders are picked together in one trip and later separated or sorted by order."
+      ],
+      [
+        "What is wave picking?",
+        "Outbound demand is grouped into waves and released for picking based on schedule, route, priority or capacity."
+      ],
+      [
+        "What is pick denial?",
+        "A picker reports that the requested quantity cannot be picked from the proposed source, for example due to shortage or damage."
+      ],
+      [
+        "What happens after picking?",
+        "Picked stock is moved to the next process such as packing, staging, loading and goods issue."
+      ],
+      [
+        "How do you troubleshoot a WT not created for picking?",
+        "Check outbound delivery status, stock availability, warehouse process type determination, stock removal strategy and queues."
+      ],
+      [
+        "How do you handle a short pick?",
+        "Record the actual picked quantity, use the configured exception or short-pick process, and trigger replenishment or delivery adjustment as required."
+      ]
+    ],
+    "quiz": [
+      [
+        "What is picking in EWM?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "Picking is the warehouse activity of removing required products from storage bins to fulfil an outbound demand."
+      ],
+      [
+        "What is a warehouse task in picking?",
+        [
+          "A manually executed physical count",
+          "A configured warehouse process or control",
+          "A financial posting only",
+          "A customer master record"
+        ],
+        1,
+        "A WT instructs the movement of a product quantity from a source bin to a destination such as a staging or work centre bin."
+      ],
+      [
+        "What is a picking strategy?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "A rule used to determine the source stock or bin for picking, based on criteria such as FIFO, FEFO or stock removal settings."
+      ],
+      [
+        "What is single-order picking?",
+        [
+          "A manually executed physical count",
+          "A configured warehouse process or control",
+          "A financial posting only",
+          "A customer master record"
+        ],
+        1,
+        "The picker completes one outbound order or delivery at a time."
+      ],
+      [
+        "What is batch or cluster picking?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "Multiple orders are picked together in one trip and later separated or sorted by order."
+      ]
+    ]
+  },
+  {
+    "topic": "23. Process Code",
+    "qa": [
+      [
+        "What is an exception or process code in EWM?",
+        "It is a configured code used to record and control a deviation or event during warehouse execution."
+      ],
+      [
+        "Why are process codes used?",
+        "They standardise exception handling and can trigger follow-up actions such as quantity differences, stock changes or task cancellation."
+      ],
+      [
+        "What is an exception code used for during RF picking?",
+        "It lets an operator report events such as short pick, damaged stock or bin empty while executing a warehouse task."
+      ],
+      [
+        "What is the difference between an exception code and a reason code?",
+        "An exception code drives or records a defined warehouse exception; a reason code generally captures the business reason for a difference or action."
+      ],
+      [
+        "Can an exception code trigger follow-up actions?",
+        "Yes. Depending on configuration it can initiate follow-up processing such as creating a new WT or adjusting the task quantity."
+      ],
+      [
+        "What should be configured for an exception code?",
+        "Define the code, assign relevant process and follow-up controls, and test it in the applicable RF or desktop process."
+      ],
+      [
+        "How do you investigate an exception not behaving as expected?",
+        "Check the code assignment, process profile, follow-up action configuration, user authorisation and application log."
+      ],
+      [
+        "Give an example of a short-pick exception.",
+        "The system proposes 10 pieces but only 8 are physically available; the operator records a short pick of 2 using the configured code."
+      ],
+      [
+        "Why should exception codes be standardised?",
+        "Standard codes improve reporting, operational consistency, auditability and root-cause analysis."
+      ],
+      [
+        "What is a good implementation test?",
+        "Test each exception in its actual process, verify stock and WT outcomes, and confirm that the expected follow-up document is created."
+      ]
+    ],
+    "quiz": [
+      [
+        "What is an exception or process code in EWM?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "It is a configured code used to record and control a deviation or event during warehouse execution."
+      ],
+      [
+        "Why are process codes used?",
+        [
+          "A manually executed physical count",
+          "A configured warehouse process or control",
+          "A financial posting only",
+          "A customer master record"
+        ],
+        1,
+        "They standardise exception handling and can trigger follow-up actions such as quantity differences, stock changes or task cancellation."
+      ],
+      [
+        "What is an exception code used for during RF picking?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "It lets an operator report events such as short pick, damaged stock or bin empty while executing a warehouse task."
+      ],
+      [
+        "What is the difference between an exception code and a reason code?",
+        [
+          "A manually executed physical count",
+          "A configured warehouse process or control",
+          "A financial posting only",
+          "A customer master record"
+        ],
+        1,
+        "An exception code drives or records a defined warehouse exception; a reason code generally captures the business reason for a difference or action."
+      ],
+      [
+        "Can an exception code trigger follow-up actions?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "Yes. Depending on configuration it can initiate follow-up processing such as creating a new WT or adjusting the task quantity."
+      ]
+    ]
+  },
+  {
+    "topic": "24. Physical Inventory",
+    "qa": [
+      [
+        "What is physical inventory in EWM?",
+        "It is the process of counting physical stock in warehouse bins and comparing the count with system stock."
+      ],
+      [
+        "What is a physical inventory document?",
+        "A document that defines the warehouse stock or bins to be counted and records count results."
+      ],
+      [
+        "What is cycle counting?",
+        "A method in which selected products or bins are counted at planned intervals rather than counting the entire warehouse at once."
+      ],
+      [
+        "What is an ad hoc inventory count?",
+        "A count initiated for a specific bin or stock when a discrepancy or operational need is identified."
+      ],
+      [
+        "What is zero stock check?",
+        "A verification that a bin believed to be empty contains no physical stock."
+      ],
+      [
+        "What happens after count entry?",
+        "The system compares counted quantity with book quantity and determines whether a difference exists."
+      ],
+      [
+        "How are inventory differences handled?",
+        "Differences are reviewed and posted using the configured approval and adjustment process, updating stock records."
+      ],
+      [
+        "Why might a count be blocked?",
+        "Open warehouse tasks, stock movements or inventory status can prevent counting or posting until the conflict is resolved."
+      ],
+      [
+        "How do you reduce inventory discrepancies?",
+        "Use disciplined scanning, controlled movements, cycle counting, root-cause analysis and timely posting of approved differences."
+      ],
+      [
+        "What should be checked after posting inventory differences?",
+        "Verify the inventory document status, adjusted stock quantity, bin balance and integration/accounting postings."
+      ]
+    ],
+    "quiz": [
+      [
+        "What is physical inventory in EWM?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "It is the process of counting physical stock in warehouse bins and comparing the count with system stock."
+      ],
+      [
+        "What is a physical inventory document?",
+        [
+          "A manually executed physical count",
+          "A configured warehouse process or control",
+          "A financial posting only",
+          "A customer master record"
+        ],
+        1,
+        "A document that defines the warehouse stock or bins to be counted and records count results."
+      ],
+      [
+        "What is cycle counting?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "A method in which selected products or bins are counted at planned intervals rather than counting the entire warehouse at once."
+      ],
+      [
+        "What is an ad hoc inventory count?",
+        [
+          "A manually executed physical count",
+          "A configured warehouse process or control",
+          "A financial posting only",
+          "A customer master record"
+        ],
+        1,
+        "A count initiated for a specific bin or stock when a discrepancy or operational need is identified."
+      ],
+      [
+        "What is zero stock check?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "A verification that a bin believed to be empty contains no physical stock."
+      ]
+    ]
+  },
+  {
+    "topic": "25. Replenishment",
+    "qa": [
+      [
+        "What is replenishment in EWM?",
+        "Replenishment moves stock from reserve or bulk storage to a picking or production supply area to maintain availability."
+      ],
+      [
+        "Why is replenishment required?",
+        "It prevents picking interruptions when forward-pick stock falls below the required level."
+      ],
+      [
+        "What is planned replenishment?",
+        "A replenishment run creates tasks based on configured minimum and maximum quantities or other planning parameters."
+      ],
+      [
+        "What is order-related replenishment?",
+        "Replenishment is triggered by demand from an outbound or warehouse process."
+      ],
+      [
+        "What is automatic replenishment?",
+        "The system triggers replenishment when configured stock thresholds or process conditions are reached."
+      ],
+      [
+        "What is the min/max replenishment method?",
+        "When stock falls below the minimum, the system proposes replenishment up to a defined maximum."
+      ],
+      [
+        "What master data affects replenishment?",
+        "Warehouse product settings, fixed-bin assignments, replenishment quantities and storage type/process configuration."
+      ],
+      [
+        "Why might replenishment WT not be created?",
+        "Check available reserve stock, fixed-bin/product settings, replenishment control, WPT determination and open tasks."
+      ],
+      [
+        "Give a practical example.",
+        "A pick bin has a minimum of 20 and maximum of 100 units; when stock falls below 20, EWM proposes moving stock to restore it toward 100."
+      ],
+      [
+        "How do you monitor replenishment?",
+        "Review replenishment proposals and WTs, confirm execution, and monitor forward-pick stock and shortages."
+      ]
+    ],
+    "quiz": [
+      [
+        "What is replenishment in EWM?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "Replenishment moves stock from reserve or bulk storage to a picking or production supply area to maintain availability."
+      ],
+      [
+        "Why is replenishment required?",
+        [
+          "A manually executed physical count",
+          "A configured warehouse process or control",
+          "A financial posting only",
+          "A customer master record"
+        ],
+        1,
+        "It prevents picking interruptions when forward-pick stock falls below the required level."
+      ],
+      [
+        "What is planned replenishment?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "A replenishment run creates tasks based on configured minimum and maximum quantities or other planning parameters."
+      ],
+      [
+        "What is order-related replenishment?",
+        [
+          "A manually executed physical count",
+          "A configured warehouse process or control",
+          "A financial posting only",
+          "A customer master record"
+        ],
+        1,
+        "Replenishment is triggered by demand from an outbound or warehouse process."
+      ],
+      [
+        "What is automatic replenishment?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "The system triggers replenishment when configured stock thresholds or process conditions are reached."
+      ]
+    ]
+  },
+  {
+    "topic": "26. Slotting",
+    "qa": [
+      [
+        "What is slotting in EWM?",
+        "Slotting analyses product and warehouse data to determine suitable storage and picking locations for products."
+      ],
+      [
+        "What is the objective of slotting?",
+        "Improve space utilisation, reduce travel time and place fast-moving products in suitable locations."
+      ],
+      [
+        "Which data can influence slotting?",
+        "Product dimensions, weight, demand, movement frequency, packaging data and storage constraints."
+      ],
+      [
+        "What is rearrangement after slotting?",
+        "A warehouse movement that relocates products to bins recommended by slotting results."
+      ],
+      [
+        "How is slotting different from bin determination?",
+        "Slotting recommends or calculates suitable storage assignments; bin determination selects a bin during an individual warehouse process."
+      ],
+      [
+        "Why is product velocity important?",
+        "Fast-moving products may be assigned to easily accessible picking locations to reduce picker travel."
+      ],
+      [
+        "What are storage constraints in slotting?",
+        "Restrictions such as bin dimensions, weight capacity, storage conditions, product compatibility and hazard rules."
+      ],
+      [
+        "When should slotting be rerun?",
+        "When demand patterns, product dimensions, assortment or warehouse layout change materially."
+      ],
+      [
+        "How do you validate slotting results?",
+        "Check proposed storage type and bin suitability, capacity, product compatibility and operational impact before execution."
+      ],
+      [
+        "What is a practical benefit of slotting?",
+        "Frequently picked items can be positioned closer to dispatch or pick faces, reducing travel and improving throughput."
+      ]
+    ],
+    "quiz": [
+      [
+        "What is slotting in EWM?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "Slotting analyses product and warehouse data to determine suitable storage and picking locations for products."
+      ],
+      [
+        "What is the objective of slotting?",
+        [
+          "A manually executed physical count",
+          "A configured warehouse process or control",
+          "A financial posting only",
+          "A customer master record"
+        ],
+        1,
+        "Improve space utilisation, reduce travel time and place fast-moving products in suitable locations."
+      ],
+      [
+        "Which data can influence slotting?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "Product dimensions, weight, demand, movement frequency, packaging data and storage constraints."
+      ],
+      [
+        "What is rearrangement after slotting?",
+        [
+          "A manually executed physical count",
+          "A configured warehouse process or control",
+          "A financial posting only",
+          "A customer master record"
+        ],
+        1,
+        "A warehouse movement that relocates products to bins recommended by slotting results."
+      ],
+      [
+        "How is slotting different from bin determination?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "Slotting recommends or calculates suitable storage assignments; bin determination selects a bin during an individual warehouse process."
+      ]
+    ]
+  },
+  {
+    "topic": "27. Ad Hoc Warehouse Movements",
+    "qa": [
+      [
+        "What is an ad hoc warehouse movement?",
+        "It is a manually initiated warehouse stock movement that is not driven by a standard inbound or outbound delivery process."
+      ],
+      [
+        "When are ad hoc movements used?",
+        "For internal relocations, correcting stock placement, moving stock to a work centre or handling operational exceptions."
+      ],
+      [
+        "What information is required?",
+        "Product, quantity, source bin, destination bin and relevant stock or handling-unit details."
+      ],
+      [
+        "Does an ad hoc movement create a warehouse task?",
+        "Yes, EWM can create a WT to execute and confirm the requested movement."
+      ],
+      [
+        "What controls should be checked?",
+        "Confirm stock availability, bin capacity, stock type, product restrictions and user authorisation."
+      ],
+      [
+        "How is an ad hoc movement different from replenishment?",
+        "Ad hoc movement is manually initiated for a specific need; replenishment follows configured demand or stock-level rules."
+      ],
+      [
+        "Can an HU be moved ad hoc?",
+        "Yes, where the process and stock permit, the handling unit can be moved as a unit."
+      ],
+      [
+        "Why might a movement fail?",
+        "Insufficient stock, locked or invalid bins, capacity restrictions, open tasks or incompatible stock attributes."
+      ],
+      [
+        "How do you verify completion?",
+        "Confirm the WT and check that the quantity or HU is present in the destination bin."
+      ],
+      [
+        "Give a warehouse example.",
+        "Move a carton from an overflow bin to a quality inspection area using an ad hoc WT."
+      ]
+    ],
+    "quiz": [
+      [
+        "What is an ad hoc warehouse movement?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "It is a manually initiated warehouse stock movement that is not driven by a standard inbound or outbound delivery process."
+      ],
+      [
+        "When are ad hoc movements used?",
+        [
+          "A manually executed physical count",
+          "A configured warehouse process or control",
+          "A financial posting only",
+          "A customer master record"
+        ],
+        1,
+        "For internal relocations, correcting stock placement, moving stock to a work centre or handling operational exceptions."
+      ],
+      [
+        "What information is required?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "Product, quantity, source bin, destination bin and relevant stock or handling-unit details."
+      ],
+      [
+        "Does an ad hoc movement create a warehouse task?",
+        [
+          "A manually executed physical count",
+          "A configured warehouse process or control",
+          "A financial posting only",
+          "A customer master record"
+        ],
+        1,
+        "Yes, EWM can create a WT to execute and confirm the requested movement."
+      ],
+      [
+        "What controls should be checked?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "Confirm stock availability, bin capacity, stock type, product restrictions and user authorisation."
+      ]
+    ]
+  },
+  {
+    "topic": "28. Posting Change",
+    "qa": [
+      [
+        "What is a posting change in EWM?",
+        "A posting change changes stock attributes or stock type, often without physically moving the stock."
+      ],
+      [
+        "Give an example of a posting change.",
+        "Changing stock from quality inspection to unrestricted-use stock after quality approval."
+      ],
+      [
+        "How is posting change different from physical movement?",
+        "Posting change alters stock status or attributes; a physical movement changes the stock location."
+      ],
+      [
+        "What can trigger a posting change?",
+        "Quality decisions, ownership changes, stock-type changes or business process requirements."
+      ],
+      [
+        "What is a posting change delivery?",
+        "In integrated scenarios, a delivery document can represent and communicate a posting change between ERP and EWM."
+      ],
+      [
+        "Can posting change be HU-specific?",
+        "Yes, depending on the process, stock attributes can be changed for stock contained in a handling unit."
+      ],
+      [
+        "What should be checked before posting?",
+        "Verify product, quantity, batch, stock type, owner/entitled party and any quality or business approval."
+      ],
+      [
+        "Why might posting change fail?",
+        "Invalid stock attributes, insufficient available quantity, open tasks, inconsistent integration data or configuration issues."
+      ],
+      [
+        "How do you troubleshoot a posting change?",
+        "Check the source and target stock types, document status, stock availability, application log and ERP-EWM queues."
+      ],
+      [
+        "What is the expected result?",
+        "The stock is updated with the target attributes and the relevant warehouse and ERP records remain consistent."
+      ]
+    ],
+    "quiz": [
+      [
+        "What is a posting change in EWM?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "A posting change changes stock attributes or stock type, often without physically moving the stock."
+      ],
+      [
+        "Give an example of a posting change.",
+        [
+          "A manually executed physical count",
+          "A configured warehouse process or control",
+          "A financial posting only",
+          "A customer master record"
+        ],
+        1,
+        "Changing stock from quality inspection to unrestricted-use stock after quality approval."
+      ],
+      [
+        "How is posting change different from physical movement?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "Posting change alters stock status or attributes; a physical movement changes the stock location."
+      ],
+      [
+        "What can trigger a posting change?",
+        [
+          "A manually executed physical count",
+          "A configured warehouse process or control",
+          "A financial posting only",
+          "A customer master record"
+        ],
+        1,
+        "Quality decisions, ownership changes, stock-type changes or business process requirements."
+      ],
+      [
+        "What is a posting change delivery?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "In integrated scenarios, a delivery document can represent and communicate a posting change between ERP and EWM."
+      ]
+    ]
+  },
+  {
+    "topic": "29. Stock Transfer",
+    "qa": [
+      [
+        "What is stock transfer in EWM?",
+        "Stock transfer moves inventory between storage locations, warehouses or organisational units depending on the scenario."
+      ],
+      [
+        "What is an internal warehouse stock transfer?",
+        "A movement of stock between bins or storage types within the same warehouse."
+      ],
+      [
+        "What is a stock transport order?",
+        "An STO is a purchasing document used to manage transfer of stock between plants or locations."
+      ],
+      [
+        "How does EWM support an STO?",
+        "EWM executes warehouse activities for the relevant delivery, including receiving, putaway, picking, staging and goods issue."
+      ],
+      [
+        "What is the difference between one-step and two-step transfer?",
+        "A one-step transfer records the transfer in a single movement; a two-step process records issue from the supplying location and receipt at the receiving location separately."
+      ],
+      [
+        "What documents may be involved?",
+        "Depending on design, an STO, outbound delivery, inbound delivery and EWM warehouse tasks may be involved."
+      ],
+      [
+        "What should be checked if transferred stock is not visible at destination?",
+        "Check goods issue and receipt status, delivery flow, stock type, integration queues and receiving warehouse processing."
+      ],
+      [
+        "Can stock transfer be intra-company or inter-company?",
+        "Yes. The organisational and commercial setup determines the relevant STO and delivery process."
+      ],
+      [
+        "How is stock transfer different from a simple bin-to-bin movement?",
+        "Stock transfer can involve plants or warehouses and ERP delivery/accounting integration; bin-to-bin movement is an internal warehouse relocation."
+      ],
+      [
+        "How do you monitor a transfer?",
+        "Track the STO and delivery document flow, warehouse tasks, goods issue and goods receipt status."
+      ]
+    ],
+    "quiz": [
+      [
+        "What is stock transfer in EWM?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "Stock transfer moves inventory between storage locations, warehouses or organisational units depending on the scenario."
+      ],
+      [
+        "What is an internal warehouse stock transfer?",
+        [
+          "A manually executed physical count",
+          "A configured warehouse process or control",
+          "A financial posting only",
+          "A customer master record"
+        ],
+        1,
+        "A movement of stock between bins or storage types within the same warehouse."
+      ],
+      [
+        "What is a stock transport order?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "An STO is a purchasing document used to manage transfer of stock between plants or locations."
+      ],
+      [
+        "How does EWM support an STO?",
+        [
+          "A manually executed physical count",
+          "A configured warehouse process or control",
+          "A financial posting only",
+          "A customer master record"
+        ],
+        1,
+        "EWM executes warehouse activities for the relevant delivery, including receiving, putaway, picking, staging and goods issue."
+      ],
+      [
+        "What is the difference between one-step and two-step transfer?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "A one-step transfer records the transfer in a single movement; a two-step process records issue from the supplying location and receipt at the receiving location separately."
+      ]
+    ]
+  },
+  {
+    "topic": "30. Shipping and Receiving",
+    "qa": [
+      [
+        "What is shipping and receiving in EWM?",
+        "These processes manage the physical arrival and departure of vehicles and goods at warehouse doors and staging areas."
+      ],
+      [
+        "What is a door in EWM?",
+        "A door represents a physical loading or unloading point at the warehouse."
+      ],
+      [
+        "What is a staging area?",
+        "A designated area where goods are temporarily placed before loading or after unloading."
+      ],
+      [
+        "What is a transportation unit?",
+        "A representation of a vehicle or transport unit used to plan and execute yard or dock activities."
+      ],
+      [
+        "What is the role of a warehouse door assignment?",
+        "It links deliveries or transportation units to an appropriate loading or unloading location."
+      ],
+      [
+        "What happens during receiving?",
+        "The vehicle arrives, is assigned to a door, goods are unloaded, received and moved through putaway or other inbound steps."
+      ],
+      [
+        "What happens during shipping?",
+        "Outbound goods are picked, packed, staged, loaded onto the assigned vehicle and goods issue is posted."
+      ],
+      [
+        "Why is staging important?",
+        "It separates storage and picking from dock execution and supports organised loading by route or vehicle."
+      ],
+      [
+        "How do you handle a door capacity conflict?",
+        "Review door availability, delivery schedule, vehicle assignment and staging capacity, then reschedule or reassign according to rules."
+      ],
+      [
+        "What should be checked when loading is not completed?",
+        "Check staging status, HU or delivery assignment, loading WT, door/vehicle assignment and any open exceptions."
+      ]
+    ],
+    "quiz": [
+      [
+        "What is shipping and receiving in EWM?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "These processes manage the physical arrival and departure of vehicles and goods at warehouse doors and staging areas."
+      ],
+      [
+        "What is a door in EWM?",
+        [
+          "A manually executed physical count",
+          "A configured warehouse process or control",
+          "A financial posting only",
+          "A customer master record"
+        ],
+        1,
+        "A door represents a physical loading or unloading point at the warehouse."
+      ],
+      [
+        "What is a staging area?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "A designated area where goods are temporarily placed before loading or after unloading."
+      ],
+      [
+        "What is a transportation unit?",
+        [
+          "A manually executed physical count",
+          "A configured warehouse process or control",
+          "A financial posting only",
+          "A customer master record"
+        ],
+        1,
+        "A representation of a vehicle or transport unit used to plan and execute yard or dock activities."
+      ],
+      [
+        "What is the role of a warehouse door assignment?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "It links deliveries or transportation units to an appropriate loading or unloading location."
+      ]
+    ]
+  },
+  {
+    "topic": "31. Wave Management",
+    "qa": [
+      [
+        "What is wave management in EWM?",
+        "Wave management groups outbound warehouse requests for coordinated release and execution of picking."
+      ],
+      [
+        "Why are waves used?",
+        "They improve picking efficiency and align warehouse workload with dispatch times, routes and available resources."
+      ],
+      [
+        "What criteria can be used to build waves?",
+        "Shipping point, route, carrier, delivery priority, planned goods issue time, activity area or product characteristics."
+      ],
+      [
+        "What is wave release?",
+        "The action that releases wave items for warehouse execution and can trigger creation of warehouse tasks."
+      ],
+      [
+        "What is a wave template?",
+        "A set of rules and parameters used to create waves and assign outbound items to them."
+      ],
+      [
+        "What is the difference between automatic and manual wave assignment?",
+        "Automatic assignment uses configured rules; manual assignment is performed by a user for selected items."
+      ],
+      [
+        "Can a wave be split?",
+        "Yes, depending on configuration and operational needs, wave items can be divided into smaller execution groups."
+      ],
+      [
+        "Why might wave release fail?",
+        "Check wave status, item eligibility, stock, WPT determination, scheduling and queue or task creation errors."
+      ],
+      [
+        "How does wave management support labour planning?",
+        "It allows demand to be released in manageable batches aligned with shift capacity and dispatch deadlines."
+      ],
+      [
+        "What should be monitored after release?",
+        "Wave status, created WTs/WOs, picking progress, shortages, exceptions and completion before loading."
+      ]
+    ],
+    "quiz": [
+      [
+        "What is wave management in EWM?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "Wave management groups outbound warehouse requests for coordinated release and execution of picking."
+      ],
+      [
+        "Why are waves used?",
+        [
+          "A manually executed physical count",
+          "A configured warehouse process or control",
+          "A financial posting only",
+          "A customer master record"
+        ],
+        1,
+        "They improve picking efficiency and align warehouse workload with dispatch times, routes and available resources."
+      ],
+      [
+        "What criteria can be used to build waves?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "Shipping point, route, carrier, delivery priority, planned goods issue time, activity area or product characteristics."
+      ],
+      [
+        "What is wave release?",
+        [
+          "A manually executed physical count",
+          "A configured warehouse process or control",
+          "A financial posting only",
+          "A customer master record"
+        ],
+        1,
+        "The action that releases wave items for warehouse execution and can trigger creation of warehouse tasks."
+      ],
+      [
+        "What is a wave template?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "A set of rules and parameters used to create waves and assign outbound items to them."
+      ]
+    ]
+  },
+  {
+    "topic": "32. Warehouse Monitoring and Reporting",
+    "qa": [
+      [
+        "What is the EWM Warehouse Monitor?",
+        "It is a central tool for monitoring warehouse stock, documents, tasks, resources, exceptions and operational status."
+      ],
+      [
+        "Why is warehouse monitoring important?",
+        "It gives supervisors visibility of bottlenecks, open work, stock discrepancies and process exceptions."
+      ],
+      [
+        "What can be monitored in the warehouse monitor?",
+        "Inbound and outbound deliveries, warehouse tasks and orders, stock, HUs, resources, queues and physical inventory."
+      ],
+      [
+        "What is a warehouse order?",
+        "A WO groups warehouse tasks into a work package assigned for execution to a resource or resource group."
+      ],
+      [
+        "How can a supervisor identify delayed inbound processing?",
+        "Review open inbound deliveries, goods receipt status, unconfirmed WTs and exception or queue messages."
+      ],
+      [
+        "What KPIs are useful in EWM?",
+        "Inbound and outbound throughput, picking productivity, WT confirmation time, inventory accuracy, dock turnaround and backlog."
+      ],
+      [
+        "How do you investigate a stock discrepancy?",
+        "Compare physical count and system stock, inspect movement history, open tasks, posting changes and inventory documents."
+      ],
+      [
+        "What is the value of exception monitoring?",
+        "It highlights process failures early so supervisors can prioritise corrective actions."
+      ],
+      [
+        "How can reporting support daily warehouse operations?",
+        "Reports help plan labour, monitor service levels, identify bottlenecks and track productivity trends."
+      ],
+      [
+        "What is a good daily review routine?",
+        "Review backlog, overdue deliveries, open WTs/WOs, queue errors, stock exceptions and KPI trends, then assign owners."
+      ]
+    ],
+    "quiz": [
+      [
+        "What is the EWM Warehouse Monitor?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "It is a central tool for monitoring warehouse stock, documents, tasks, resources, exceptions and operational status."
+      ],
+      [
+        "Why is warehouse monitoring important?",
+        [
+          "A manually executed physical count",
+          "A configured warehouse process or control",
+          "A financial posting only",
+          "A customer master record"
+        ],
+        1,
+        "It gives supervisors visibility of bottlenecks, open work, stock discrepancies and process exceptions."
+      ],
+      [
+        "What can be monitored in the warehouse monitor?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "Inbound and outbound deliveries, warehouse tasks and orders, stock, HUs, resources, queues and physical inventory."
+      ],
+      [
+        "What is a warehouse order?",
+        [
+          "A manually executed physical count",
+          "A configured warehouse process or control",
+          "A financial posting only",
+          "A customer master record"
+        ],
+        1,
+        "A WO groups warehouse tasks into a work package assigned for execution to a resource or resource group."
+      ],
+      [
+        "How can a supervisor identify delayed inbound processing?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "Review open inbound deliveries, goods receipt status, unconfirmed WTs and exception or queue messages."
+      ]
+    ]
+  },
+  {
+    "topic": "33. Packaging Specification",
+    "qa": [
+      [
+        "What is a packaging specification in EWM?",
+        "It defines how products or quantities are packed into packaging materials and handling units."
+      ],
+      [
+        "What information can a packaging specification contain?",
+        "Packaging material, levels, quantities, dimensions, weight limits and packing instructions."
+      ],
+      [
+        "What is a packaging level?",
+        "A level represents a stage in the packing hierarchy, such as pieces into a carton and cartons onto a pallet."
+      ],
+      [
+        "What is a packing instruction?",
+        "It guides the operator or system on the packaging sequence and materials to use."
+      ],
+      [
+        "How does packaging specification support automatic packing?",
+        "The system can determine suitable packaging materials and quantities based on configured rules."
+      ],
+      [
+        "What is the difference between packaging material and product?",
+        "The product is the item being handled; packaging material is used to contain or protect the product."
+      ],
+      [
+        "What is nested packaging?",
+        "A hierarchy in which smaller HUs are packed into larger HUs, such as cartons placed on a pallet."
+      ],
+      [
+        "Why might packaging determination fail?",
+        "Check product assignment, packaging specification validity, quantity, UoM, packaging material and determination conditions."
+      ],
+      [
+        "How is packaging specification related to HU management?",
+        "It provides packing rules used to create and structure handling units."
+      ],
+      [
+        "Give an example.",
+        "A specification may define 10 pieces per carton and 20 cartons per pallet, creating a two-level HU structure."
+      ]
+    ],
+    "quiz": [
+      [
+        "What is a packaging specification in EWM?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "It defines how products or quantities are packed into packaging materials and handling units."
+      ],
+      [
+        "What information can a packaging specification contain?",
+        [
+          "A manually executed physical count",
+          "A configured warehouse process or control",
+          "A financial posting only",
+          "A customer master record"
+        ],
+        1,
+        "Packaging material, levels, quantities, dimensions, weight limits and packing instructions."
+      ],
+      [
+        "What is a packaging level?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "A level represents a stage in the packing hierarchy, such as pieces into a carton and cartons onto a pallet."
+      ],
+      [
+        "What is a packing instruction?",
+        [
+          "A manually executed physical count",
+          "A configured warehouse process or control",
+          "A financial posting only",
+          "A customer master record"
+        ],
+        1,
+        "It guides the operator or system on the packaging sequence and materials to use."
+      ],
+      [
+        "How does packaging specification support automatic packing?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "The system can determine suitable packaging materials and quantities based on configured rules."
+      ]
+    ]
+  },
+  {
+    "topic": "34. Handling Unit Management",
+    "qa": [
+      [
+        "What is a Handling Unit?",
+        "An HU is a physical or logical packaging unit with a unique identification number that contains products and quantities."
+      ],
+      [
+        "What can an HU represent?",
+        "A carton, tote, pallet or another packaged unit."
+      ],
+      [
+        "What is an HU hierarchy?",
+        "A structure in which nested HUs are assigned to a higher-level HU, such as cartons on a pallet."
+      ],
+      [
+        "What is an HU number?",
+        "A unique identifier used to track the handling unit through warehouse processes."
+      ],
+      [
+        "What is HU-managed storage?",
+        "Storage in which stock is managed and moved with reference to handling units."
+      ],
+      [
+        "Can an HU contain multiple products?",
+        "Yes, subject to the configured packing and warehouse process rules."
+      ],
+      [
+        "What is repacking?",
+        "Moving products between packaging units or changing the packaging structure."
+      ],
+      [
+        "What should be checked when an HU cannot be moved?",
+        "Check HU status, current bin, open tasks, warehouse process restrictions, stock status and destination capacity."
+      ],
+      [
+        "How are HUs used in outbound processing?",
+        "Products are packed into HUs, staged, loaded and tracked through goods issue."
+      ],
+      [
+        "Why is HU management useful?",
+        "It improves traceability, handling efficiency, packing accuracy and tracking of packaged stock."
+      ]
+    ],
+    "quiz": [
+      [
+        "What is a Handling Unit?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "An HU is a physical or logical packaging unit with a unique identification number that contains products and quantities."
+      ],
+      [
+        "What can an HU represent?",
+        [
+          "A manually executed physical count",
+          "A configured warehouse process or control",
+          "A financial posting only",
+          "A customer master record"
+        ],
+        1,
+        "A carton, tote, pallet or another packaged unit."
+      ],
+      [
+        "What is an HU hierarchy?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "A structure in which nested HUs are assigned to a higher-level HU, such as cartons on a pallet."
+      ],
+      [
+        "What is an HU number?",
+        [
+          "A manually executed physical count",
+          "A configured warehouse process or control",
+          "A financial posting only",
+          "A customer master record"
+        ],
+        1,
+        "A unique identifier used to track the handling unit through warehouse processes."
+      ],
+      [
+        "What is HU-managed storage?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "Storage in which stock is managed and moved with reference to handling units."
+      ]
+    ]
+  },
+  {
+    "topic": "35. Storage Control – POSC and LOSC",
+    "qa": [
+      [
+        "What is process-oriented storage control?",
+        "POSC controls the sequence of warehouse process steps that a product or HU must pass through."
+      ],
+      [
+        "What is layout-oriented storage control?",
+        "LOSC controls physical movements through intermediate bins based on the warehouse layout."
+      ],
+      [
+        "What is the key difference between POSC and LOSC?",
+        "POSC defines which process steps are required; LOSC defines the physical route or intermediate locations."
+      ],
+      [
+        "Give a POSC example.",
+        "Unloading, deconsolidation, quality inspection, packing or VAS, and final putaway."
+      ],
+      [
+        "Give an LOSC example.",
+        "A movement from a source bin through an intermediate transfer point to the destination bin."
+      ],
+      [
+        "Can POSC and LOSC be used together?",
+        "Yes. POSC can define process steps while LOSC determines intermediate movements within the layout."
+      ],
+      [
+        "What is an intermediate storage type?",
+        "A temporary storage area used between process steps or during physical movement."
+      ],
+      [
+        "What is deconsolidation?",
+        "Separating mixed or consolidated inbound HUs into individual products or destination groups."
+      ],
+      [
+        "Why might a POSC step not be created?",
+        "Check process definition, warehouse process type, product or HU data, determination settings and completion of the previous step."
+      ],
+      [
+        "How do you troubleshoot a stuck storage-control process?",
+        "Review process status, open WTs, intermediate bins, exception messages and configuration for the relevant process steps."
+      ]
+    ],
+    "quiz": [
+      [
+        "What is process-oriented storage control?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "POSC controls the sequence of warehouse process steps that a product or HU must pass through."
+      ],
+      [
+        "What is layout-oriented storage control?",
+        [
+          "A manually executed physical count",
+          "A configured warehouse process or control",
+          "A financial posting only",
+          "A customer master record"
+        ],
+        1,
+        "LOSC controls physical movements through intermediate bins based on the warehouse layout."
+      ],
+      [
+        "What is the key difference between POSC and LOSC?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "POSC defines which process steps are required; LOSC defines the physical route or intermediate locations."
+      ],
+      [
+        "Give a POSC example.",
+        [
+          "A manually executed physical count",
+          "A configured warehouse process or control",
+          "A financial posting only",
+          "A customer master record"
+        ],
+        1,
+        "Unloading, deconsolidation, quality inspection, packing or VAS, and final putaway."
+      ],
+      [
+        "Give an LOSC example.",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "A movement from a source bin through an intermediate transfer point to the destination bin."
+      ]
+    ]
+  },
+  {
+    "topic": "36. Exception Handling",
+    "qa": [
+      [
+        "What is exception handling in EWM?",
+        "It is the controlled recording and processing of deviations from the planned warehouse process."
+      ],
+      [
+        "What are common warehouse exceptions?",
+        "Short pick, damaged stock, empty bin, quantity difference, blocked location and missing or incorrect HU."
+      ],
+      [
+        "What is a physical exception?",
+        "An exception caused by a real warehouse condition, such as damaged goods or an empty bin."
+      ],
+      [
+        "What is a logical exception?",
+        "An exception caused by system, process or data conditions, such as invalid determination or document inconsistency."
+      ],
+      [
+        "How are exceptions recorded in RF?",
+        "The operator selects or scans the configured exception code while processing the warehouse task."
+      ],
+      [
+        "What follow-up actions can occur?",
+        "Depending on configuration, the system may adjust task quantity, create follow-up tasks or trigger stock and delivery updates."
+      ],
+      [
+        "Why should exceptions be analysed?",
+        "Repeated exceptions reveal process, master-data, training or inventory problems."
+      ],
+      [
+        "How do you handle damaged goods found during picking?",
+        "Record the appropriate exception, segregate the damaged quantity and route it through the configured quality or scrap process."
+      ],
+      [
+        "What should be checked if an exception code is missing in RF?",
+        "Check code assignment, RF process configuration, warehouse process type and user/device settings."
+      ],
+      [
+        "How can exception trends improve operations?",
+        "Trend analysis helps target corrective action, improve training and reduce recurring warehouse disruptions."
+      ]
+    ],
+    "quiz": [
+      [
+        "What is exception handling in EWM?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "It is the controlled recording and processing of deviations from the planned warehouse process."
+      ],
+      [
+        "What are common warehouse exceptions?",
+        [
+          "A manually executed physical count",
+          "A configured warehouse process or control",
+          "A financial posting only",
+          "A customer master record"
+        ],
+        1,
+        "Short pick, damaged stock, empty bin, quantity difference, blocked location and missing or incorrect HU."
+      ],
+      [
+        "What is a physical exception?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "An exception caused by a real warehouse condition, such as damaged goods or an empty bin."
+      ],
+      [
+        "What is a logical exception?",
+        [
+          "A manually executed physical count",
+          "A configured warehouse process or control",
+          "A financial posting only",
+          "A customer master record"
+        ],
+        1,
+        "An exception caused by system, process or data conditions, such as invalid determination or document inconsistency."
+      ],
+      [
+        "How are exceptions recorded in RF?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "The operator selects or scans the configured exception code while processing the warehouse task."
+      ]
+    ]
+  },
+  {
+    "topic": "37. Serial Number Management",
+    "qa": [
+      [
+        "What is serial number management?",
+        "It tracks individual units of a product using unique serial numbers throughout relevant logistics processes."
+      ],
+      [
+        "Why are serial numbers important?",
+        "They support traceability, warranty, service, compliance and individual unit history."
+      ],
+      [
+        "At what stages can serial numbers be captured?",
+        "Depending on configuration, during goods receipt, putaway, picking, packing, goods issue or inventory."
+      ],
+      [
+        "What is a serial number profile?",
+        "A configuration object that controls serial number requirements and procedures for a product."
+      ],
+      [
+        "Can two units of the same product have different serial numbers?",
+        "Yes. Each serialized unit has its own unique serial identity."
+      ],
+      [
+        "What happens if a required serial number is missing?",
+        "The system may prevent completion of the relevant process until a valid serial number is entered."
+      ],
+      [
+        "How do serial numbers support returns?",
+        "They help identify the exact unit returned and compare it with the original outbound or service history."
+      ],
+      [
+        "What should be checked if serial capture fails?",
+        "Check product serialization settings, serial number profile, number format, status and process-specific requirements."
+      ],
+      [
+        "How is serial number different from batch number?",
+        "A serial number identifies an individual unit; a batch number identifies a group of units produced or managed together."
+      ],
+      [
+        "What is a practical example?",
+        "For a serialized electronic device, the serial number is recorded at receipt and verified again during outbound dispatch."
+      ]
+    ],
+    "quiz": [
+      [
+        "What is serial number management?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "It tracks individual units of a product using unique serial numbers throughout relevant logistics processes."
+      ],
+      [
+        "Why are serial numbers important?",
+        [
+          "A manually executed physical count",
+          "A configured warehouse process or control",
+          "A financial posting only",
+          "A customer master record"
+        ],
+        1,
+        "They support traceability, warranty, service, compliance and individual unit history."
+      ],
+      [
+        "At what stages can serial numbers be captured?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "Depending on configuration, during goods receipt, putaway, picking, packing, goods issue or inventory."
+      ],
+      [
+        "What is a serial number profile?",
+        [
+          "A manually executed physical count",
+          "A configured warehouse process or control",
+          "A financial posting only",
+          "A customer master record"
+        ],
+        1,
+        "A configuration object that controls serial number requirements and procedures for a product."
+      ],
+      [
+        "Can two units of the same product have different serial numbers?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "Yes. Each serialized unit has its own unique serial identity."
+      ]
+    ]
+  },
+  {
+    "topic": "38. QM–EWM Integration",
+    "qa": [
+      [
+        "What is QM–EWM integration?",
+        "It connects quality management inspection processes with warehouse execution so stock can be inspected and controlled in EWM."
+      ],
+      [
+        "Why is QM integration needed?",
+        "It prevents stock requiring inspection from being used or dispatched before a quality decision."
+      ],
+      [
+        "What is an inspection lot?",
+        "A QM object used to record and manage inspection activities for a quantity of material."
+      ],
+      [
+        "What happens to stock during quality inspection?",
+        "Stock is held in the relevant inspection status or area until the quality decision determines its next use."
+      ],
+      [
+        "What is a usage decision?",
+        "A QM decision that determines whether inspected stock is accepted, rejected or assigned to a specific follow-up disposition."
+      ],
+      [
+        "What can happen after a positive usage decision?",
+        "Stock can be released to unrestricted use or moved to the appropriate storage location according to configuration."
+      ],
+      [
+        "What can happen after a negative usage decision?",
+        "Stock may be blocked, returned, reworked or scrapped according to the business decision."
+      ],
+      [
+        "Why might inspection stock not be visible as available?",
+        "It may still be in quality inspection or have a restricted stock type or status."
+      ],
+      [
+        "How do you troubleshoot missing inspection integration?",
+        "Check inspection setup, product and QM settings, delivery status, inspection lot creation and integration queues or logs."
+      ],
+      [
+        "Give a warehouse example.",
+        "Received products are routed to inspection; QC accepts saleable units and rejects damaged units for rework or scrap processing."
+      ]
+    ],
+    "quiz": [
+      [
+        "What is QM–EWM integration?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "It connects quality management inspection processes with warehouse execution so stock can be inspected and controlled in EWM."
+      ],
+      [
+        "Why is QM integration needed?",
+        [
+          "A manually executed physical count",
+          "A configured warehouse process or control",
+          "A financial posting only",
+          "A customer master record"
+        ],
+        1,
+        "It prevents stock requiring inspection from being used or dispatched before a quality decision."
+      ],
+      [
+        "What is an inspection lot?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "A QM object used to record and manage inspection activities for a quantity of material."
+      ],
+      [
+        "What happens to stock during quality inspection?",
+        [
+          "A manually executed physical count",
+          "A configured warehouse process or control",
+          "A financial posting only",
+          "A customer master record"
+        ],
+        1,
+        "Stock is held in the relevant inspection status or area until the quality decision determines its next use."
+      ],
+      [
+        "What is a usage decision?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "A QM decision that determines whether inspected stock is accepted, rejected or assigned to a specific follow-up disposition."
+      ]
+    ]
+  },
+  {
+    "topic": "39. Cancel Picking",
+    "qa": [
+      [
+        "What does cancel picking mean in EWM?",
+        "It reverses or cancels picking execution for an outbound requirement when picked stock must be returned or the process corrected."
+      ],
+      [
+        "When might picking need to be cancelled?",
+        "When an order is cancelled, wrong stock was picked, the quantity changed or the picked goods must be returned to storage."
+      ],
+      [
+        "What should be checked before cancelling picking?",
+        "Check WT confirmation, HU and packing status, staging/loading status, goods issue status and delivery document status."
+      ],
+      [
+        "Can confirmed picking always be cancelled?",
+        "No. The ability depends on subsequent processing and document status; later steps may need to be reversed first."
+      ],
+      [
+        "What happens to picked stock after cancellation?",
+        "It may be returned to the source or another permitted bin through the configured warehouse movement process."
+      ],
+      [
+        "What if the goods are already packed?",
+        "Packing or HU assignments may need to be undone or adjusted before picking cancellation can be completed."
+      ],
+      [
+        "What if PGI is already posted?",
+        "Goods issue reversal may be required before the picking and delivery process can be corrected."
+      ],
+      [
+        "Why might cancellation fail?",
+        "Open or completed follow-on tasks, HU status, delivery status, stock availability or integration locks can block it."
+      ],
+      [
+        "How do you verify cancellation?",
+        "Review WT status, stock location and quantity, HU status and outbound delivery document flow."
+      ],
+      [
+        "What is the key operational control?",
+        "Ensure physical goods are accounted for and system stock matches the actual location after cancellation."
+      ]
+    ],
+    "quiz": [
+      [
+        "What does cancel picking mean in EWM?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "It reverses or cancels picking execution for an outbound requirement when picked stock must be returned or the process corrected."
+      ],
+      [
+        "When might picking need to be cancelled?",
+        [
+          "A manually executed physical count",
+          "A configured warehouse process or control",
+          "A financial posting only",
+          "A customer master record"
+        ],
+        1,
+        "When an order is cancelled, wrong stock was picked, the quantity changed or the picked goods must be returned to storage."
+      ],
+      [
+        "What should be checked before cancelling picking?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "Check WT confirmation, HU and packing status, staging/loading status, goods issue status and delivery document status."
+      ],
+      [
+        "Can confirmed picking always be cancelled?",
+        [
+          "A manually executed physical count",
+          "A configured warehouse process or control",
+          "A financial posting only",
+          "A customer master record"
+        ],
+        1,
+        "No. The ability depends on subsequent processing and document status; later steps may need to be reversed first."
+      ],
+      [
+        "What happens to picked stock after cancellation?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "It may be returned to the source or another permitted bin through the configured warehouse movement process."
+      ]
+    ]
+  },
+  {
+    "topic": "40. Post Processing Framework (PPF)",
+    "qa": [
+      [
+        "What is the Post Processing Framework?",
+        "PPF is a framework that determines and executes actions for business documents based on defined conditions and schedules."
+      ],
+      [
+        "Why is PPF used in EWM?",
+        "It automates follow-up actions such as output, communication and process-related activities when business conditions are met."
+      ],
+      [
+        "What is a PPF action?",
+        "An individual operation scheduled or executed for a business document, such as printing or triggering a follow-up process."
+      ],
+      [
+        "What is an action profile?",
+        "A configuration object that groups and controls the actions available for a particular application or document."
+      ],
+      [
+        "How are PPF actions determined?",
+        "They are determined using configured action profiles, conditions, schedules and document context."
+      ],
+      [
+        "What is immediate processing?",
+        "An action is executed as soon as its conditions are met."
+      ],
+      [
+        "What is scheduled processing?",
+        "An action is selected for later execution by a scheduled processing run."
+      ],
+      [
+        "How do you monitor PPF actions?",
+        "Review action status and processing logs using the relevant PPF administration and application monitoring tools."
+      ],
+      [
+        "Why might a PPF action not execute?",
+        "Check action determination, condition records, schedule conditions, processing time, method and application log."
+      ],
+      [
+        "Give an EWM example of PPF.",
+        "A warehouse document can trigger a configured print or communication action when it reaches the required status."
+      ]
+    ],
+    "quiz": [
+      [
+        "What is the Post Processing Framework?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "PPF is a framework that determines and executes actions for business documents based on defined conditions and schedules."
+      ],
+      [
+        "Why is PPF used in EWM?",
+        [
+          "A manually executed physical count",
+          "A configured warehouse process or control",
+          "A financial posting only",
+          "A customer master record"
+        ],
+        1,
+        "It automates follow-up actions such as output, communication and process-related activities when business conditions are met."
+      ],
+      [
+        "What is a PPF action?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "An individual operation scheduled or executed for a business document, such as printing or triggering a follow-up process."
+      ],
+      [
+        "What is an action profile?",
+        [
+          "A manually executed physical count",
+          "A configured warehouse process or control",
+          "A financial posting only",
+          "A customer master record"
+        ],
+        1,
+        "A configuration object that groups and controls the actions available for a particular application or document."
+      ],
+      [
+        "How are PPF actions determined?",
+        [
+          "SAP MM",
+          "SAP EWM",
+          "SAP FI",
+          "SAP HCM"
+        ],
+        1,
+        "They are determined using configured action profiles, conditions, schedules and document context."
+      ]
+    ]
   }
 ]
