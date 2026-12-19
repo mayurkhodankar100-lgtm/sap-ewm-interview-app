@@ -1,166 +1,32 @@
 [
-  {
-    "title": "1 pl to 5 pl",
-    "file": "1 pl to 5 pl.png"
-  },
-  {
-    "title": "Availability group and stock type",
-    "file": "Availability group and stock type.png"
-  },
-  {
-    "title": "BULK STORAGE TYPE",
-    "file": "BULK STORAGE TYPE.png"
-  },
-  {
-    "title": "Cancel picking scenarios",
-    "file": "Cancel picking scenarios.png"
-  },
-  {
-    "title": "crate parts replenishment",
-    "file": "crate parts replenishment.png"
-  },
-  {
-    "title": "Cross docking",
-    "file": "Cross docking.png"
-  },
-  {
-    "title": "Deployment options",
-    "file": "Deployment options.png"
-  },
-  {
-    "title": "different RF scenarios inbound",
-    "file": "different RF scenarios inbound.png"
-  },
-  {
-    "title": "direct replenishment",
-    "file": "direct replenishment.png"
-  },
-  {
-    "title": "Exception Codes",
-    "file": "Exception Codes.png"
-  },
-  {
-    "title": "Internal process of EWM",
-    "file": "Internal process of EWM.png"
-  },
-  {
-    "title": "Kit to order",
-    "file": "Kit to order.png"
-  },
-  {
-    "title": "Kitting & kit to stock",
-    "file": "Kitting & kit to stock.png"
-  },
-  {
-    "title": "LOSC OBD",
-    "file": "LOSC OBD.png"
-  },
-  {
-    "title": "order based replenishment",
-    "file": "order based replenishment.png"
-  },
-  {
-    "title": "pallet storage type",
-    "file": "pallet storage type.png"
-  },
-  {
-    "title": "PED, CUSTODIAN & OWNER",
-    "file": "PED, CUSTODIAN & OWNER.png"
-  },
-  {
-    "title": "Physical Inventory process",
-    "file": "Physical Inventory process.png"
-  },
-  {
-    "title": "Physical Inventory process 2",
-    "file": "Physical Inventory process - 2.png"
-  },
-  {
-    "title": "Picking and packing scenarios",
-    "file": "Picking and packing scenarios.png"
-  },
-  {
-    "title": "planned replenishment",
-    "file": "planned replenishment.png"
-  },
-  {
-    "title": "POSC INBOUND PROCESS",
-    "file": "POSC INBOUND PROCESS.png"
-  },
-  {
-    "title": "POSC OBD",
-    "file": "POSC OBD.png"
-  },
-  {
-    "title": "PP EWM INTEGRATION PROCESS FLOW",
-    "file": "PP EWM INTEGRATION PROCESS FLOW.png"
-  },
-  {
-    "title": "QM EWM INTEGRATION",
-    "file": "QM EWM INTEGRATION.png"
-  },
-  {
-    "title": "QM EWM INTEGRATION PROCESS FLOW",
-    "file": "QM EWM INTEGRATION PROCESS FLOW.png"
-  },
-  {
-    "title": "QRFC Connections",
-    "file": "QRFC Connections.png"
-  },
-  {
-    "title": "Queue management",
-    "file": "Queue management.png"
-  },
-  {
-    "title": "replenishment",
-    "file": "replenishment.png"
-  },
-  {
-    "title": "Resource management",
-    "file": "Resource management.png"
-  },
-  {
-    "title": "Reverse kitting",
-    "file": "Reverse kitting.png"
-  },
-  {
-    "title": "RF Framework",
-    "file": "RF Framework.png"
-  },
-  {
-    "title": "S4 EWM ORG STRUCURE",
-    "file": "S4 EWM ORG STRUCURE.png"
-  },
-  {
-    "title": "S4 org structure",
-    "file": "S4 org structure.png"
-  },
-  {
-    "title": "Simple Inbound process",
-    "file": "Simple Inbound process.png"
-  },
-  {
-    "title": "Simple outbound process",
-    "file": "Simple outbound process.png"
-  },
-  {
-    "title": "storage type control parameters",
-    "file": "storage type control parameters.png"
-  },
-  {
-    "title": "TM EWM INTEGRATION",
-    "file": "TM EWM INTEGRATION.png"
-  },
-  {
-    "title": "VENDOR MASTER",
-    "file": "VENDOR MASTER.png"
-  },
-  {
-    "title": "WAVE MANAGEMENT",
-    "file": "WAVE MANAGEMENT.png"
-  },
-  {
-    "title": "WOCR",
-    "file": "WOCR.png"
-  }
+{topic:'SAP EWM Introduction',qa:[['What is SAP Extended Warehouse Management (EWM)?','SAP EWM is a warehouse management solution used to manage and optimise warehouse operations such as inbound processing, putaway, internal movements, picking, packing, staging and goods issue. It provides detailed control at warehouse, storage type, storage bin, handling unit and warehouse-task level.'],['How is EWM different from Inventory Management in SAP?','Inventory Management records stock at a broader organisational and storage-location level. EWM manages the physical warehouse in greater detail, including bins, handling units, warehouse tasks, resources, queues and warehouse execution.']],quiz:[['Which activity is primarily managed in SAP EWM?',['Financial closing','Detailed warehouse execution','Payroll processing','Customer invoicing'],1,'EWM controls detailed warehouse activities such as putaway, picking and internal movements.']]},
+{topic:'EWM Deployment Options',qa:[['What are the common EWM deployment options?','EWM can be deployed embedded in SAP S/4HANA or decentralised on a separate system. The right option depends on warehouse complexity, system landscape, integration needs, performance and operational availability requirements.'],['What is embedded EWM?','Embedded EWM runs in the same SAP S/4HANA system as the ERP processes. It can simplify the system landscape and integration, while still supporting advanced warehouse processes depending on the licensed scope and release.']],quiz:[['In embedded EWM, where does EWM run?',['In the same S/4HANA system','Only on a handheld device','In a third-party carrier system','In a spreadsheet'],0,'Embedded EWM is part of the SAP S/4HANA system.']]},
+{topic:'Organizational Structure',qa:[['What is a warehouse number in EWM?','A warehouse number is the top-level organisational unit representing a warehouse complex in EWM. It groups warehouse structures and processes such as storage types, activity areas, doors and work centres.'],['What is the relationship between a storage type and a storage bin?','A storage type is a logical or physical area within a warehouse, such as high rack or bulk storage. A storage bin is the specific location within that storage type where stock can be stored.']],quiz:[['Which object represents the warehouse complex in EWM?',['Plant','Warehouse number','Shipping point','Purchasing group'],1,'The warehouse number represents the warehouse complex in EWM.']]},
+{topic:'Warehouse Structure',qa:[['Name key elements of the EWM warehouse structure.','Common elements include warehouse number, storage type, storage section, storage bin, activity area, door, staging area and work centre. They describe where stock is stored and where warehouse activities are performed.'],['What is a storage section?','A storage section subdivides a storage type into smaller logical areas, often to group bins with similar characteristics or apply more specific putaway rules.']],quiz:[['What is a storage section used for?',['To divide a storage type into logical areas','To create a vendor','To post an invoice','To assign a sales employee'],0,'Storage sections subdivide storage types into logical areas.']]},
+{topic:'Master Data',qa:[['What master data is important in EWM?','Important master data includes product master data, warehouse product data, business partners, packaging specifications, work centres, storage bins and resource-related data. Correct master data is essential for accurate warehouse execution.'],['Why is warehouse product data required?','Warehouse product data extends product information for a specific warehouse. It can contain warehouse-specific settings used for putaway, picking, replenishment, storage and other warehouse processes.']],quiz:[['Which data extends product information for a particular warehouse?',['Warehouse product data','Customer invoice','Bank master','Pricing condition'],0,'Warehouse product data stores warehouse-specific product settings.']]},
+{topic:'RFC Connections and Distribution Model',qa:[['Why are RFC connections used in an EWM landscape?','RFC connections enable communication between SAP systems, for example between an ERP or S/4HANA system and a decentralised EWM system. They support the exchange of business documents and integration messages.'],['What is the purpose of a distribution model?','A distribution model defines which message types are exchanged between logical systems and which sender-receiver relationships are relevant. It helps control ALE-based message distribution.']],quiz:[['RFC is commonly used for what purpose?',['System-to-system communication','Physical counting','Packing a carton','Printing a bin label only'],0,'RFC supports communication between SAP systems.']]},
+{topic:'EWM Integration Settings',qa:[['Which business processes commonly integrate with EWM?','EWM commonly integrates with procurement and inventory processes in MM, sales and delivery processes in SD, production in PP, quality management in QM and transportation processes in TM.'],['Why must ERP and EWM organisational data be aligned?','Organisational mapping ensures that documents and stock movements refer to the correct plant, storage location, warehouse number and related organisational objects. Incorrect mapping can cause document distribution or processing errors.']],quiz:[['Which module is commonly integrated with EWM for production supply?',['PP','HCM','FI-AA','CO-PA only'],0,'PP integration supports staging and warehouse processes for production.']]},
+{topic:'Storage Type Control Parameters',qa:[['What is a storage type in EWM?','A storage type is an area within a warehouse that groups bins with similar storage characteristics or warehouse processes, such as bulk, pallet, high-rack or picking storage.'],['What settings can influence storage type behaviour?','Storage type settings can control putaway and stock removal behaviour, capacity checks, mixed storage, addition to existing stock, and other rules. Exact settings depend on the process and system configuration.']],quiz:[['Which is an example of a storage type?',['High-rack storage','Company code','Vendor account','Sales office'],0,'High-rack storage is a typical warehouse storage type.']]},
+{topic:'Warehouse Process Type',qa:[['What is a Warehouse Process Type (WPT)?','A WPT controls and classifies warehouse movements and activities in EWM. It can influence source and destination determination, process control and the creation of warehouse tasks.'],['Where can a WPT be used?','WPTs are used in processes such as putaway, picking, internal movements, replenishment and posting changes. Determination depends on the relevant process and configuration.']],quiz:[['What does a WPT help control?',['Warehouse movement processing','Employee payroll','Customer credit limit','Vendor bank details'],0,'A WPT controls warehouse movement and task processing.']]},
+{topic:'Resource and Queue Management',qa:[['What is a resource in EWM?','A resource represents a person or equipment performing warehouse work. Resources can be assigned to queues and can execute warehouse tasks according to their capabilities and authorisations.'],['What is a queue in EWM?','A queue is used to organise warehouse tasks for processing by suitable resources. Queue determination can consider factors such as activity, area, resource type and warehouse process.']],quiz:[['Why are queues used in EWM?',['To organise warehouse tasks for resources','To calculate employee salary','To create purchase prices','To maintain customer addresses'],0,'Queues organise work and help assign tasks to suitable resources.']]},
+{topic:'Putaway Strategies',qa:[['What is putaway in EWM?','Putaway is the process of moving received stock from the goods receipt or interim area to its destination storage bin. EWM can determine the destination using configured putaway strategies and master data.'],['Name common putaway strategies.','Examples include fixed-bin, general storage, addition to existing stock, empty-bin, near-fixed-bin and bulk storage strategies. Availability depends on configuration and the warehouse design.']],quiz:[['What is the purpose of a putaway strategy?',['Determine a suitable destination bin','Create a customer order','Calculate tax','Close a financial period'],0,'Putaway strategies help determine the destination storage bin.']]},
+{topic:'Inbound Processing',qa:[['Explain a basic inbound process in EWM.','A typical flow starts with an inbound delivery notification or inbound delivery, followed by goods receipt, unloading or deconsolidation where relevant, putaway warehouse-task creation and confirmation. The exact flow depends on the warehouse process.'],['What is the purpose of goods receipt in EWM?','Goods receipt records that the goods have physically arrived and are accepted into the warehouse process. It updates stock and can trigger subsequent activities such as putaway.']],quiz:[['Which activity normally confirms that goods have arrived?',['Goods receipt','Picking confirmation','Billing','Wave release'],0,'Goods receipt records the arrival and receipt of goods.']]},
+{topic:'RF Framework and RF Inbound',qa:[['What is the RF framework in EWM?','The RF framework supports warehouse execution using radio-frequency devices such as handheld scanners. It provides screen flows for activities including receiving, putaway, picking, packing and inventory counting.'],['Why are RF menus and logical transactions configured?','They provide role- and process-oriented navigation for warehouse users. The configuration helps present the appropriate steps and fields for a specific warehouse activity.']],quiz:[['What is a common use of RF in EWM?',['Scanning and confirming warehouse tasks','Creating financial statements','Managing recruitment','Preparing sales quotations'],0,'RF devices are commonly used to scan and confirm warehouse activities.']]},
+{topic:'POSC and LOSC',qa:[['What is Process-Oriented Storage Control (POSC)?','POSC controls a sequence of warehouse process steps during goods movement. For example, a product may move through unloading, deconsolidation, quality inspection and final putaway, with warehouse tasks between steps.'],['What is Layout-Oriented Storage Control (LOSC)?','LOSC controls movements through the physical warehouse layout. It can introduce intermediate steps or locations when the route between source and destination requires them.']],quiz:[['Which storage control is based on a sequence of process steps?',['POSC','LOSC','Wave template','Cycle counting'],0,'POSC controls the sequence of warehouse process steps.']]},
+{topic:'Outbound Processing and Picking',qa:[['Explain a basic outbound process in EWM.','A typical outbound flow includes outbound delivery creation or distribution, wave or task creation where applicable, picking, packing, staging, loading and goods issue. The exact steps depend on the outbound scenario.'],['What is picking in EWM?','Picking is the warehouse activity of removing required quantities from storage bins to fulfil an outbound demand. EWM creates warehouse tasks to guide the operator to the source bin and quantity.']],quiz:[['Which activity removes stock from bins to fulfil an outbound demand?',['Picking','Putaway','Unloading','Slotting'],0,'Picking removes stock from source bins for outbound fulfilment.']]},
+{topic:'Warehouse Task and Warehouse Order',qa:[['What is a Warehouse Task (WT)?','A warehouse task is an instruction to move a product or handling unit from a source location to a destination location, or to perform a warehouse activity. It contains information such as product, quantity, source and destination.'],['What is a Warehouse Order (WO)?','A warehouse order groups one or more warehouse tasks for execution by a resource. Warehouse Order Creation Rules (WOCR) can control how tasks are grouped.']],quiz:[['What does a warehouse order group?',['Warehouse tasks','Company codes','Purchase organisations','Customer invoices'],0,'A warehouse order groups warehouse tasks for execution.']]},
+{topic:'WOCR',qa:[['What are Warehouse Order Creation Rules?','WOCR define how warehouse tasks are grouped into warehouse orders. Rules can consider criteria such as activity area, process type, resource-related limits and operational constraints.'],['Why are WOCR important?','They help create workable task packages for warehouse operators and equipment, supporting efficient travel and execution while respecting operational limits.']],quiz:[['WOCR primarily controls what?',['Grouping of warehouse tasks into warehouse orders','Vendor payment terms','Material valuation','Customer pricing'],0,'WOCR controls warehouse task grouping into warehouse orders.']]},
+{topic:'Replenishment and Slotting',qa:[['What is replenishment in EWM?','Replenishment moves stock from a reserve or bulk area to a picking or forward-picking area so that picking bins have sufficient stock to meet demand.'],['What is slotting?','Slotting analyses product and warehouse-related characteristics to propose suitable storage parameters or storage locations. It can help improve space utilisation and picking efficiency.']],quiz:[['Why is replenishment performed?',['To refill picking locations','To create a vendor','To cancel a sales order','To change a customer address'],0,'Replenishment refills picking locations from reserve stock.']]},
+{topic:'Physical Inventory',qa:[['What is physical inventory in EWM?','Physical inventory is the process of counting physical stock in the warehouse and comparing the count with the system quantity. Differences are reviewed and posted according to the configured process.'],['Name common inventory procedures.','Common procedures include periodic counting, cycle counting, ad hoc counting and continuous inventory. The available procedures and their use depend on configuration and business requirements.']],quiz:[['What is the main purpose of physical inventory?',['Compare physical stock with system stock','Create purchase requisitions','Plan transport routes','Set customer prices'],0,'Physical inventory identifies and resolves stock differences.']]},
+{topic:'Handling Unit and Packaging Specification',qa:[['What is a Handling Unit (HU)?','An HU represents a physical packaging unit, such as a carton, pallet or container, together with the products packed inside it. It can be identified and processed as a unit in warehouse operations.'],['What is a packaging specification?','A packaging specification defines how products are packed, including packaging materials and levels. It can support automatic or guided packing and handling-unit creation.']],quiz:[['Which object represents a pallet or carton with its packed contents?',['Handling Unit','Storage section','Queue','Activity area'],0,'An HU represents a packaging unit and its contents.']]},
+{topic:'Exception Handling and Process Codes',qa:[['How are exceptions handled in EWM?','Exceptions are used when warehouse execution cannot follow the planned process, for example when a bin is empty, a quantity differs or stock is damaged. The user records an exception and the system follows the configured response.'],['What is the role of an exception code?','An exception code identifies a specific deviation or event during warehouse execution. Depending on configuration, it can trigger follow-up actions or influence task and delivery processing.']],quiz:[['When might an operator use an exception code?',['When the source bin is empty','When creating a company logo','When calculating payroll','When changing a bank account'],0,'An exception code records an issue such as an empty source bin.']]},
+{topic:'Cross-Docking',qa:[['What is cross-docking in EWM?','Cross-docking is a process in which incoming goods are moved to an outbound requirement with little or no long-term storage. It can reduce putaway and picking effort when inbound and outbound demand can be matched.'],['What is the business benefit of cross-docking?','It can reduce storage time, handling steps and warehouse space requirements, while accelerating order fulfilment. It requires suitable planning, matching and process configuration.']],quiz:[['What is the main idea of cross-docking?',['Move inbound goods towards outbound demand with minimal storage','Store all goods for a long period','Perform only cycle counting','Create purchase pricing'],0,'Cross-docking links inbound goods with outbound demand while minimising storage.']]},
+{topic:'Returns, Vendor Returns and Goods Reversal',qa:[['How can customer returns be processed in EWM?','Returned goods can be received against a returns document and moved through configured inspection or disposition steps. Depending on the result, stock may be made available, sent for rework, blocked, scrapped or returned to a supplier.'],['What is the difference between a goods reversal and a return?','A goods reversal cancels or reverses a previously posted goods movement when the original posting must be undone. A return is a business process for goods coming back from a customer or being sent back to a vendor.']],quiz:[['What may happen after inspection of a customer return?',['Stock can be released, blocked, reworked or scrapped','It must always be sold immediately','It is always deleted','It automatically becomes a purchase order'],0,'Disposition depends on inspection and business rules.']]},
+{topic:'QM, PP and TM Integration',qa:[['How does EWM integrate with Quality Management?','QM integration can support inspection processes for received or warehouse stock. Inspection results and usage decisions can influence whether stock is released, blocked or moved to a follow-up process.'],['How does EWM support production integration?','EWM can stage components to production supply areas, manage warehouse movements for production and receive finished or semi-finished products from production, depending on the integration scenario.']],quiz:[['Which integration can control stock release after inspection?',['QM','Payroll','CRM marketing','Asset accounting only'],0,'QM inspection and usage decisions can influence stock status.']]},
+{topic:'Kitting, VAS and Deconsolidation',qa:[['What is kitting in EWM?','Kitting is the process of combining components into a kit according to a defined requirement. EWM can support kit-to-stock or kit-to-order scenarios depending on the business process and integration.'],['What are Value-Added Services (VAS)?','VAS are additional warehouse activities such as labelling, relabelling, assembling, repacking or other customer-specific services performed on products or handling units.']],quiz:[['Which is an example of a VAS activity?',['Relabelling a product','Posting payroll','Creating a bank statement','Changing a tax code'],0,'Relabelling is a common value-added warehouse service.']]},
+{topic:'Wave Management',qa:[['What is wave management?','Wave management groups outbound delivery items for coordinated warehouse processing. Waves can be planned and released based on criteria such as route, carrier, shipping time or warehouse workload.'],['Why are waves used?','Waves help coordinate picking workload, align warehouse execution with shipping schedules and support efficient release of outbound work.']],quiz:[['What is grouped in wave management?',['Outbound demand for coordinated processing','Employee attendance','Vendor bank details','Financial postings'],0,'Waves group outbound items for coordinated warehouse execution.']]},
+{topic:'Warehouse Monitoring and Reporting',qa:[['What is the purpose of warehouse monitoring in EWM?','Warehouse monitoring provides visibility into warehouse documents, stock, tasks, orders, resources and exceptions. It helps supervisors identify bottlenecks and monitor operational execution.'],['What should a warehouse supervisor monitor daily?','Useful measures include inbound and outbound backlog, open and overdue warehouse tasks, picking and packing progress, staging status, stock discrepancies, resource workload and exceptions.']],quiz:[['Warehouse monitoring is mainly used for what?',['Operational visibility and issue resolution','Creating employee payslips','Designing product advertisements','Managing bank loans'],0,'Monitoring provides visibility into warehouse operations and exceptions.']]},
+{topic:'Serial and Batch Management',qa:[['Why is batch management used in EWM?','Batch management supports tracking and handling products by batch characteristics. It is important where traceability, shelf life, quality or regulatory requirements apply.'],['Why is serial number management used?','Serial number management identifies individual units uniquely and supports traceability through warehouse movements and relevant business processes.']],quiz:[['What does a serial number identify?',['An individual unit','A storage type','A warehouse number','A wave template'],0,'A serial number uniquely identifies an individual unit.']]},
+{topic:'Stock Transfer and Posting Change',qa:[['What is an internal stock transfer in EWM?','An internal stock transfer moves stock between warehouse locations or stock attributes within the warehouse. EWM can execute the movement using warehouse tasks and confirmations.'],['What is a posting change?','A posting change changes a stock attribute without necessarily changing its physical location, for example a stock category or ownership-related attribute, depending on the process.']],quiz:[['A posting change primarily changes what?',['A stock attribute','A warehouse building','A customer password','A carrier vehicle'],0,'Posting changes update stock attributes according to the process.']]},
+{topic:'Labor Management and Cartonization',qa:[['What is Labor Management in EWM?','Labor Management supports planning, measuring and analysing warehouse labour activities. It can help compare expected and actual performance and identify opportunities to improve productivity.'],['What is cartonization planning?','Cartonization planning determines suitable packaging options for outbound products based on dimensions, weight, packaging rules and other constraints.']],quiz:[['Cartonization planning helps determine what?',['Suitable packaging for outbound products','The employee leave balance','The vendor payment date','The warehouse company code'],0,'Cartonization planning selects suitable packaging based on product and packaging constraints.']]}
 ]

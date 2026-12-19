@@ -1,18 +1,7 @@
-SAP EWM Interview Prep - Fresh Upload
+SAP EWM Interview Prep - data-driven upload
 
-Files in this folder:
-- index.html: app layout and styles
-- app.js: topic-wise interview Q&A and quiz logic/content
-- manifest.webmanifest: installable app metadata
-- sw.js: offline cache and update handling
+Upload ALL five files directly into the ROOT of your existing GitHub repository, replacing index.html, app.js, sw.js, and manifest.webmanifest, and adding topics.json.
 
-GitHub upload:
-1. Extract this ZIP.
-2. Open your existing repository's main/root folder.
-3. Upload these four files directly into the root (not the containing folder).
-4. Commit changes to the main branch.
-5. In Cloudflare, deploy the same Worker with the repository/project's existing static-assets configuration if your workflow requires a manual deploy.
+The application has no hard-coded question-count cap. It renders every Q&A and quiz item present in topics.json. To add more questions later, append entries to the relevant topic's qa and quiz arrays in topics.json. Do not upload the folder itself as a nested folder; upload the files inside it to the repository root.
 
-This is a fresh standalone app. It does not require an assets folder or external libraries.
-
-Content note: the uploaded PDFs are mostly scanned/image-based and their complete text was not reliably extractable. This starter app contains general SAP EWM study explanations organised around the supplied topic headings; it is not a verbatim transcription of every PDF.
+Important content note: topics.json carries the question bank from the previous starter app. It does not yet contain a verified transcription of every uploaded PDF. The app logic is unlimited, but the number of displayed questions depends on how many entries are in topics.json.
