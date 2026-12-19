@@ -11,3 +11,5 @@ document.getElementById('submitQuiz').onclick=()=>{let total=0,score=0;document.
 document.getElementById('resetQuiz').onclick=()=>{document.querySelectorAll('.quiz-card input').forEach(x=>x.checked=false);document.querySelectorAll('.feedback').forEach(x=>x.className='feedback');renderQuiz()};
 (async()=>{try{const r=await fetch('./topics.json',{cache:'no-store'});if(!r.ok)throw Error('topics.json not found');topics=await r.json();if(!Array.isArray(topics))throw Error('Invalid topic data');renderQA();fillTopics();renderQuiz()}catch(e){qaList.textContent='Unable to load topics.json. Make sure all files are uploaded into the repository root.';console.error(e)}})();
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+
+document.querySelectorAll('.cheat-toggle').forEach(btn=>btn.addEventListener('click',()=>{const card=btn.closest('.cheat-card');const image=card.querySelector('img');const open=!card.classList.contains('open');card.classList.toggle('open',open);btn.setAttribute('aria-expanded',String(open));if(open&&!image.src)image.src=image.dataset.src;}));
