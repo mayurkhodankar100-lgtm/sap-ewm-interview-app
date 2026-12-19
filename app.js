@@ -73,6 +73,23 @@ function renderExpandableList(containerId,items,term,kind){const root=document.g
 function renderConfiguration(term=''){renderExpandableList('configList',configurationGuides,term,'config')}
 function renderTCodes(term=''){renderExpandableList('tcodeList',ewmTcodes,term,'tcode')}
 function renderScenarios(term=''){const list=document.getElementById('scenarioList');if(!list)return;const q=term.trim().toLowerCase();list.innerHTML='';const matches=warehouseScenarios.filter(s=>(s.category+' '+s.title+' '+s.problem+' '+s.approach).toLowerCase().includes(q));if(!matches.length){list.innerHTML='<div class="empty">No matching scenario found.</div>';return;}const groups=new Map();matches.forEach(s=>{const c=s.category||'Other';if(!groups.has(c))groups.set(c,[]);groups.get(c).push(s)});groups.forEach((arr,cat)=>{const section=document.createElement('details');section.className='major-category';section.open=!!q;const head=document.createElement('summary');head.textContent=cat+' · '+arr.length+' scenarios';section.appendChild(head);const content=document.createElement('div');content.className='major-category-content';arr.forEach((s,i)=>{const d=document.createElement('details');d.className='scenario-card';const summary=document.createElement('summary');summary.textContent=(i+1)+'. '+s.title;const body=document.createElement('div');body.className='scenario-body';const p1=document.createElement('p');p1.textContent=s.problem;const h1=document.createElement('h4');h1.textContent='Suggested SAP EWM approach';const p2=document.createElement('p');p2.textContent=s.approach;const h2=document.createElement('h4');h2.textContent='Interviewer follow-up';const p3=document.createElement('p');p3.textContent=s.followup;const h3=document.createElement('h4');h3.textContent='Suggested answer';const p4=document.createElement('p');p4.textContent=s.followupAnswer;body.append(p1,h1,p2,h2,p3,h3,p4);d.append(summary,body);content.appendChild(d)});section.appendChild(content);list.appendChild(section)})}
+// Make each cheat-sheet major category a collapsed accordion by default.
+document.querySelectorAll('#cheats .cheat-category').forEach(section=>{
+  const heading=section.querySelector('.category-heading');
+  const grid=section.querySelector('.cheat-grid');
+  if(!heading||!grid)return;
+  const accordion=document.createElement('details');
+  accordion.className='major-category cheat-category';
+  accordion.open=false;
+  const summary=document.createElement('summary');
+  summary.textContent=heading.textContent;
+  const content=document.createElement('div');
+  content.className='major-category-content';
+  content.appendChild(grid);
+  accordion.append(summary,content);
+  section.replaceWith(accordion);
+});
+
 function closeAllCheatSheets(){document.querySelectorAll('.cheat-card').forEach(card=>{card.classList.remove('open');const btn=card.querySelector('.cheat-toggle');if(btn)btn.setAttribute('aria-expanded','false');});}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{if(b.dataset.tab!=='cheats')closeAllCheatSheets();document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));['interview','cheats','quiz','scenarios','configuration','tcodes'].forEach(id=>document.getElementById(id).hidden=b.dataset.tab!==id);if(b.dataset.tab!=='scenarios')document.querySelectorAll('.scenario-card').forEach(d=>d.open=false);});
 document.getElementById('scenarioSearch').addEventListener('input',e=>renderScenarios(e.target.value));renderScenarios();document.getElementById('configSearch').addEventListener('input',e=>renderConfiguration(e.target.value));renderConfiguration();document.getElementById('tcodeSearch').addEventListener('input',e=>renderTCodes(e.target.value));renderTCodes();
