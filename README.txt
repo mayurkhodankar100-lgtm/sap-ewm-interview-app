@@ -1,14 +1,7 @@
-SAP EWM Question Loading Fix
+SAP EWM Interview Preparation App - Fresh 5 Topic Upload
 
-IMPORTANT: Upload/replace these files in the ROOT of your GitHub repository:
-index.html
-app.js
-topics.json
-sw.js
-manifest.webmanifest
+This package contains only the five newly uploaded PDF topics: SAP Introduction, SAP EWM Terminology, Deployment Options for EWM in SAP S/4HANA, SAP Organizational Structures, and SAP EWM Warehouse Structures. Earlier topics are excluded.
 
-The key fix is topics.json: the previous file was not valid JSON, so app.js could not parse it and the questions did not load. This file has been converted to valid JSON and checked.
+Upload the files in this folder to the ROOT of the existing GitHub repository, replacing files with the same names. The app reads all questions from topics.json.
 
-Current included bank: 30 topics, 60 interview Q&A entries, 30 quiz questions. This fixes loading; it does NOT yet include every question from the scanned source PDFs.
-
-After committing, open the live app and hard refresh (Ctrl+Shift+R). On Android Chrome, clear site data for the app if the old cached version remains.
+Files: index.html, app.js, sw.js, manifest.webmanifest, topics.json.
