@@ -84,7 +84,14 @@ document.querySelectorAll('#cheats .cheat-category').forEach(section=>{
   accordion.className='major-category cheat-category';
   accordion.open=false;
   const summary=document.createElement('summary');
-  summary.textContent=heading.textContent;
+  const title=document.createElement('span');
+  title.className='category-title';
+  title.textContent=heading.textContent;
+  const count=document.createElement('small');
+  count.className='category-count';
+  const sheetCount=grid.querySelectorAll('.cheat-card').length;
+  count.textContent=sheetCount+' sheets';
+  summary.append(title,count);
   const content=document.createElement('div');
   content.className='major-category-content';
   content.appendChild(grid);
