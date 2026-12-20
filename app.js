@@ -24,7 +24,7 @@ function renderQA(term=''){
   matches.forEach(({t,i,qa})=>{
    const d=document.createElement('details');d.className='topic';d.open=!!q;
    d.addEventListener('toggle',()=>{if(!d.open){d.querySelectorAll('.answer').forEach(a=>a.classList.remove('show'));d.querySelectorAll('.qa button').forEach(b=>b.textContent='Show answer')}});
-   const summary=document.createElement('summary');summary.innerHTML=`<span>${i+1}. ${esc(t.topic)}</span><small>${qa.length} questions</small>`;d.appendChild(summary);
+   const summary=document.createElement('summary');summary.innerHTML=`<span>${esc(t.topic)}</span><small>${qa.length} questions</small>`;d.appendChild(summary);
    qa.forEach((x,j)=>{const box=document.createElement('div');box.className='qa';const strong=document.createElement('strong');strong.textContent=`Q${j+1}. ${x[0]}`;const ans=document.createElement('div');ans.className='answer';ans.textContent=x[1];const btn=document.createElement('button');btn.type='button';btn.textContent='Show answer';btn.onclick=()=>{const on=ans.classList.toggle('show');btn.textContent=on?'Hide answer':'Show answer'};box.append(strong,ans,btn);d.appendChild(box)});
    content.appendChild(d);
   });
