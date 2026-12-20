@@ -142,7 +142,28 @@ document.getElementById('resetQuiz').onclick=()=>{document.querySelectorAll('.qu
 (async()=>{try{const r=await fetch('./topics.json',{cache:'no-store'});if(!r.ok)throw Error('topics.json not found');topics=await r.json();if(!Array.isArray(topics))throw Error('Invalid topic data');renderQA();fillTopics();renderQuiz()}catch(e){qaList.textContent='Unable to load topics.json. Make sure all files are uploaded into the repository root.';console.error(e)}})();
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 
-function openCheatImage(img){if(!img.src){img.src=embeddedCheatSheets[img.dataset.key]||'';}if(!img.src)return;const box=document.getElementById('cheatLightbox');const view=box.querySelector('.cheat-lightbox-stage');const canvas=box.querySelector('.cheat-lightbox-canvas');const big=document.getElementById('cheatLightboxImage');big.src=img.src;box.hidden=false;document.body.style.overflow='hidden';big.onload=()=>{const maxW=Math.max(260,view.clientWidth),maxH=Math.max(260,view.clientHeight);const fit=Math.min(maxW/big.naturalWidth,maxH/big.naturalHeight);const w=big.naturalWidth*fit,h=big.naturalHeight*fit;big.dataset.fitWidth=String(w);big.style.width=w+'px';canvas.style.width=w+'px';canvas.style.height=h+'px';view.scrollLeft=0;view.scrollTop=0;};}document.querySelectorAll('.cheat-toggle').forEach(btn=>btn.addEventListener('click',()=>{
+
+function openCheatImage(img){
+  if(!img.src){img.src=embeddedCheatSheets[img.dataset.key]||'';}
+  if(!img.src)return;
+  const box=document.getElementById('cheatLightbox');
+  const view=box.querySelector('.cheat-lightbox-stage');
+  const canvas=box.querySelector('.cheat-lightbox-canvas');
+  const big=document.getElementById('cheatLightboxImage');
+  box.hidden=false;
+  document.body.style.overflow='hidden';
+  const setup=()=>{
+    const maxW=Math.max(260,view.clientWidth-16), maxH=Math.max(260,view.clientHeight-16);
+    const fit=Math.min(maxW/big.naturalWidth,maxH/big.naturalHeight);
+    const w=big.naturalWidth*fit, h=big.naturalHeight*fit;
+    window.resetCheatZoom(w,h);
+    view.scrollLeft=0; view.scrollTop=0;
+  };
+  big.onload=setup;
+  big.src=img.src;
+  if(big.complete && big.naturalWidth) setup();
+}
+document.querySelectorAll('.cheat-toggle').forEach(btn=>btn.addEventListener('click',()=>{
  const card=btn.closest('.cheat-card');
  const img=card.querySelector('.cheat-image img');
  const opening=!card.classList.contains('open');
@@ -152,5 +173,50 @@ function openCheatImage(img){if(!img.src){img.src=embeddedCheatSheets[img.datase
 }));
 document.querySelectorAll('.cheat-image img').forEach(img=>img.addEventListener('click',()=>openCheatImage(img)));
 
-// Full-screen cheat-sheet viewer with zoom controls.
-(()=>{const box=document.getElementById('cheatLightbox');if(!box)return;const view=box.querySelector('.cheat-lightbox-stage');const canvas=box.querySelector('.cheat-lightbox-canvas');const big=document.getElementById('cheatLightboxImage');let scale=1;const pts=new Map();let startDist=0,startScale=1,startCenter={x:0,y:0},baseW=0,baseH=0;const point=e=>{const r=view.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);const center=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});function size(){const w=baseW*scale,h=baseH*scale;canvas.style.width=w+'px';canvas.style.height=h+'px';big.style.width=w+'px';}function close(){box.hidden=true;document.body.style.overflow='';big.removeAttribute('src');delete big.dataset.fitWidth;canvas.style.width='0px';canvas.style.height='0px';big.style.width='';scale=1;baseW=baseH=0;pts.clear();startDist=0;}view.addEventListener('pointerdown',e=>{if(box.hidden)return;e.preventDefault();try{view.setPointerCapture(e.pointerId)}catch(_){}pts.set(e.pointerId,point(e));if(pts.size===2){const a=[...pts.values()];startDist=distance(a[0],a[1]);startScale=scale;startCenter=center(a[0],a[1]);}});view.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;e.preventDefault();const prev=pts.get(e.pointerId),now=point(e);pts.set(e.pointerId,now);if(pts.size===2&&startDist>0){const a=[...pts.values()],c=center(a[0],a[1]);const next=Math.max(1,Math.min(8,startScale*distance(a[0],a[1])/startDist));const ratio=next/scale;const anchorX=view.scrollLeft+startCenter.x,anchorY=view.scrollTop+startCenter.y;scale=next;size();view.scrollLeft=anchorX*ratio-c.x;view.scrollTop=anchorY*ratio-c.y;}else if(pts.size===1&&scale>1){view.scrollLeft-=now.x-prev.x;view.scrollTop-=now.y-prev.y;}});function end(e){pts.delete(e.pointerId);if(pts.size<2)startDist=0;}view.addEventListener('pointerup',end);view.addEventListener('pointercancel',end);view.addEventListener('lostpointercapture',end);view.addEventListener('click',e=>{if(e.target===view)close()});document.addEventListener('keydown',e=>{if(!box.hidden&&e.key==='Escape')close()});window.closeCheatLightbox=close;})();
+// Full-screen image viewer: reliable pointer-based pinch zoom and one-finger pan.
+(()=>{
+ const box=document.getElementById('cheatLightbox');
+ if(!box)return;
+ const view=box.querySelector('.cheat-lightbox-stage');
+ const canvas=box.querySelector('.cheat-lightbox-canvas');
+ const big=document.getElementById('cheatLightboxImage');
+ let scale=1, baseW=0, baseH=0, startDist=0, startScale=1;
+ let startCenter={x:0,y:0};
+ const pointers=new Map();
+ const pt=e=>{const r=view.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};};
+ const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+ const mid=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
+ function apply(){const w=baseW*scale,h=baseH*scale;canvas.style.width=w+'px';canvas.style.height=h+'px';big.style.width=w+'px';big.style.height=h+'px';}
+ window.resetCheatZoom=(w,h)=>{baseW=w;baseH=h;scale=1;pointers.clear();startDist=0;apply();};
+ function close(){box.hidden=true;document.body.style.overflow='';big.removeAttribute('src');canvas.style.width='0px';canvas.style.height='0px';big.style.width='';big.style.height='';scale=1;baseW=baseH=0;pointers.clear();startDist=0;}
+ view.addEventListener('pointerdown',e=>{
+   if(box.hidden)return;
+   e.preventDefault();
+   pointers.set(e.pointerId,pt(e));
+   try{view.setPointerCapture(e.pointerId);}catch(_){}
+   if(pointers.size===2){const a=[...pointers.values()];startDist=Math.max(1,dist(a[0],a[1]));startScale=scale;startCenter=mid(a[0],a[1]);}
+ });
+ view.addEventListener('pointermove',e=>{
+   if(!pointers.has(e.pointerId))return;
+   e.preventDefault();
+   const prev=pointers.get(e.pointerId), now=pt(e);
+   pointers.set(e.pointerId,now);
+   if(pointers.size>=2 && startDist>0){
+     const a=[...pointers.values()].slice(0,2), c=mid(a[0],a[1]);
+     const next=Math.max(1,Math.min(6,startScale*dist(a[0],a[1])/startDist));
+     const ratio=next/scale;
+     const anchorX=view.scrollLeft+startCenter.x, anchorY=view.scrollTop+startCenter.y;
+     scale=next; apply();
+     view.scrollLeft=Math.max(0,anchorX*ratio-c.x);
+     view.scrollTop=Math.max(0,anchorY*ratio-c.y);
+   }else if(pointers.size===1 && scale>1){
+     view.scrollLeft-=now.x-prev.x;
+     view.scrollTop-=now.y-prev.y;
+   }
+ });
+ function end(e){pointers.delete(e.pointerId);if(pointers.size<2)startDist=0;}
+ ['pointerup','pointercancel','lostpointercapture'].forEach(n=>view.addEventListener(n,end));
+ view.addEventListener('click',e=>{if(e.target===view)close();});
+ document.addEventListener('keydown',e=>{if(!box.hidden&&e.key==='Escape')close();});
+ window.closeCheatLightbox=close;
+})();
