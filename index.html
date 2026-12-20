@@ -23,13 +23,20 @@
 .scenario-card[open]>summary,
 .cheat-card.open>.cheat-toggle{background:#e9e0f4 !important;}
 
-/* User-requested uniform 16px heading size throughout every tab */
+/* Unified 14px headings and subheadings throughout every tab */
 .topic > summary, .scenario-card > summary, .major-category > summary,
 .category-heading, .cheat-category > summary, .cheat-toggle,
 .path-card > summary, .config-card > summary, .tcode-card > summary,
 #qaList summary, #scenarioList summary, #configList summary,
-#tcodeList summary, #pathList summary, .panel h2, .panel h3, .panel h4 {
-  font-size: 16px !important;
+#tcodeList summary, #pathList summary, .panel h2, .panel h3, .panel h4,
+.scenario-body h4, .path-step {
+  font-size: 14px !important;
+}
+.major-category > summary .category-count,
+.topic > summary small {
+  font-size: 14px !important;
+  font-weight: 500;
+  color: var(--muted);
 }
 
 </style></head><body><header><div><h1>SAP EWM Interview Prep</h1><p>Topic-wise interview answers and practice quiz</p></div></header><main><nav class="tabs"><button class="tab active" data-tab="interview">Interview Q&amp;A</button><button class="tab" data-tab="cheats">Cheat Sheets (41)</button><button class="tab" data-tab="quiz">Quiz</button><button class="tab" data-tab="scenarios">Scenarios</button><button class="tab" data-tab="configuration">Configuration</button><button class="tab" data-tab="tcodes">T-Codes</button><button class="tab" data-tab="paths">SAP EWM Paths</button></nav><section id="interview" class="panel"><div id="qaView"><input id="search" type="search" placeholder="Search a topic or question"><div id="qaList"></div></div></section><section id="cheats" class="panel" hidden><section class="cheat-category"><h3 class="category-heading">EWM Foundations & Organisation</h3><div class="cheat-grid"><article class="cheat-card"><button class="cheat-toggle" type="button" aria-expanded="false">1 pl to 5 pl</button><div class="cheat-image"><img data-key="1-pl-to-5-pl.png" alt="SAP EWM 1 pl to 5 pl cheat sheet" loading="lazy"></div></article><article class="cheat-card"><button class="cheat-toggle" type="button" aria-expanded="false">Deployment options</button><div class="cheat-image"><img data-key="deployment-options.png" alt="SAP EWM Deployment options cheat sheet" loading="lazy"></div></article><article class="cheat-card"><button class="cheat-toggle" type="button" aria-expanded="false">PED, CUSTODIAN &amp; OWNER</button><div class="cheat-image"><img data-key="ped-custodian-owner.png" alt="SAP EWM PED, CUSTODIAN &amp; OWNER cheat sheet" loading="lazy"></div></article><article class="cheat-card"><button class="cheat-toggle" type="button" aria-expanded="false">S4 org structure</button><div class="cheat-image"><img data-key="s4-org-structure.png" alt="SAP EWM S4 org structure cheat sheet" loading="lazy"></div></article><article class="cheat-card"><button class="cheat-toggle" type="button" aria-expanded="false">VENDOR MASTER</button><div class="cheat-image"><img data-key="vendor-master.png" alt="SAP EWM VENDOR MASTER cheat sheet" loading="lazy"></div></article></div></section>

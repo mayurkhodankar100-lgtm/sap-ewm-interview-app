@@ -19,7 +19,7 @@ function renderQA(term=''){
   const matches=cat.ids.map(i=>({t:topics[i],i})).filter(o=>o.t).map(o=>({...o,qa:(Array.isArray(o.t.qa)?o.t.qa:[]).filter(x=>!q||(o.t.topic+' '+x[0]+' '+x[1]).toLowerCase().includes(q))})).filter(o=>o.qa.length);
   if(!matches.length)return;shown++;
   const section=document.createElement('details');section.className='major-category';section.open=!!q;
-  const heading=document.createElement('summary');heading.textContent=cat.name+' · '+matches.length+' topics';section.appendChild(heading);
+  const heading=document.createElement('summary');heading.innerHTML=`<span>${esc(cat.name)}</span><small class="category-count">${matches.length} topics</small>`;section.appendChild(heading);
   const content=document.createElement('div');content.className='major-category-content';
   matches.forEach(({t,i,qa})=>{
    const d=document.createElement('details');d.className='topic';d.open=!!q;
